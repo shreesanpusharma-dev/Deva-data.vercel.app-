@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-IN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Devashis Sharma">
+<meta name="description" content="Learn PostgreSQL CASE WHEN with order classification, discount bands and conditional revenue metrics. Includes runnable sample data and expected results.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://deva-data.vercel.app/guides/postgresql-case-when/"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="SQL Learning Notes RSS" href="https://deva-data.vercel.app/feed.xml">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Devashis Sharma | Data Analytics Portfolio">
+<meta property="og:title" content="PostgreSQL CASE WHEN for Business Analysis | Devashis Sharma">
+<meta property="og:description" content="Classify orders, create discount bands and calculate conditional revenue using runnable PostgreSQL examples.">
+<meta property="og:url" content="https://deva-data.vercel.app/guides/postgresql-case-when/">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="PostgreSQL CASE WHEN for Business Analysis">
+<meta name="twitter:description" content="Practical CASE WHEN examples for order classification, discounts and conditional revenue.">
+<title>PostgreSQL CASE WHEN for Business Analysis | Devashis Sharma</title>
+<script type="application/ld+json">{
+"@context":"https://schema.org","@graph":[
+{"@type":"Article","headline":"PostgreSQL CASE WHEN for Business Analysis","description":"Learn CASE WHEN with order classification, discount bands and conditional revenue metrics using runnable sample data.","mainEntityOfPage":"https://deva-data.vercel.app/guides/postgresql-case-when/","author":{"@type":"Person","name":"Devashis Sharma","url":"https://deva-data.vercel.app/"},"publisher":{"@type":"Person","name":"Devashis Sharma"},"datePublished":"2026-11-06","dateModified":"2026-11-06","inLanguage":"en-IN","articleSection":"PostgreSQL Fundamentals","keywords":["PostgreSQL CASE WHEN","conditional aggregation","SQL business analysis"]},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://deva-data.vercel.app/"},{"@type":"ListItem","position":2,"name":"SQL Guides","item":"https://deva-data.vercel.app/guides/"},{"@type":"ListItem","position":3,"name":"CASE WHEN","item":"https://deva-data.vercel.app/guides/postgresql-case-when/"}]}]}</script>
+<style>
+:root{--bg:#f5f7fa;--ink:#182538;--text:#435064;--muted:#5d6878;--line:#dce3eb;--blue:#315fe8;--max:900px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}.head{min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--ink)}.head nav{display:flex;gap:18px;font-size:13px;font-weight:650}
+main{padding:44px 0 72px}.crumb{font-size:12px;color:var(--muted);margin-bottom:22px}.eyebrow{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#2449bd;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,49px);line-height:1.12;letter-spacing:-.045em;margin:0 0 16px}h2{font-size:25px;line-height:1.25;letter-spacing:-.025em;margin:38px 0 12px}p{margin:12px 0;color:var(--text)}.dek{font-size:18px;line-height:1.65;color:#4b5c72;max-width:760px}.meta{font-size:12px;color:var(--muted);margin:16px 0 27px}
+.note{border-left:3px solid var(--blue);padding:12px 16px;background:#edf2fb;color:#34445a;font-size:14px;margin:22px 0}.note strong{color:var(--ink)}
+pre{overflow:auto;background:#101a2b;color:#e4ebf6;border-radius:8px;padding:17px 19px;font:13px/1.65 Consolas,Monaco,monospace;margin:16px 0 20px}code{font-family:Consolas,Monaco,monospace;font-size:.92em}.inline-code{background:#eef2f7;padding:2px 5px;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:13px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px 10px}th{background:#f0f3f8;color:#24344b;font-weight:750}
+ul,ol{padding-left:23px;color:var(--text)}li{margin:8px 0}.cta{padding:17px 19px;background:#eef2f9;border-radius:8px;margin:24px 0}.cta strong{display:block;color:var(--ink);margin-bottom:5px}
+footer{border-top:1px solid var(--line);padding:20px 0;font-size:12px;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:12px}
+@media(max-width:640px){.head{align-items:flex-start;flex-direction:column;padding:14px 0}.head nav{gap:14px;flex-wrap:wrap}main{padding-top:30px}.dek{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><link rel="stylesheet" href="/responsive-system.css?v=12"><link rel="stylesheet" href="/sql-studio.css?v=1"><link rel="stylesheet" href="/brand-logo.css?v=1"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="/motion-graphics.css?v=1"></head><body><a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/" aria-label="DEVA DATA, home"><img class="brand-mark" src="/brand-mark.png" width="32" height="32" alt=""><span class="wordmark-label">DEVA DATA</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
+      <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <button class="menu-backdrop" type="button" aria-label="Close navigation" aria-hidden="true" tabindex="-1"></button>
+    <div class="header-right">
+      <nav class="nav" id="primary-nav" aria-label="Main navigation">
+        <a href="/#skills">Skills</a>
+        <a href="/#work">SQL Practice</a>
+        <a href="/guides/">SQL Guides</a>
+        <a href="/projects/retail-sales-analysis/">Case Study</a>
+        <a href="/resources/">Resources</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumb"><a href="/">Home</a> / <a href="/guides/">SQL Learning Notes</a> / CASE WHEN</p>
+<p class="eyebrow">PostgreSQL Fundamentals</p><h1>PostgreSQL CASE WHEN for business analysis</h1>
+<p class="dek">Use conditional logic to classify orders, create discount bands and calculate business metrics in PostgreSQL.</p>
+<p class="meta">By Devashis Sharma · 6 November 2026 · Beginner-friendly practice guide</p><section class="sql-studio" data-sql-studio data-topic="case-when"></section>
+<div class="note"><strong>Learning-data note:</strong> Every order below is synthetic sample data. This demonstrates SQL logic, not real retailer performance or client work.</div>
+<h2>1. What does CASE WHEN do?</h2>
+<p><code class="inline-code">CASE</code> lets a SQL query return a value based on conditions. PostgreSQL checks conditions from top to bottom and returns the result for the first condition that is true. It is useful for order categories, discount bands, exception flags and conditional metrics.</p>
+<pre>CASE
+  WHEN condition_1 THEN result_1
+  WHEN condition_2 THEN result_2
+  ELSE default_result
+END</pre>
+<h2>2. Create a small retail orders table</h2>
+<p>Run this setup first. The table name is specific to this guide, and the insert is safe to repeat because duplicate order IDs are ignored.</p>
+<pre>CREATE TABLE IF NOT EXISTS case_when_practice_orders (
+    order_id INTEGER PRIMARY KEY,
+    city TEXT NOT NULL,
+    product TEXT NOT NULL,
+    status TEXT NOT NULL,
+    quantity INTEGER NOT NULL,
+    unit_price NUMERIC(10,2) NOT NULL,
+    discount_pct NUMERIC(5,2) NOT NULL
+);
+INSERT INTO case_when_practice_orders
+    (order_id, city, product, status, quantity, unit_price, discount_pct)
+VALUES
+    (1, 'Kolkata', 'Notebook', 'delivered', 2, 500, 10),
+    (2, 'Kolkata', 'Pen', 'delivered', 5, 20, 0),
+    (3, 'Kolkata', 'Bag', 'cancelled', 1, 1200, 15),
+    (4, 'Delhi', 'Notebook', 'delivered', 1, 500, 20),
+    (5, 'Delhi', 'Bag', 'returned', 1, 1200, 10),
+    (6, 'Mumbai', 'Pen', 'pending', 10, 20, 5),
+    (7, 'Mumbai', 'Notebook', 'delivered', 3, 500, 0),
+    (8, 'Kolkata', 'Bag', 'delivered', 1, 1200, 25)
+ON CONFLICT (order_id) DO NOTHING;</pre>
+<h2>3. Classify orders using CASE</h2>
+<p>Turn raw status values into categories without changing the source table.</p>
+<pre>SELECT order_id, status,
+    CASE
+        WHEN status = 'delivered' THEN 'Completed'
+        WHEN status = 'cancelled' THEN 'Cancelled'
+        WHEN status = 'returned' THEN 'Returned'
+        ELSE 'Pending'
+    END AS order_group
+FROM case_when_practice_orders
+ORDER BY order_id;</pre>
+<p><strong>Expected result:</strong></p>
+<table><thead><tr><th>Order ID</th><th>Status</th><th>Order group</th></tr></thead><tbody>
+<tr><td>1</td><td>delivered</td><td>Completed</td></tr><tr><td>2</td><td>delivered</td><td>Completed</td></tr><tr><td>3</td><td>cancelled</td><td>Cancelled</td></tr><tr><td>4</td><td>delivered</td><td>Completed</td></tr><tr><td>5</td><td>returned</td><td>Returned</td></tr><tr><td>6</td><td>pending</td><td>Pending</td></tr><tr><td>7</td><td>delivered</td><td>Completed</td></tr><tr><td>8</td><td>delivered</td><td>Completed</td></tr>
+</tbody></table>
+<h2>4. Create discount bands</h2>
+<p>Put the highest threshold first so the categories do not overlap.</p>
+<pre>SELECT order_id, discount_pct,
+    CASE
+        WHEN discount_pct >= 20 THEN 'High discount'
+        WHEN discount_pct >= 10 THEN 'Medium discount'
+        WHEN discount_pct > 0 THEN 'Low discount'
+        ELSE 'No discount'
+    END AS discount_band
+FROM case_when_practice_orders
+ORDER BY order_id;</pre>
+<p>A 25% discount becomes High, 15% becomes Medium, 5% becomes Low and 0% becomes No discount.</p>
+<h2>5. Calculate revenue conditionally</h2>
+<p>This example counts only delivered orders and subtracts the percentage discount from each line value. This is simplified net sales revenue, not profit, cash collected or an audited accounting figure.</p>
+<pre>SELECT
+    city,
+    COUNT(*) FILTER (WHERE status = 'delivered') AS delivered_orders,
+    ROUND(SUM(CASE
+        WHEN status = 'delivered'
+        THEN quantity * unit_price * (1 - discount_pct / 100.0)
+        ELSE 0
+    END), 2) AS net_sales_revenue
+FROM case_when_practice_orders
+GROUP BY city
+ORDER BY city;</pre>
+<p><strong>Expected result:</strong></p>
+<table><thead><tr><th>City</th><th>Delivered orders</th><th>Net sales revenue</th></tr></thead><tbody>
+<tr><td>Delhi</td><td>1</td><td>400.00</td></tr><tr><td>Kolkata</td><td>3</td><td>1900.00</td></tr><tr><td>Mumbai</td><td>1</td><td>1500.00</td></tr>
+</tbody></table>
+<p>Total net sales revenue is 3,800.00. Cancelled, returned and pending orders contribute zero because the CASE expression includes only delivered orders.</p>
+<h2>6. Mistakes to avoid</h2>
+<ul>
+<li><strong>Wrong condition order:</strong> write overlapping thresholds from highest to lowest. A broad condition can otherwise capture rows too early.</li>
+<li><strong>Missing ELSE:</strong> unmatched rows return NULL when ELSE is omitted.</li>
+<li><strong>Incompatible result types:</strong> keep THEN and ELSE results compatible.</li>
+<li><strong>Unclear metric definition:</strong> document which statuses, discounts and returns are included before calling a number revenue.</li>
+<li><strong>NULL checks:</strong> use <code class="inline-code">IS NULL</code> or <code class="inline-code">IS NOT NULL</code>, not <code class="inline-code">= NULL</code>.</li>
+</ul>
+<h2>7. Practice checklist</h2>
+<ol>
+<li>Change discount bands to High (25% or more), Medium (10% to below 25%) and Low (below 10%).</li>
+<li>Add a conditional count for returned orders with <code class="inline-code">COUNT(*) FILTER (WHERE status = 'returned')</code>.</li>
+<li>Calculate delivered net revenue by product instead of city.</li>
+<li>Compare your result with the expected values and explain why cancelled and returned orders are excluded.</li>
+</ol>
+<div class="cta"><strong>Download the runnable PostgreSQL practice script</strong><a href="/downloads/postgresql-case-when-practice.sql" download>Download CASE WHEN practice SQL</a><p>The script includes table creation, sample inserts and the worked queries from this guide.</p></div>
+<p>Related learning: <a href="/guides/postgresql-group-by-having/">GROUP BY vs HAVING</a> · <a href="/guides/postgresql-joins/">PostgreSQL JOINs</a> · <a href="/guides/revenue-analysis-postgresql/">Revenue analysis by city and product</a>.</p>
+<p>Reference: <a href="https://www.postgresql.org/docs/current/functions-conditional.html" target="_blank" rel="noopener noreferrer">Official PostgreSQL documentation on conditional expressions</a>.</p>
+</main><footer><div class="wrap foot"><span>Try changing a condition and see how the result changes.</span><a href="/guides/">All SQL learning notes</a></div></footer>
+<button class="back-to-top" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button><script defer src="/site.js?v=5"></script><script type="module" src="/sql-studio.js?v=3"></script><script defer src="/motion-graphics.js?v=1"></script></body></html>

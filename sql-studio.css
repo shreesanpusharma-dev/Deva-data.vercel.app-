@@ -1,0 +1,151 @@
+/* DEVA SQL LEARNING STUDIO */
+:root{--sql-ink:#10243a;--sql-blue:#3467ed;--sql-mint:#b8f3d2;--sql-line:#dce6ef;--sql-muted:#6c7d8e;--sql-shadow:0 22px 58px rgba(16,36,58,.13)}
+.sql-learning-hub{padding-bottom:72px}
+.sql-learning-hub>.eyebrow{color:#176b63;font-weight:850;letter-spacing:.14em}
+.sql-learning-hub>h1{max-width:850px;font-size:clamp(2.2rem,5vw,4rem);line-height:1.04;letter-spacing:-.05em;margin:10px 0 14px}
+.sql-learning-hub>.dek{max-width:720px;font-size:1.08rem;color:#607184}
+.sql-hub-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;margin:28px 0 18px;padding:clamp(24px,4vw,42px);border-radius:28px;color:#f5fbff;background:radial-gradient(circle at 85% 8%,rgba(70,130,245,.28),transparent 31%),radial-gradient(circle at 70% 100%,rgba(63,206,176,.16),transparent 36%),linear-gradient(128deg,#0e2239,#193a53 58%,#10243a);box-shadow:0 24px 64px rgba(16,36,58,.18)}
+.sql-hub-hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,transparent,#000)}
+.sql-overline{display:inline-flex;align-items:center;gap:9px;font-size:.68rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#9de6d8}
+.sql-overline:before{content:"";width:22px;height:2px;background:#78d6c3}
+.sql-hub-hero h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.05;letter-spacing:-.05em;margin:17px 0 14px;color:#fff}
+.sql-hub-hero p{color:#c2d1dd;max-width:520px;margin:0 0 22px;font-size:.98rem}
+.sql-hub-actions{display:flex;gap:11px;flex-wrap:wrap}
+.sql-btn-primary,.sql-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 17px;border-radius:12px;font-weight:850;font-size:.84rem;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.sql-btn-primary{color:#092338;background:#b8f3d2;box-shadow:0 8px 22px rgba(111,226,190,.16)}
+.sql-btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(111,226,190,.25)}
+.sql-btn-ghost{color:#eaf5ff;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06)}
+.sql-hub-visual{position:relative;min-height:270px;display:grid;place-items:center}
+.sql-hub-console{width:min(100%,390px);padding:16px;border:1px solid rgba(255,255,255,.18);border-radius:20px;background:rgba(4,17,32,.62);box-shadow:0 24px 55px rgba(0,0,0,.23);backdrop-filter:blur(14px);transform:rotate(1deg)}
+.sql-console-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.12);font-size:.68rem;color:#b6c8d7;letter-spacing:.1em;text-transform:uppercase}
+.sql-dots{display:flex;gap:5px}.sql-dots i{width:7px;height:7px;border-radius:50%;background:#68829a}
+.sql-code-lines{padding:16px 4px 13px;font:.76rem/1.95 ui-monospace,SFMono-Regular,Consolas,monospace;color:#d9e9f6}
+.sql-code-lines b{color:#9de6d8;font-weight:800}.sql-code-lines em{color:#f6cd87;font-style:normal}.sql-code-lines small{color:#91a7b8}
+.sql-console-result{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(120,214,195,.12);color:#d5f8ed;font-size:.75rem}
+.sql-console-result strong{font-size:1rem;color:#b8f3d2}
+.sql-float-chip{position:absolute;padding:8px 11px;border:1px solid rgba(255,255,255,.17);border-radius:11px;background:rgba(22,48,69,.94);box-shadow:0 12px 25px rgba(0,0,0,.2);color:#dbe8f0;font-size:.65rem;font-weight:800;animation:sqlFloat 5s ease-in-out infinite}
+.sql-float-chip.one{top:5px;right:0}.sql-float-chip.two{bottom:2px;left:0;animation-delay:-2.5s}
+@keyframes sqlFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.sql-hub-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 28px}
+.sql-hub-stat{padding:14px 16px;border:1px solid var(--sql-line);border-radius:15px;background:#fff;box-shadow:0 6px 20px rgba(18,48,76,.04)}
+.sql-hub-stat b{display:block;font-size:1.08rem;color:var(--sql-ink);letter-spacing:-.03em}.sql-hub-stat span{font-size:.72rem;color:var(--sql-muted)}
+.sql-hub-roadmap{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:20px 0 30px;padding:19px 15px;border:1px solid var(--sql-line);border-radius:18px;background:#fff}
+.sql-road-step{position:relative;padding:4px 10px 4px 42px;min-height:48px}
+.sql-road-step:not(:last-child):after{content:"";position:absolute;top:18px;right:-3px;width:23px;height:1px;background:#c5d5e3}
+.sql-road-num{position:absolute;left:0;top:1px;display:grid;place-items:center;width:29px;height:29px;border-radius:10px;background:#eaf0ff;color:#315fe8;font-size:.74rem;font-weight:950}
+.sql-road-step b{display:block;font-size:.76rem;color:var(--sql-ink)}.sql-road-step span{display:block;font-size:.65rem;color:var(--sql-muted);margin-top:2px}
+.sql-learning-hub .note{border:1px solid #d9e9e4;border-radius:14px;background:#f1faf6;padding:13px 16px;color:#45675f;margin:22px 0}
+.sql-learning-hub .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+.sql-learning-hub .guide-card{position:relative;overflow:hidden;margin:0;padding:23px;border:1px solid var(--sql-line);border-radius:19px;background:#fff;box-shadow:0 9px 26px rgba(18,48,76,.045);transition:transform .22s,box-shadow .22s,border-color .22s}
+.sql-learning-hub .guide-card:hover{transform:translateY(-4px);box-shadow:var(--sql-shadow);border-color:#bfd0ee}
+.sql-learning-hub .guide-card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#3467ed,#72d3d0)}
+.sql-learning-hub .guide-card h2{font-size:1.15rem;line-height:1.25;letter-spacing:-.02em;margin:12px 0}
+.sql-learning-hub .guide-card h2 a{color:var(--sql-ink);text-decoration:none}
+.sql-learning-hub .guide-card p{font-size:.88rem;color:#65778a}
+.sql-learning-hub .guide-card .tag{display:inline-flex;padding:5px 9px;border-radius:999px;background:#edf3ff;color:#345bd1;font-size:.65rem;font-weight:900;letter-spacing:.04em}
+.sql-learning-hub .guide-card a:not(h2 a){color:#176b63;font-weight:850}
+.sql-card-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px;padding-top:13px;border-top:1px solid #edf1f5;font-size:.72rem;color:#718195}
+.sql-card-progress{height:4px;flex:1;max-width:100px;border-radius:99px;background:#e9eef4;overflow:hidden}
+.sql-card-progress i{display:block;height:100%;width:0;background:#2fbd94;transition:width .35s}
+.sql-studio{margin:32px 0 42px;border:1px solid #d7e2ec;border-radius:25px;overflow:hidden;background:#f5f8fc;box-shadow:0 18px 46px rgba(16,36,58,.09);color:var(--sql-ink)}
+.sql-studio-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:25px;align-items:center;padding:clamp(20px,3.2vw,32px);background:radial-gradient(circle at 84% 4%,rgba(55,115,221,.18),transparent 30%),linear-gradient(130deg,#112941,#1b3c54);color:#eff8ff}
+.sql-studio-hero h2{margin:11px 0 9px;font-size:clamp(1.45rem,2.7vw,2.1rem);line-height:1.1;letter-spacing:-.04em;color:#fff}
+.sql-studio-hero p{margin:0;color:#bed0dd;font-size:.88rem;max-width:520px}
+.sql-studio-visual{position:relative;min-height:145px;display:grid;place-items:center;padding:8px}
+.sql-flow{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.sql-flow-card{min-width:76px;padding:12px 9px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(255,255,255,.07);text-align:center;color:#eaf5ff;font-size:.66rem}
+.sql-flow-card b{display:block;color:#a5edda;font-size:.82rem;margin-bottom:3px}
+.sql-flow-arrow{color:#8ddbd0;font-size:1.25rem;animation:sqlArrow 1.8s ease-in-out infinite}
+@keyframes sqlArrow{50%{transform:translateX(4px);opacity:.65}}
+.sql-visual-caption{position:absolute;bottom:0;right:4px;font-size:.61rem;color:#8faec0;letter-spacing:.08em;text-transform:uppercase}
+.sql-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.07);font-size:.65rem;color:#d5e7f0}
+.sql-studio-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.sql-studio-progress{display:grid;grid-template-columns:1fr auto;gap:15px;align-items:center;padding:13px 20px;border-bottom:1px solid #e1eaf2;background:#fff}
+.sql-progress-copy{font-size:.73rem;color:#65798c}.sql-progress-copy b{display:block;color:#18334c;font-size:.82rem;margin-bottom:5px}
+.sql-progress-track{height:5px;max-width:260px;border-radius:999px;background:#e8eef3;overflow:hidden}
+.sql-progress-track i{display:block;width:18%;height:100%;background:linear-gradient(90deg,#3467ed,#66cdb0);transition:width .4s}
+.sql-complete-btn{border:1px solid #cbd9e5;border-radius:10px;padding:9px 12px;color:#31556d;background:#fff;font-size:.7rem;font-weight:900;cursor:pointer}
+.sql-complete-btn[aria-pressed=true]{border-color:#b3e2cd;background:#ebfbf3;color:#16744d}
+.sql-studio-workspace{display:grid;grid-template-columns:minmax(180px,.68fr) minmax(0,1.55fr);gap:14px;padding:16px}
+.sql-schema-panel,.sql-editor-panel,.sql-result-panel,.sql-challenge-panel{border:1px solid #dce5ed;border-radius:16px;background:#fff;overflow:hidden}
+.sql-panel-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border-bottom:1px solid #e8eef3;background:#fbfdff}
+.sql-panel-top b{font-size:.78rem;color:#16324b}.sql-panel-top span{font-size:.62rem;color:#8796a5}
+.sql-schema-body{padding:13px 14px}.sql-schema-note{font-size:.65rem;color:#8594a3;margin:0 0 10px}
+.sql-table-item{margin-bottom:10px;padding:10px;border:1px solid #e8eef3;border-radius:11px;background:#fbfdff}
+.sql-table-name{display:flex;align-items:center;gap:7px;font-size:.72rem;font-weight:900;color:#254a6b}
+.sql-table-name:before{content:"▦";color:#3671e8;font-size:.9rem}
+.sql-col-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.sql-col-list span{font-size:.6rem;color:#657a8d;padding:3px 6px;border-radius:5px;background:#f0f4f8}
+.sql-editor-main{background:#0c1b2b}
+.sql-editor-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;color:#b5c7d7;border-bottom:1px solid rgba(255,255,255,.09);font-size:.68rem}
+.sql-editor-status{display:inline-flex;align-items:center;gap:6px;color:#a5e8cf}
+.sql-editor-status:before{content:"";width:6px;height:6px;border-radius:50%;background:#6bd6a5;box-shadow:0 0 0 4px rgba(107,214,165,.12)}
+.sql-editor-main textarea{display:block;width:100%;min-height:185px;resize:vertical;padding:17px 18px;border:0;outline:0;border-radius:0;background:#0c1b2b;color:#e1edf6;font:.78rem/1.75 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
+.sql-editor-main textarea:focus{outline:2px solid #5b83f1;outline-offset:-3px}
+.sql-editor-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 13px;background:#12263a;border-top:1px solid rgba(255,255,255,.08)}
+.sql-editor-hint{font-size:.62rem;color:#91a9bc}.sql-lab-actions{display:flex;gap:7px;flex-wrap:wrap}
+.sql-run-btn,.sql-quiet-btn{border:0;border-radius:9px;padding:9px 13px;font-size:.68rem;font-weight:950;cursor:pointer;transition:transform .15s,filter .15s}
+.sql-run-btn{background:#b8f3d2;color:#102e40}.sql-run-btn:disabled{opacity:.55;cursor:wait}
+.sql-quiet-btn{background:rgba(255,255,255,.09);color:#d7e6f2;border:1px solid rgba(255,255,255,.12)}
+.sql-run-btn:hover:not(:disabled),.sql-quiet-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.sql-feedback{min-height:30px;padding:8px 14px;background:#f5f8fb;color:#64788b;border-top:1px solid #e5edf3;font-size:.66rem}
+.sql-feedback[data-state=success]{background:#effaf4;color:#18724e}.sql-feedback[data-state=error]{background:#fff3f1;color:#ad453b}
+.sql-result-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#fff;border-bottom:1px solid #e8eef3}
+.sql-result-head b{font-size:.76rem;color:#18334c}.sql-result-head span{font-size:.64rem;color:#78899a}
+.sql-result-wrap{overflow:auto;max-width:100%}.sql-result-table{border-collapse:collapse;width:100%;font-size:.68rem;white-space:nowrap}
+.sql-result-table th{position:sticky;top:0;background:#f0f5f9;color:#50677c;text-align:left;font-size:.62rem;font-weight:950;letter-spacing:.04em;padding:9px 12px;border-bottom:1px solid #dce6ee}
+.sql-result-table td{padding:9px 12px;color:#345065;border-bottom:1px solid #edf1f5}
+.sql-result-table tbody tr:nth-child(even){background:#f8fbfd}.sql-result-table tbody tr:hover{background:#eaf4f7}
+.sql-result-empty{padding:19px 14px;color:#8091a0;font-size:.72rem}
+.sql-result-visual{padding:13px 15px 8px;background:linear-gradient(180deg,#fbfdff,#f3f8fb);border-bottom:1px solid #e8eef3}
+.sql-result-visual-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.64rem;color:#526c80}
+.sql-result-visual-head b{color:#244b67;font-size:.68rem}
+.sql-mini-chart{display:flex;align-items:end;gap:10px;min-height:102px;padding:12px 3px 0}
+.sql-mini-chart-item{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;justify-content:end;gap:5px;height:100%}
+.sql-mini-chart-value{font-size:.58rem;color:#48657a;font-weight:900;white-space:nowrap}
+.sql-mini-bar{width:min(100%,36px);min-height:4px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#72d3d0,#3467ed);transform-origin:bottom;animation:sqlGrow .65s cubic-bezier(.2,.75,.3,1) both}
+.sql-mini-chart-label{max-width:100%;font-size:.57rem;color:#75899a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes sqlGrow{from{transform:scaleY(.08);opacity:.2}to{transform:scaleY(1);opacity:1}}
+.sql-studio-lower{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;padding:0 16px 16px}
+.sql-challenge-panel{padding:17px}
+.sql-challenge-label{font-size:.62rem;color:#277d70;font-weight:950;letter-spacing:.12em;text-transform:uppercase}
+.sql-challenge-panel h3{margin:7px 0 8px;font-size:1rem;line-height:1.3;color:#16324b}
+.sql-challenge-panel p{margin:0;color:#64798b;font-size:.73rem}
+.sql-challenge-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.sql-hint-box,.sql-solution-box{display:none;margin-top:11px;padding:11px 12px;border-radius:10px;background:#f1f6fb;color:#49657a;font-size:.68rem;line-height:1.55}
+.sql-hint-box.is-open,.sql-solution-box.is-open{display:block;animation:sqlReveal .25s ease}
+.sql-solution-box pre{white-space:pre-wrap;word-break:break-word;font:.66rem/1.6 ui-monospace,monospace;background:#0d2034;color:#e1edf6;border-radius:9px;padding:11px;margin:9px 0}
+@keyframes sqlReveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.sql-insight-panel{padding:17px;border:1px solid #cfe4e0;border-radius:16px;background:linear-gradient(145deg,#f1fbf8,#f5f9ff)}
+.sql-insight-panel b{display:block;color:#1c6259;font-size:.76rem;margin-bottom:7px}
+.sql-insight-panel p{margin:0;color:#55746e;font-size:.73rem;line-height:1.6}
+.sql-next-link{display:inline-flex;gap:7px;align-items:center;margin-top:13px;color:#176b63;font-size:.72rem;font-weight:950;text-decoration:none}
+.sql-footnote{padding:0 18px 17px;color:#7b8c9b;font-size:.62rem}
+@media(max-width:850px){.sql-hub-hero,.sql-studio-hero{grid-template-columns:1fr}.sql-hub-visual{min-height:235px;max-width:500px;width:100%;margin:auto}.sql-hub-roadmap{grid-template-columns:repeat(2,1fr);row-gap:18px}.sql-road-step:nth-child(2):after,.sql-road-step:nth-child(4):after{display:none}.sql-studio-workspace{grid-template-columns:1fr}.sql-schema-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sql-table-item{margin:0}}
+@media(max-width:620px){.sql-learning-hub .cards{grid-template-columns:1fr}.sql-hub-stats{grid-template-columns:repeat(2,1fr)}.sql-hub-roadmap{grid-template-columns:1fr}.sql-road-step:not(:last-child):after{display:none}.sql-studio-workspace{padding:10px}.sql-studio-lower{grid-template-columns:1fr;padding:0 10px 10px}.sql-studio-progress{grid-template-columns:1fr;padding:12px 13px}.sql-complete-btn{justify-self:start}.sql-studio-hero{padding:20px}.sql-studio-visual{min-height:125px}.sql-flow{gap:4px}.sql-flow-card{min-width:0;flex:1;padding:9px 5px;font-size:.6rem}.sql-flow-card b{font-size:.73rem}.sql-editor-main textarea{min-height:210px;font-size:.74rem;padding:14px}.sql-schema-body{grid-template-columns:1fr 1fr}.sql-learning-hub .guide-card{padding:19px}}
+@media(prefers-reduced-motion:reduce){.sql-hub-visual *,.sql-studio *,.sql-road-step *,.sql-float-chip{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Give long first-run database preparation immediate, visible button feedback. */
+.sql-run-btn[aria-busy="true"] {
+  cursor: progress;
+  opacity: .86;
+}
+.sql-run-btn[aria-busy="true"]::after {
+  content: "";
+  display: inline-block;
+  width: .82em;
+  height: .82em;
+  margin-inline-start: .55em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -.08em;
+  animation: sql-studio-spin .7s linear infinite;
+}
+@keyframes sql-studio-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sql-run-btn[aria-busy="true"]::after { animation: none; }
+}

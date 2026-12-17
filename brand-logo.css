@@ -1,0 +1,26 @@
+/* Brand identity: scoped to the existing header wordmark. */
+.site-header .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.site-header .wordmark .brand-mark {
+  display: block;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  object-fit: contain;
+}
+.site-header .wordmark .wordmark-label {
+  display: inline-block;
+  line-height: 1.2;
+}
+@media (max-width: 420px) {
+  .site-header .wordmark { gap: 7px; }
+  .site-header .wordmark .brand-mark {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+}

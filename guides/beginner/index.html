@@ -1,0 +1,208 @@
+<!doctype html><html lang="en-IN"><head><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><meta name="description" content="A complete beginner PostgreSQL course with 12 sequenced modules, worked examples, expected results, exercises and answers."><link rel="canonical" href="https://deva-data.vercel.app/guides/beginner/"><link rel="alternate" type="application/rss+xml" title="SQL Learning Notes RSS" href="https://deva-data.vercel.app/feed.xml"><meta property="og:type" content="website"><meta property="og:title" content="Beginner SQL Course | Learn PostgreSQL from Zero | Devashis Sharma"><meta property="og:description" content="A complete beginner PostgreSQL course with 12 sequenced modules, worked examples, expected results, exercises and answers."><meta property="og:url" content="https://deva-data.vercel.app/guides/beginner/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Beginner SQL Course | Learn PostgreSQL from Zero | Devashis Sharma"><meta name="twitter:description" content="A complete beginner PostgreSQL course with 12 sequenced modules, worked examples, expected results, exercises and answers."><title>Beginner SQL Course | Learn PostgreSQL from Zero | Devashis Sharma</title><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"CollectionPage","name":"SQL Learning Notes","url":"https://deva-data.vercel.app/guides/","description":"Practical PostgreSQL guides for beginner data analysts, with sample retail data and business-focused SQL examples.","inLanguage":"en-IN","author":{"@type":"Person","name":"Devashis Sharma","url":"https://deva-data.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://deva-data.vercel.app/"},{"@type":"ListItem","position":2,"name":"SQL Guides","item":"https://deva-data.vercel.app/guides/"}]}]}</script><style>
+:root{--bg:#f5f7fa;--paper:#fff;--ink:#182538;--text:#435064;--muted:#5d6878;--line:#dce3eb;--blue:#315fe8;--navy:#17243a;--max:900px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}.head{min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--ink)}.head nav{display:flex;gap:18px;font-size:13px;font-weight:650}
+main{padding:44px 0 72px}.crumb{font-size:12px;color:var(--muted);margin-bottom:22px}.eyebrow{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#2449bd;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,49px);line-height:1.12;letter-spacing:-.045em;margin:0 0 16px}h2{font-size:25px;line-height:1.25;letter-spacing:-.025em;margin:38px 0 12px}h3{font-size:18px;line-height:1.3;margin:24px 0 8px}p{margin:12px 0;color:var(--text)}.dek{font-size:18px;line-height:1.65;color:#4b5c72;max-width:760px}.meta{font-size:12px;color:var(--muted);margin:16px 0 27px}
+article,.panel{background:#fff;border:1px solid var(--line);padding:clamp(22px,4vw,38px);border-radius:8px}.note{border-left:3px solid var(--blue);padding:12px 16px;background:#edf2fb;color:#34445a;font-size:14px;margin:22px 0}.note strong{color:var(--ink)}
+pre{overflow:auto;background:#101a2b;color:#e4ebf6;border-radius:8px;padding:17px 19px;font:13px/1.65 Consolas,Monaco,monospace;margin:16px 0 20px}code{font-family:Consolas,Monaco,monospace;font-size:.92em}.inline-code{background:#eef2f7;padding:2px 5px;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:13px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px 10px}th{background:#f0f3f8;color:#24344b;font-weight:750}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.guide-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px}.guide-card h2{font-size:19px;margin:7px 0}.tag{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#2449bd;font-weight:800}
+ul,ol{padding-left:23px;color:var(--text)}li{margin:8px 0}.cta{padding:17px 19px;background:#eef2f9;border-radius:8px;margin:24px 0}.cta strong{display:block;color:var(--ink);margin-bottom:5px}
+footer{border-top:1px solid var(--line);padding:20px 0;font-size:12px;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:12px}
+@media(max-width:640px){.head{align-items:flex-start;flex-direction:column;padding:14px 0}.head nav{gap:14px;flex-wrap:wrap}.cards{grid-template-columns:1fr}main{padding-top:30px}.dek{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><link rel="stylesheet" href="/responsive-system.css?v=12"><link rel="stylesheet" href="/sql-studio.css?v=1"><link rel="stylesheet" href="/sql-paths.css?v=1"><link rel="stylesheet" href="/brand-logo.css?v=1"><link rel="stylesheet" href="/motion-graphics.css?v=1"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/" aria-label="DEVA DATA, home"><img class="brand-mark" src="/brand-mark.png" width="32" height="32" alt=""><span class="wordmark-label">DEVA DATA</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
+      <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <button class="menu-backdrop" type="button" aria-label="Close navigation" aria-hidden="true" tabindex="-1"></button>
+    <div class="header-right">
+      <nav class="nav" id="primary-nav" aria-label="Main navigation">
+        <a href="/#skills">Skills</a>
+        <a href="/#work">SQL Practice</a>
+        <a href="/guides/">SQL Guides</a>
+        <a href="/projects/retail-sales-analysis/">Case Study</a>
+        <a href="/resources/">Resources</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      
+    </div>
+  </div>
+</header><main id="main" class="wrap sql-track-page" data-sql-progress="beginner"><div class="path-wrap"><section class="track-top"><div class="track-topline"><a class="track-breadcrumb-link" href="/guides/">← All SQL learning paths</a><nav class="track-switch"><a class="active" href="/guides/beginner/">Beginner</a><a  href="/guides/advanced/">Advanced</a></nav></div><p class="crumb"><a href="/">Home</a> / <a href="/guides/">SQL Guides</a> / Beginner</p><p class="eyebrow">Track 01 · Start from zero</p><h1>Beginner SQL: build the foundations properly.</h1><p class="dek">A complete PostgreSQL course from the first database concept to business-focused analysis. Understand a concept, study a worked query, check the output and practise the pattern.</p><div class="track-stats"><span>12 sequenced modules</span><span>PostgreSQL focused</span><span>Worked examples</span><span>Practice answers</span></div><div class="progress-card"><div><b>Your learning progress</b><small>Tick a lesson when you can explain and apply the pattern without copying.</small></div><div class="progress-count" data-progress-count>0 / 12 lessons completed</div><div class="progress-track"><span data-progress-bar></span></div></div></section><div class="lesson-layout"><aside class="lesson-index"><b>Course roadmap</b><a href="#b1">01 · Database foundations</a><a href="#b2">02 · SELECT</a><a href="#b3">03 · WHERE and NULL</a><a href="#b4">04 · ORDER BY / LIMIT</a><a href="#b5">05 · Expressions and CASE</a><a href="#b6">06 · Aggregates</a><a href="#b7">07 · GROUP BY / HAVING</a><a href="#b8">08 · JOINs</a><a href="#b9">09 · Subqueries / CTEs</a><a href="#b10">10 · Data changes</a><a href="#b11">11 · Constraints / views</a><a href="#b12">12 · Analyst capstone</a></aside><div class="lesson-stack"><details class="lesson" id="b1"><summary><span class="lesson-number">01</span><span class="lesson-heading"><strong>Database foundations + first PostgreSQL lab</strong><small>Database, table, rows, keys, relationships and data types</small></span></summary><div class="lesson-body">
+<p>A database is an organised collection of related data. A table stores one entity, a row is one record, and a column is one attribute. PostgreSQL is the database system; SQL is the language used to query it. A primary key uniquely identifies a row; a foreign key links one table to another.</p>
+<pre><code>DROP TABLE IF EXISTS orders;
+DROP TABLE IF EXISTS customers;
+
+CREATE TABLE customers (
+  customer_id INTEGER PRIMARY KEY,
+  full_name TEXT NOT NULL,
+  email TEXT UNIQUE,
+  signup_date DATE NOT NULL
+);
+
+CREATE TABLE orders (
+  order_id INTEGER PRIMARY KEY,
+  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),
+  order_date DATE NOT NULL,
+  city TEXT NOT NULL,
+  category TEXT NOT NULL,
+  product_name TEXT NOT NULL,
+  quantity INTEGER NOT NULL CHECK (quantity &gt; 0),
+  unit_price NUMERIC(10,2) NOT NULL CHECK (unit_price &gt;= 0),
+  discount_pct NUMERIC(5,2) NOT NULL DEFAULT 0
+    CHECK (discount_pct BETWEEN 0 AND 100),
+  status TEXT NOT NULL CHECK (status IN ('completed','pending','cancelled'))
+);
+
+INSERT INTO customers VALUES
+(1,'Maya Sen','maya@example.com','2025-10-10'),
+(2,'Arjun Roy','arjun@example.com','2025-11-12'),
+(3,'Nisha Das','nisha@example.com','2025-12-01'),
+(4,'Kabir Shah','kabir@example.com','2025-12-18'),
+(5,'Isha Paul','isha@example.com','2026-01-02'),
+(6,'Rohan Ghosh','rohan@example.com','2026-01-08');
+
+INSERT INTO orders VALUES
+(1001,1,'2026-01-05','Kolkata','Electronics','Headphones',2,15000,10,'completed'),
+(1002,2,'2026-01-06','Kolkata','Furniture','Desk',1,8000,0,'completed'),
+(1003,3,'2026-01-07','Delhi','Electronics','Smart watch',1,12000,5,'completed'),
+(1004,4,'2026-01-08','Mumbai','Grocery','Pantry pack',5,500,0,'completed'),
+(1005,1,'2026-01-10','Kolkata','Grocery','Coffee beans',3,400,10,'completed'),
+(1006,5,'2026-01-11','Delhi','Furniture','Chair',2,7000,15,'pending'),
+(1007,2,'2026-01-12','Kolkata','Electronics','Keyboard',1,15000,0,'cancelled'),
+(1008,4,'2026-01-13','Mumbai','Electronics','Monitor',1,9000,5,'completed');</code></pre>
+<div class="lesson-callout"><strong>Why separate customers and orders?</strong> One customer can have many orders. Store customer details once and connect orders through customer_id.</div>
+<p>Run <code>SELECT * FROM customers;</code> and <code>SELECT * FROM orders;</code>. Expected: 6 customers and 8 order rows. The DROP statements intentionally replace these tables, so use a practice database.</p>
+<div class="practice-box"><strong>Practice</strong><p>Explain why customer_id is a foreign key in orders.</p><details><summary>Reveal a worked answer</summary><pre><code>A customer can place many orders. The foreign key connects each order to one customer record and prevents an order from pointing to a customer that does not exist.</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="b2"><summary><span class="lesson-number">02</span><span class="lesson-heading"><strong>SELECT, aliases and DISTINCT</strong><small>Choose columns and remove duplicate values</small></span></summary><div class="lesson-body">
+<p><code>SELECT</code> chooses columns and <code>FROM</code> chooses the table. An alias changes the output heading, not stored data. <code>DISTINCT</code> returns unique combinations of selected values.</p>
+<pre><code>SELECT order_id, product_name, quantity
+FROM orders;
+
+SELECT order_id, product_name AS product,
+       unit_price AS price_per_unit
+FROM orders;
+
+SELECT DISTINCT city
+FROM orders
+ORDER BY city;</code></pre>
+<p>Expected unique cities: Delhi, Kolkata, Mumbai. Avoid <code>SELECT *</code> in production analysis because it returns unnecessary columns and makes downstream code fragile.</p>
+<div class="practice-box"><strong>Practice</strong><p>Return order_id, order_date and status. Then list every unique product category.</p><details><summary>Reveal a worked answer</summary><pre><code>SELECT order_id,order_date,status FROM orders;\n\nSELECT DISTINCT category FROM orders ORDER BY category;</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="b3"><summary><span class="lesson-number">03</span><span class="lesson-heading"><strong>WHERE filters + NULL</strong><small>Comparison operators, AND / OR, IN, BETWEEN, LIKE and missing values</small></span></summary><div class="lesson-body">
+<p><code>WHERE</code> filters source rows before grouping. Use <code>=</code>, <code>&lt;&gt;</code>, <code>&gt;</code>, <code>&gt;=</code>, and combine conditions with <code>AND</code>/<code>OR</code>. Parentheses make complex logic explicit.</p>
+<pre><code>SELECT order_id,city,status
+FROM orders
+WHERE status='completed'
+  AND city IN ('Kolkata','Mumbai');
+
+SELECT order_id,unit_price
+FROM orders
+WHERE unit_price BETWEEN 500 AND 10000;
+
+SELECT customer_id,full_name
+FROM customers
+WHERE full_name ILIKE 'm%';</code></pre>
+<p><code>BETWEEN</code> includes both endpoints. <code>LIKE</code> is pattern matching; PostgreSQL's <code>ILIKE</code> ignores case. Use <code>IS NULL</code> or <code>IS NOT NULL</code> for missing values. NULL is not zero or an empty string.</p>
+<div class="practice-box"><strong>Practice</strong><p>List completed orders from Delhi or Mumbai priced above 1,000.</p><details><summary>Reveal a worked answer</summary><pre><code>SELECT order_id,city,unit_price FROM orders WHERE status='completed' AND city IN ('Delhi','Mumbai') AND unit_price &gt; 1000 ORDER BY unit_price DESC;</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="b4"><summary><span class="lesson-number">04</span><span class="lesson-heading"><strong>ORDER BY, LIMIT and pagination</strong><small>Sort results reliably and select top rows</small></span></summary><div class="lesson-body">
+<p><code>ORDER BY</code> sorts the final output. <code>ASC</code> is ascending, <code>DESC</code> descending. <code>LIMIT</code> restricts row count. Add a tie-breaker so tied values have stable order.</p>
+<pre><code>SELECT order_id,product_name,unit_price
+FROM orders
+ORDER BY unit_price DESC,order_id ASC
+LIMIT 3;</code></pre>
+<table class="lesson-output"><tr><th>order_id</th><th>unit_price</th></tr><tr><td>1001</td><td>15000.00</td></tr><tr><td>1007</td><td>15000.00</td></tr><tr><td>1003</td><td>12000.00</td></tr></table>
+<p>Without <code>ORDER BY</code>, row order is not guaranteed. Large <code>OFFSET</code> values can be slow; keyset pagination is often better for large datasets.</p>
+<div class="practice-box"><strong>Practice</strong><p>Show the five most recent orders with order_id as a tie-breaker.</p><details><summary>Reveal a worked answer</summary><pre><code>SELECT order_id,order_date,product_name FROM orders ORDER BY order_date DESC,order_id DESC LIMIT 5;</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="b5"><summary><span class="lesson-number">05</span><span class="lesson-heading"><strong>Calculated columns, CASE and functions</strong><small>Arithmetic, conditional labels, dates and NULL handling</small></span></summary><div class="lesson-body">
+<p>SQL can calculate new values while reading data. In this course, <strong>net revenue</strong> means quantity × unit price × (1 − discount percentage / 100). It excludes pending and cancelled orders in revenue examples.</p>
+<pre><code>SELECT order_id,
+ quantity*unit_price AS gross_revenue,
+ ROUND(quantity*unit_price*(1-discount_pct/100),2) AS net_revenue,
+ CASE
+   WHEN discount_pct=0 THEN 'No discount'
+   WHEN discount_pct&lt;=10 THEN 'Standard discount'
+   ELSE 'High discount'
+ END AS discount_band,
+ DATE_TRUNC('month',order_date)::date AS order_month
+FROM orders;</code></pre>
+<p><code>COALESCE(value,fallback)</code> replaces NULL with a fallback. Useful functions include <code>ROUND</code>, <code>LOWER</code>, <code>UPPER</code>, <code>EXTRACT</code> and <code>DATE_TRUNC</code>.</p>
+<div class="practice-box"><strong>Practice</strong><p>Create value_band labelled High Value when quantity × unit_price is at least 10,000.</p><details><summary>Reveal a worked answer</summary><pre><code>SELECT order_id,quantity*unit_price AS order_value,CASE WHEN quantity*unit_price &gt;= 10000 THEN 'High Value' ELSE 'Regular' END AS value_band FROM orders;</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="b6"><summary><span class="lesson-number">06</span><span class="lesson-heading"><strong>Aggregate functions</strong><small>COUNT, COUNT DISTINCT, SUM, AVG, MIN and MAX</small></span></summary><div class="lesson-body">
+<p>Aggregates summarise many rows. <code>COUNT(*)</code> counts rows; <code>COUNT(column)</code> counts non-NULL values; <code>COUNT(DISTINCT column)</code> counts unique non-NULL values. <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> give common summaries.</p>
+<pre><code>SELECT COUNT(*) AS completed_lines,
+ COUNT(DISTINCT customer_id) AS unique_buyers,
+ ROUND(SUM(quantity*unit_price*(1-discount_pct/100)),2) AS net_revenue,
+ ROUND(AVG(unit_price),2) AS avg_unit_price
+FROM orders
+WHERE status='completed';</code></pre>
+<table class="lesson-output"><tr><th>completed_lines</th><th>unique_buyers</th><th>net_revenue</th></tr><tr><td>6</td><td>4</td><td>58530.00</td></tr></table>
+<p>PostgreSQL also supports conditional aggregate <code>FILTER (WHERE ...)</code>, which appears in the Advanced path.</p>
+<div class="practice-box"><strong>Practice</strong><p>Find the highest unit price among completed orders.</p><details><summary>Reveal a worked answer</summary><pre><code>SELECT MAX(unit_price) AS highest_unit_price FROM orders WHERE status='completed';</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="b7"><summary><span class="lesson-number">07</span><span class="lesson-heading"><strong>GROUP BY and HAVING</strong><small>Build grouped reports and filter groups after aggregation</small></span></summary><div class="lesson-body">
+<p><code>GROUP BY</code> creates one result row per group. <code>HAVING</code> filters groups after aggregation. <code>WHERE</code> filters source rows before groups are created.</p>
+<pre><code>SELECT city,
+ ROUND(SUM(quantity*unit_price*(1-discount_pct/100)),2) AS net_revenue,
+ COUNT(*) AS order_lines
+FROM orders
+WHERE status='completed'
+GROUP BY city
+HAVING SUM(quantity*unit_price*(1-discount_pct/100)) &gt; 10000
+ORDER BY net_revenue DESC;</code></pre>
+<table class="lesson-output"><tr><th>city</th><th>net_revenue</th><th>order_lines</th></tr><tr><td>Kolkata</td><td>36080.00</td><td>3</td></tr><tr><td>Delhi</td><td>11400.00</td><td>1</td></tr><tr><td>Mumbai</td><td>11050.00</td><td>2</td></tr></table>
+<div class="lesson-callout"><strong>Logical query model:</strong> FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT. This describes logical processing, not the physical execution plan.</div>
+<div class="practice-box"><strong>Practice</strong><p>Calculate completed net revenue by category and keep categories above 5,000.</p><details><summary>Reveal a worked answer</summary><pre><code>SELECT category,ROUND(SUM(quantity*unit_price*(1-discount_pct/100)),2) AS net_revenue FROM orders WHERE status='completed' GROUP BY category HAVING SUM(quantity*unit_price*(1-discount_pct/100)) &gt; 5000 ORDER BY net_revenue DESC;</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="b8"><summary><span class="lesson-number">08</span><span class="lesson-heading"><strong>JOINs and table relationships</strong><small>INNER JOIN, LEFT JOIN, unmatched records and duplicate traps</small></span></summary><div class="lesson-body">
+<p>JOIN combines related rows. <code>INNER JOIN</code> keeps matches. <code>LEFT JOIN</code> keeps every left-side row and fills missing right-side values with NULL.</p>
+<pre><code>SELECT c.customer_id,c.full_name,
+ COUNT(o.order_id) AS completed_orders,
+ COALESCE(ROUND(SUM(o.quantity*o.unit_price*(1-o.discount_pct/100)),2),0) AS net_revenue
+FROM customers c
+LEFT JOIN orders o
+ ON o.customer_id=c.customer_id
+ AND o.status='completed'
+GROUP BY c.customer_id,c.full_name
+ORDER BY net_revenue DESC;</code></pre>
+<p>Keep the status condition in <code>ON</code> to preserve customers with no completed orders. Moving it to WHERE can remove their NULL-extended rows. Check the grain of joined tables: one-to-many joins can inflate totals.</p>
+<div class="practice-box"><strong>Practice</strong><p>List every customer, including Rohan Ghosh who has no order.</p><details><summary>Reveal a worked answer</summary><pre><code>SELECT c.full_name,o.order_id,o.status FROM customers c LEFT JOIN orders o ON o.customer_id=c.customer_id ORDER BY c.customer_id,o.order_id;</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="b9"><summary><span class="lesson-number">09</span><span class="lesson-heading"><strong>Subqueries and CTEs</strong><small>Break multi-step questions into readable query blocks</small></span></summary><div class="lesson-body">
+<p>A subquery is nested inside another query. A CTE (<code>WITH</code>) names a query step so a multi-step analysis is easier to read.</p>
+<pre><code>WITH customer_revenue AS (
+ SELECT customer_id,
+  SUM(quantity*unit_price*(1-discount_pct/100)) AS revenue
+ FROM orders
+ WHERE status='completed'
+ GROUP BY customer_id
+)
+SELECT customer_id,ROUND(revenue,2) AS revenue
+FROM customer_revenue
+WHERE revenue &gt; (SELECT AVG(revenue) FROM customer_revenue)
+ORDER BY revenue DESC;</code></pre>
+<p><code>EXISTS</code> checks whether at least one matching record exists. It is useful for questions such as “which customers have at least one completed order?”</p>
+<div class="practice-box"><strong>Practice</strong><p>Find order lines priced above the average unit price.</p><details><summary>Reveal a worked answer</summary><pre><code>SELECT order_id,product_name,unit_price FROM orders WHERE unit_price &gt; (SELECT AVG(unit_price) FROM orders) ORDER BY unit_price DESC;</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="b10"><summary><span class="lesson-number">10</span><span class="lesson-heading"><strong>INSERT, UPDATE, DELETE and transactions</strong><small>Change data safely and know how to undo practice edits</small></span></summary><div class="lesson-body">
+<p><code>INSERT</code> adds rows, <code>UPDATE</code> modifies them and <code>DELETE</code> removes them. Preview the target rows before changing data. A transaction makes statements atomic.</p>
+<pre><code>BEGIN;
+SELECT * FROM orders WHERE order_id=1006;
+UPDATE orders SET status='completed' WHERE order_id=1006;
+SELECT * FROM orders WHERE order_id=1006;
+ROLLBACK; -- undo this practice change</code></pre>
+<p>Use <code>COMMIT</code> to save a transaction permanently and <code>ROLLBACK</code> to undo it. Never run UPDATE or DELETE until you have checked its WHERE condition with SELECT. A missing WHERE clause can change every row.</p>
+<div class="practice-box"><strong>Practice</strong><p>Insert a practice order for customer 6, inspect it, then roll back.</p><details><summary>Reveal a worked answer</summary><pre><code>BEGIN; INSERT INTO orders(order_id,customer_id,order_date,city,category,product_name,quantity,unit_price,discount_pct,status) VALUES(1009,6,'2026-01-15','Jaipur','Books','SQL Handbook',1,650,0,'pending'); SELECT * FROM orders WHERE order_id=1009; ROLLBACK;</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="b11"><summary><span class="lesson-number">11</span><span class="lesson-heading"><strong>Constraints, views and set operations</strong><small>Protect records and reuse query logic</small></span></summary><div class="lesson-body">
+<p>Constraints protect data: PRIMARY KEY identifies rows; FOREIGN KEY protects relationships; NOT NULL requires a value; UNIQUE prevents duplicates; CHECK validates a condition. A view stores a reusable query definition.</p>
+<pre><code>CREATE VIEW completed_order_revenue AS
+SELECT order_id,customer_id,
+ ROUND(quantity*unit_price*(1-discount_pct/100),2) AS net_revenue
+FROM orders WHERE status='completed';
+
+SELECT * FROM completed_order_revenue
+ORDER BY net_revenue DESC;</code></pre>
+<p><code>UNION</code> combines compatible result sets and removes duplicates. <code>UNION ALL</code> keeps duplicates. <code>INTERSECT</code> returns shared rows and <code>EXCEPT</code> returns rows in the first set but not the second.</p>
+<div class="practice-box"><strong>Practice</strong><p>Use UNION to list cities with completed Electronics or Furniture orders.</p><details><summary>Reveal a worked answer</summary><pre><code>SELECT city FROM orders WHERE status='completed' AND category='Electronics' UNION SELECT city FROM orders WHERE status='completed' AND category='Furniture' ORDER BY city;</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="b12"><summary><span class="lesson-number">12</span><span class="lesson-heading"><strong>Data quality + analyst capstone</strong><small>Translate a business question into a defensible result</small></span></summary><div class="lesson-body">
+<p>Start with the business question, row grain, metric definition and inclusion rules. Then query, validate and explain limitations. Question: <strong>which city generates the most completed net revenue?</strong></p>
+<pre><code>SELECT city,
+ COUNT(*) AS completed_order_lines,
+ COUNT(DISTINCT customer_id) AS unique_buyers,
+ ROUND(SUM(quantity*unit_price*(1-discount_pct/100)),2) AS net_revenue
+FROM orders
+WHERE status='completed'
+GROUP BY city
+ORDER BY net_revenue DESC;</code></pre>
+<table class="lesson-output"><tr><th>city</th><th>order_lines</th><th>buyers</th><th>net_revenue</th></tr><tr><td>Kolkata</td><td>3</td><td>2</td><td>36080.00</td></tr><tr><td>Delhi</td><td>1</td><td>1</td><td>11400.00</td></tr><tr><td>Mumbai</td><td>2</td><td>1</td><td>11050.00</td></tr></table>
+<ul><li>Are pending and cancelled orders excluded?</li><li>Is discount applied exactly once?</li><li>Do city totals sum to 58,530.00?</li><li>Does the join preserve the intended row grain?</li><li>Can another analyst reproduce your result?</li></ul>
+<div class="practice-box"><strong>Practice</strong><p>Write net revenue by category for completed orders. Expected totals: Electronics 46,950; Furniture 8,000; Grocery 3,580.</p><details><summary>Reveal a worked answer</summary><pre><code>SELECT category,ROUND(SUM(quantity*unit_price*(1-discount_pct/100)),2) AS net_revenue FROM orders WHERE status='completed' GROUP BY category ORDER BY net_revenue DESC;</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details></div></div><section class="track-capstone"><h2>Beginner capstone: retail revenue analysis</h2><p>Build the lab tables, calculate completed net revenue, compare cities and categories, validate the total of 58,530.00 and explain the exclusions in your metric.</p><div class="track-resources"><a href="/data/retail-orders-practice.csv" download>Download practice CSV</a><a href="/projects/retail-sales-analysis/">Open retail case study</a><a href="https://www.postgresql.org/docs/current/tutorial.html" target="_blank" rel="noopener noreferrer">Official PostgreSQL tutorial ↗</a></div></section><div class="track-endnav"><a href="/guides/">← All learning paths</a><a href="/guides/advanced/">Continue to Advanced SQL →</a></div></div></main><footer><div class="wrap foot"><span>These notes come from the SQL practice I’m doing myself.</span><a href="/feed.xml">RSS feed</a></div></footer><button class="back-to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><script defer src="/site.js?v=5"></script><script defer src="/sql-paths.js?v=1"></script><script defer src="/motion-graphics.js?v=1"></script></body></html>

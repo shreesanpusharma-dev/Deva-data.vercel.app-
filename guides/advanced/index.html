@@ -1,0 +1,247 @@
+<!doctype html><html lang="en-IN"><head><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><meta name="description" content="Advanced PostgreSQL course covering window functions, CTEs, cohorts, query plans, indexes, transactions, JSONB and data modelling."><link rel="canonical" href="https://deva-data.vercel.app/guides/advanced/"><link rel="alternate" type="application/rss+xml" title="SQL Learning Notes RSS" href="https://deva-data.vercel.app/feed.xml"><meta property="og:type" content="website"><meta property="og:title" content="Advanced SQL Course | PostgreSQL for Data Analysts | Devashis Sharma"><meta property="og:description" content="Advanced PostgreSQL course covering window functions, CTEs, cohorts, query plans, indexes, transactions, JSONB and data modelling."><meta property="og:url" content="https://deva-data.vercel.app/guides/advanced/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Advanced SQL Course | PostgreSQL for Data Analysts | Devashis Sharma"><meta name="twitter:description" content="Advanced PostgreSQL course covering window functions, CTEs, cohorts, query plans, indexes, transactions, JSONB and data modelling."><title>Advanced SQL Course | PostgreSQL for Data Analysts | Devashis Sharma</title><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"CollectionPage","name":"SQL Learning Notes","url":"https://deva-data.vercel.app/guides/","description":"Practical PostgreSQL guides for beginner data analysts, with sample retail data and business-focused SQL examples.","inLanguage":"en-IN","author":{"@type":"Person","name":"Devashis Sharma","url":"https://deva-data.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://deva-data.vercel.app/"},{"@type":"ListItem","position":2,"name":"SQL Guides","item":"https://deva-data.vercel.app/guides/"}]}]}</script><style>
+:root{--bg:#f5f7fa;--paper:#fff;--ink:#182538;--text:#435064;--muted:#5d6878;--line:#dce3eb;--blue:#315fe8;--navy:#17243a;--max:900px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}.head{min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--ink)}.head nav{display:flex;gap:18px;font-size:13px;font-weight:650}
+main{padding:44px 0 72px}.crumb{font-size:12px;color:var(--muted);margin-bottom:22px}.eyebrow{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#2449bd;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,49px);line-height:1.12;letter-spacing:-.045em;margin:0 0 16px}h2{font-size:25px;line-height:1.25;letter-spacing:-.025em;margin:38px 0 12px}h3{font-size:18px;line-height:1.3;margin:24px 0 8px}p{margin:12px 0;color:var(--text)}.dek{font-size:18px;line-height:1.65;color:#4b5c72;max-width:760px}.meta{font-size:12px;color:var(--muted);margin:16px 0 27px}
+article,.panel{background:#fff;border:1px solid var(--line);padding:clamp(22px,4vw,38px);border-radius:8px}.note{border-left:3px solid var(--blue);padding:12px 16px;background:#edf2fb;color:#34445a;font-size:14px;margin:22px 0}.note strong{color:var(--ink)}
+pre{overflow:auto;background:#101a2b;color:#e4ebf6;border-radius:8px;padding:17px 19px;font:13px/1.65 Consolas,Monaco,monospace;margin:16px 0 20px}code{font-family:Consolas,Monaco,monospace;font-size:.92em}.inline-code{background:#eef2f7;padding:2px 5px;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:13px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px 10px}th{background:#f0f3f8;color:#24344b;font-weight:750}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.guide-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px}.guide-card h2{font-size:19px;margin:7px 0}.tag{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#2449bd;font-weight:800}
+ul,ol{padding-left:23px;color:var(--text)}li{margin:8px 0}.cta{padding:17px 19px;background:#eef2f9;border-radius:8px;margin:24px 0}.cta strong{display:block;color:var(--ink);margin-bottom:5px}
+footer{border-top:1px solid var(--line);padding:20px 0;font-size:12px;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:12px}
+@media(max-width:640px){.head{align-items:flex-start;flex-direction:column;padding:14px 0}.head nav{gap:14px;flex-wrap:wrap}.cards{grid-template-columns:1fr}main{padding-top:30px}.dek{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><link rel="stylesheet" href="/responsive-system.css?v=12"><link rel="stylesheet" href="/sql-studio.css?v=1"><link rel="stylesheet" href="/sql-paths.css?v=1"><link rel="stylesheet" href="/brand-logo.css?v=1"><link rel="stylesheet" href="/motion-graphics.css?v=1"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/" aria-label="DEVA DATA, home"><img class="brand-mark" src="/brand-mark.png" width="32" height="32" alt=""><span class="wordmark-label">DEVA DATA</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
+      <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <button class="menu-backdrop" type="button" aria-label="Close navigation" aria-hidden="true" tabindex="-1"></button>
+    <div class="header-right">
+      <nav class="nav" id="primary-nav" aria-label="Main navigation">
+        <a href="/#skills">Skills</a>
+        <a href="/#work">SQL Practice</a>
+        <a href="/guides/">SQL Guides</a>
+        <a href="/projects/retail-sales-analysis/">Case Study</a>
+        <a href="/resources/">Resources</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      
+    </div>
+  </div>
+</header><main id="main" class="wrap sql-track-page" data-sql-progress="advanced"><div class="path-wrap"><section class="track-top"><div class="track-topline"><a class="track-breadcrumb-link" href="/guides/">← All SQL learning paths</a><nav class="track-switch"><a  href="/guides/beginner/">Beginner</a><a class="active" href="/guides/advanced/">Advanced</a></nav></div><p class="crumb"><a href="/">Home</a> / <a href="/guides/">SQL Guides</a> / Advanced</p><p class="eyebrow">Track 02 · Analyst / professional level</p><h1>Advanced SQL: solve harder problems with confidence.</h1><p class="dek">Move beyond syntax into analytical SQL, query design, performance, data modelling and PostgreSQL operations. This path assumes you can already write joins, aggregations and subqueries.</p><div class="track-stats"><span>16 sequenced modules</span><span>PostgreSQL focused</span><span>Worked examples</span><span>Practice answers</span></div><div class="progress-card"><div><b>Your learning progress</b><small>Tick a lesson when you can explain and apply the pattern without copying.</small></div><div class="progress-count" data-progress-count>0 / 16 lessons completed</div><div class="progress-track"><span data-progress-bar></span></div></div></section><div class="path-note"><strong>Prerequisite check:</strong> be comfortable with SELECT, WHERE, GROUP BY, HAVING, JOIN, CASE and subqueries. If not, complete the <a href="/guides/beginner/">Beginner curriculum</a> first.</div><div class="lesson-layout"><aside class="lesson-index"><b>Course roadmap</b><a href="#a1">01 · Grain and metric contracts</a><a href="#a2">02 · Window ranking</a><a href="#a3">03 · Frames and time series</a><a href="#a4">04 · Advanced aggregates</a><a href="#a5">05 · CTEs and recursion</a><a href="#a6">06 · LATERAL joins</a><a href="#a7">07 · EXISTS and DISTINCT ON</a><a href="#a8">08 · Cohort retention</a><a href="#a9">09 · Funnels and RFM</a><a href="#a10">10 · Data modelling</a><a href="#a11">11 · JSONB</a><a href="#a12">12 · Indexes</a><a href="#a13">13 · Query plans</a><a href="#a14">14 · Transactions</a><a href="#a15">15 · UPSERT / RETURNING</a><a href="#a16">16 · Production readiness</a></aside><div class="lesson-stack"><details class="lesson" id="a1"><summary><span class="lesson-number">01</span><span class="lesson-heading"><strong>Advanced SQL mindset: grain and metric contracts</strong><small>Define row unit, inclusion rules and edge cases before querying</small></span></summary><div class="lesson-body">
+<p>Advanced SQL is about correct, explainable results. Document the <strong>grain</strong>, dimensions, measures, filters, time window, currency and NULL rules first. In this dataset, one orders row is one order line. A one-to-many join can multiply those lines and inflate revenue.</p>
+<pre><code>SELECT COUNT(*) AS completed_lines,
+ COUNT(DISTINCT customer_id) AS unique_buyers,
+ ROUND(SUM(quantity*unit_price*(1-discount_pct/100)),2) AS net_revenue
+FROM orders
+WHERE status='completed'
+ AND order_date&gt;=DATE '2026-01-01'
+ AND order_date&lt;DATE '2026-02-01';</code></pre>
+<div class="practice-box"><strong>Practice</strong><p>A join repeats each order row three times. What happens to the revenue sum?</p><details><summary>Reveal a worked answer</summary><pre><code>The sum is tripled. Fix the join grain, aggregate child data before joining, or define a valid allocation rule.</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="a2"><summary><span class="lesson-number">02</span><span class="lesson-heading"><strong>Window functions: ranking and top-N</strong><small>ROW_NUMBER, RANK, DENSE_RANK and PARTITION BY</small></span></summary><div class="lesson-body">
+<p>Window functions calculate across related rows without collapsing them. <code>PARTITION BY</code> resets calculations by group; <code>ORDER BY</code> defines sequence or ranking.</p>
+<pre><code>WITH completed AS (
+ SELECT *,quantity*unit_price*(1-discount_pct/100) AS net_revenue
+ FROM orders WHERE status='completed'
+)
+SELECT city,order_id,ROUND(net_revenue,2),
+ ROW_NUMBER() OVER(PARTITION BY city ORDER BY net_revenue DESC,order_id) AS row_num,
+ RANK() OVER(PARTITION BY city ORDER BY net_revenue DESC) AS revenue_rank,
+ DENSE_RANK() OVER(PARTITION BY city ORDER BY net_revenue DESC) AS dense_rank
+FROM completed ORDER BY city,row_num;</code></pre>
+<p><code>ROW_NUMBER</code> is unique, <code>RANK</code> leaves gaps after ties, and <code>DENSE_RANK</code> does not. Add a deterministic tie-breaker for top-N queries.</p>
+<div class="practice-box"><strong>Practice</strong><p>Return the top two completed order lines in every city.</p><details><summary>Reveal a worked answer</summary><pre><code>SELECT * FROM (SELECT city,order_id,quantity*unit_price*(1-discount_pct/100) AS revenue,ROW_NUMBER() OVER(PARTITION BY city ORDER BY quantity*unit_price*(1-discount_pct/100) DESC,order_id) AS rn FROM orders WHERE status='completed') q WHERE rn&lt;=2;</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="a3"><summary><span class="lesson-number">03</span><span class="lesson-heading"><strong>Window frames and time series</strong><small>Running totals, moving averages, LAG and ROWS / RANGE</small></span></summary><div class="lesson-body">
+<p>A window frame decides which nearby rows feed the calculation. A cumulative total starts at unbounded preceding and ends at the current row. A moving average needs an explicit frame.</p>
+<pre><code>WITH daily AS (
+ SELECT order_date,SUM(quantity*unit_price*(1-discount_pct/100)) AS revenue
+ FROM orders WHERE status='completed' GROUP BY order_date
+)
+SELECT order_date,revenue,
+ SUM(revenue) OVER(ORDER BY order_date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_revenue,
+ AVG(revenue) OVER(ORDER BY order_date ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS trailing_3_row_avg,
+ LAG(revenue) OVER(ORDER BY order_date) AS prior_day_revenue
+FROM daily ORDER BY order_date;</code></pre>
+<p><code>ROWS</code> counts physical rows; <code>RANGE</code> considers ordering-value ranges and peers. Three rows are not necessarily three calendar days if dates are missing. Use a date spine for calendar-day analysis.</p>
+<div class="practice-box"><strong>Practice</strong><p>Calculate cumulative revenue per city ordered by date and order_id.</p><details><summary>Reveal a worked answer</summary><pre><code>SUM(net_revenue) OVER(PARTITION BY city ORDER BY order_date,order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="a4"><summary><span class="lesson-number">04</span><span class="lesson-heading"><strong>Advanced aggregation: FILTER, ROLLUP and CUBE</strong><small>Conditional measures and multiple subtotal levels</small></span></summary><div class="lesson-body">
+<p>PostgreSQL supports conditional aggregate <code>FILTER</code>, plus multi-level summaries with <code>ROLLUP</code>, <code>CUBE</code> and <code>GROUPING SETS</code>.</p>
+<pre><code>SELECT city,
+ COUNT(*) FILTER(WHERE status='completed') AS completed,
+ COUNT(*) FILTER(WHERE status='pending') AS pending,
+ COUNT(*) FILTER(WHERE status='cancelled') AS cancelled,
+ ROUND(SUM(quantity*unit_price*(1-discount_pct/100)) FILTER(WHERE status='completed'),2) AS completed_revenue
+FROM orders GROUP BY city;
+
+SELECT city,category,GROUPING(city) AS city_total,
+ GROUPING(category) AS category_total,SUM(quantity*unit_price) AS gross_sales
+FROM orders GROUP BY ROLLUP(city,category);</code></pre>
+<p><code>ROLLUP(city,category)</code> produces detail rows, city subtotals and a grand total. <code>CUBE</code> produces every grouping combination. <code>GROUPING()</code> distinguishes subtotal NULLs from real NULL values.</p>
+<div class="practice-box"><strong>Practice</strong><p>Explain the difference between ROLLUP and CUBE.</p><details><summary>Reveal a worked answer</summary><pre><code>ROLLUP creates hierarchical subtotals in the listed dimension order. CUBE creates all grouping combinations.</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="a5"><summary><span class="lesson-number">05</span><span class="lesson-heading"><strong>CTEs, recursive queries and decomposition</strong><small>Structure multi-step analysis and traverse hierarchies</small></span></summary><div class="lesson-body">
+<p>CTEs name query stages and improve readability, but do not automatically make a query faster. PostgreSQL may inline or materialise eligible CTEs depending on usage and directives.</p>
+<pre><code>WITH monthly_sales AS (
+ SELECT DATE_TRUNC('month',order_date)::date AS month,
+ SUM(quantity*unit_price*(1-discount_pct/100)) AS revenue
+ FROM orders WHERE status='completed' GROUP BY 1
+), ranked AS (
+ SELECT month,revenue,DENSE_RANK() OVER(ORDER BY revenue DESC) AS rnk
+ FROM monthly_sales
+)
+SELECT month,ROUND(revenue,2),rnk FROM ranked ORDER BY month;</code></pre>
+<p>Recursive CTEs repeatedly add rows based on previous results. Use them for hierarchies and sequences; always set a stopping condition and consider cycles.</p>
+<pre><code>WITH RECURSIVE seq(n) AS (
+ SELECT 1 UNION ALL SELECT n+1 FROM seq WHERE n&lt;5
+)
+SELECT n FROM seq;</code></pre>
+<div class="practice-box"><strong>Practice</strong><p>Why is a CTE not automatically a performance optimisation?</p><details><summary>Reveal a worked answer</summary><pre><code>It names and separates logical steps. The planner still chooses execution; inspect the plan and compare equivalent results before claiming a speed improvement.</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="a6"><summary><span class="lesson-number">06</span><span class="lesson-heading"><strong>LATERAL joins and correlated row selection</strong><small>Top-N related records per parent</small></span></summary><div class="lesson-body">
+<p><code>LATERAL</code> lets a FROM-subquery refer to columns from an earlier FROM item. It is useful for top-N-per-parent and latest-related-record queries.</p>
+<pre><code>SELECT c.customer_id,c.full_name,r.order_id,r.order_date,r.net_revenue
+FROM customers c
+LEFT JOIN LATERAL (
+ SELECT o.order_id,o.order_date,
+ ROUND(o.quantity*o.unit_price*(1-o.discount_pct/100),2) AS net_revenue
+ FROM orders o
+ WHERE o.customer_id=c.customer_id AND o.status='completed'
+ ORDER BY o.order_date DESC,o.order_id DESC
+ LIMIT 2
+) r ON TRUE
+ORDER BY c.customer_id,r.order_date DESC;</code></pre>
+<p><code>LEFT JOIN LATERAL</code> retains customers when the inner query finds no rows. <code>CROSS JOIN LATERAL</code> keeps only matched results.</p>
+<div class="practice-box"><strong>Practice</strong><p>Return only the latest completed order per customer, retaining customers with none.</p><details><summary>Reveal a worked answer</summary><pre><code>Keep LEFT JOIN LATERAL and the ORDER BY, then change the inner LIMIT from 2 to 1.</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="a7"><summary><span class="lesson-number">07</span><span class="lesson-heading"><strong>EXISTS, anti-joins and DISTINCT ON</strong><small>Express presence, absence and latest-row logic</small></span></summary><div class="lesson-body">
+<p>Use <code>EXISTS</code> for at least one match and <code>NOT EXISTS</code> for no match. These express semi-join and anti-join intent without multiplying parent rows.</p>
+<pre><code>SELECT c.customer_id,c.full_name
+FROM customers c
+WHERE NOT EXISTS (
+ SELECT 1 FROM orders o
+ WHERE o.customer_id=c.customer_id AND o.status='completed'
+);</code></pre>
+<p>PostgreSQL <code>DISTINCT ON</code> chooses one row per key. Put the preferred row first in ORDER BY. <code>ROW_NUMBER()</code> is a more portable alternative.</p>
+<pre><code>SELECT DISTINCT ON(customer_id)
+ customer_id,order_id,order_date,status
+FROM orders
+ORDER BY customer_id,order_date DESC,order_id DESC;</code></pre>
+<div class="practice-box"><strong>Practice</strong><p>Find customers who have a pending order but no completed order.</p><details><summary>Reveal a worked answer</summary><pre><code>SELECT c.customer_id,c.full_name FROM customers c WHERE EXISTS(SELECT 1 FROM orders o WHERE o.customer_id=c.customer_id AND o.status='pending') AND NOT EXISTS(SELECT 1 FROM orders o WHERE o.customer_id=c.customer_id AND o.status='completed');</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="a8"><summary><span class="lesson-number">08</span><span class="lesson-heading"><strong>Cohort analysis and retention</strong><small>Define first activity, cohort month and returning customers</small></span></summary><div class="lesson-body">
+<p>A cohort groups customers by a shared starting event, commonly first purchase month. Retention counts cohort members who return later. Specify whether you count customers, orders, sessions or revenue.</p>
+<pre><code>WITH first_purchase AS (
+ SELECT customer_id,DATE_TRUNC('month',MIN(order_date))::date AS cohort_month
+ FROM orders WHERE status='completed' GROUP BY customer_id
+), activity AS (
+ SELECT DISTINCT customer_id,DATE_TRUNC('month',order_date)::date AS activity_month
+ FROM orders WHERE status='completed'
+)
+SELECT f.cohort_month,a.activity_month,
+ ((EXTRACT(YEAR FROM AGE(a.activity_month,f.cohort_month))*12)
+ + EXTRACT(MONTH FROM AGE(a.activity_month,f.cohort_month)))::int AS month_number,
+ COUNT(DISTINCT a.customer_id) AS active_customers
+FROM first_purchase f JOIN activity a USING(customer_id)
+WHERE a.activity_month&gt;=f.cohort_month
+GROUP BY f.cohort_month,a.activity_month
+ORDER BY f.cohort_month,a.activity_month;</code></pre>
+<p>This is a cohort activity count, not yet a normalised retention percentage. Divide active customers by original cohort size and add a calendar spine for missing periods.</p>
+<div class="practice-box"><strong>Practice</strong><p>Why is COUNT(DISTINCT customer_id) needed for monthly retention?</p><details><summary>Reveal a worked answer</summary><pre><code>Retention asks whether each customer was active, not how many transactions they made. Each customer should count once per cohort month.</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="a9"><summary><span class="lesson-number">09</span><span class="lesson-heading"><strong>Funnels and RFM segmentation</strong><small>Measure event progression, recency, frequency and monetary value</small></span></summary><div class="lesson-body">
+<p>A funnel measures progression through ordered events. RFM segments customers by recency, frequency and monetary value. Both require clean event definitions, stable IDs, deduplication and a clear analysis window.</p>
+<pre><code>WITH customer_metrics AS (
+ SELECT customer_id,MAX(order_date) AS last_order_date,
+ COUNT(*) AS completed_order_lines,
+ SUM(quantity*unit_price*(1-discount_pct/100)) AS monetary_value
+ FROM orders WHERE status='completed' GROUP BY customer_id
+)
+SELECT customer_id,CURRENT_DATE-last_order_date AS recency_days,
+ completed_order_lines AS frequency,ROUND(monetary_value,2) AS monetary_value
+FROM customer_metrics ORDER BY monetary_value DESC;</code></pre>
+<p>This practice schema has one row per order line. In a production schema where an order contains many lines, count the actual order identifier for frequency, not the line count.</p>
+<div class="practice-box"><strong>Practice</strong><p>Name three validations before publishing a funnel.</p><details><summary>Reveal a worked answer</summary><pre><code>Validate stable customer IDs and timestamps, deduplicate canonical event names, define the conversion window and verify the stage-order rules.</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="a10"><summary><span class="lesson-number">10</span><span class="lesson-heading"><strong>Data modelling: normalisation and star schemas</strong><small>Design facts and dimensions with explicit grain</small></span></summary><div class="lesson-body">
+<p>Normalisation separates entities to reduce update anomalies. Analytics warehouses often use a star schema: fact tables contain measurable events at a declared grain; dimensions contain descriptive attributes.</p>
+<pre><code>CREATE TABLE dim_product (
+ product_key BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+ product_code TEXT NOT NULL UNIQUE,
+ product_name TEXT NOT NULL,
+ category TEXT NOT NULL
+);
+CREATE TABLE fact_sales (
+ sales_key BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+ product_key BIGINT NOT NULL REFERENCES dim_product(product_key),
+ order_date DATE NOT NULL,
+ quantity INTEGER NOT NULL,
+ net_revenue NUMERIC(14,2) NOT NULL
+);</code></pre>
+<p>Warehouse topics include surrogate keys, slowly changing dimensions and bridge tables. Document whether one fact row is one order, order line, payment, shipment or snapshot.</p>
+<div class="practice-box"><strong>Practice</strong><p>Why does fact-table grain matter?</p><details><summary>Reveal a worked answer</summary><pre><code>It defines what one row means. Mixing measures from tables with different grains can duplicate or omit totals.</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="a11"><summary><span class="lesson-number">11</span><span class="lesson-heading"><strong>JSONB and semi-structured data</strong><small>Query flexible payloads and use appropriate operators</small></span></summary><div class="lesson-body">
+<p>Use relational columns for stable attributes. JSONB is useful when event payloads contain flexible structures. It supports operators and indexing.</p>
+<pre><code>CREATE TABLE event_log (
+ event_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+ customer_id INTEGER,
+ event_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+ payload JSONB NOT NULL
+);
+INSERT INTO event_log(customer_id,payload)
+VALUES(1,'{"event":"checkout","channel":"web","value":1299}'::jsonb);
+
+SELECT event_id,payload-&gt;&gt;'event' AS event_name,
+ (payload-&gt;&gt;'value')::numeric AS event_value
+FROM event_log WHERE payload-&gt;&gt;'channel'='web';
+
+CREATE INDEX event_log_payload_gin ON event_log USING GIN(payload);</code></pre>
+<p><code>-&gt;</code> returns JSON; <code>-&gt;&gt;</code> returns text. Cast before numeric calculations. GIN can accelerate suitable containment and key-existence operations.</p>
+<div class="practice-box"><strong>Practice</strong><p>Find records whose JSONB payload contains event=checkout.</p><details><summary>Reveal a worked answer</summary><pre><code>SELECT * FROM event_log WHERE payload @&gt; '{"event":"checkout"}'::jsonb;</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="a12"><summary><span class="lesson-number">12</span><span class="lesson-heading"><strong>Index design and access methods</strong><small>B-tree, composite, partial, expression and GIN indexes</small></span></summary><div class="lesson-body">
+<p>Indexes may avoid scanning or sorting many rows, but consume storage and add write overhead. Choose them from real query predicates, joins, ordering and selectivity.</p>
+<pre><code>CREATE INDEX orders_customer_date_idx
+ON orders(customer_id,order_date DESC);
+
+CREATE INDEX orders_completed_date_idx
+ON orders(order_date DESC)
+WHERE status='completed';
+
+CREATE INDEX customers_lower_email_idx
+ON customers(LOWER(email));</code></pre>
+<p>B-tree supports equality, range and ordering patterns. GIN suits JSONB and arrays. Composite index column order matters. Partial indexes help when query predicates match the index predicate. Sequential scans may be correct for small tables or broad queries.</p>
+<div class="practice-box"><strong>Practice</strong><p>Which index fits customer_id equality plus order_date descending?</p><details><summary>Reveal a worked answer</summary><pre><code>CREATE INDEX ON orders(customer_id,order_date DESC);</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="a13"><summary><span class="lesson-number">13</span><span class="lesson-heading"><strong>EXPLAIN ANALYZE and optimisation</strong><small>Read row estimates, scans, joins, buffers and timing</small></span></summary><div class="lesson-body">
+<p><code>EXPLAIN</code> shows a plan. <code>EXPLAIN ANALYZE</code> executes the query and reports actual rows and timing. <code>BUFFERS</code> adds page-read information.</p>
+<pre><code>EXPLAIN (ANALYZE,BUFFERS,VERBOSE)
+SELECT order_id,customer_id,order_date
+FROM orders
+WHERE customer_id=1
+ORDER BY order_date DESC;
+
+ANALYZE orders;</code></pre>
+<p>Read nodes from bottom upward. Compare estimated and actual rows, loops, scan types, sorts, join types and buffer activity. Large estimate errors can indicate stale statistics or skew. Benchmark representative data more than once.</p>
+<div class="practice-box"><strong>Practice</strong><p>A plan estimates 10 rows but actually processes 200,000. What do you investigate?</p><details><summary>Reveal a worked answer</summary><pre><code>Check stale statistics, skew, correlated predicates and cardinality estimates. Consider extended statistics where justified; do not blindly add an index.</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="a14"><summary><span class="lesson-number">14</span><span class="lesson-heading"><strong>Transactions, isolation and row locks</strong><small>Protect consistency when multiple sessions work at once</small></span></summary><div class="lesson-body">
+<p>Transactions group statements into an atomic unit. ACID means atomicity, consistency, isolation and durability. PostgreSQL defaults to Read Committed; Repeatable Read and Serializable offer stronger guarantees with different concurrency trade-offs.</p>
+<pre><code>BEGIN;
+SELECT * FROM orders WHERE order_id=1002 FOR UPDATE;
+UPDATE orders SET status='completed' WHERE order_id=1002;
+COMMIT;</code></pre>
+<p><code>FOR UPDATE</code> locks rows until transaction end. Keep transactions short. Consistent lock order reduces deadlocks. <code>NOWAIT</code> fails immediately; <code>SKIP LOCKED</code> can suit queue-like work. Serializable applications should be prepared to retry serialization failures.</p>
+<div class="practice-box"><strong>Practice</strong><p>Why are long-running transactions harmful?</p><details><summary>Reveal a worked answer</summary><pre><code>They hold locks and old row versions, block other sessions and delay vacuum cleanup. Keep interaction outside the transaction and perform short validated commits.</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="a15"><summary><span class="lesson-number">15</span><span class="lesson-heading"><strong>UPSERT, RETURNING and safe data changes</strong><small>Write repeatable changes and inspect affected rows</small></span></summary><div class="lesson-body">
+<p><code>INSERT ... ON CONFLICT</code> handles upsert logic. <code>RETURNING</code> returns rows changed by INSERT, UPDATE or DELETE, including final generated values.</p>
+<pre><code>CREATE TABLE product_targets (
+ product_code TEXT PRIMARY KEY,
+ target_revenue NUMERIC(14,2) NOT NULL,
+ updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+INSERT INTO product_targets(product_code,target_revenue)
+VALUES('P-100',50000)
+ON CONFLICT(product_code)
+DO UPDATE SET target_revenue=EXCLUDED.target_revenue,updated_at=now()
+RETURNING product_code,target_revenue,updated_at;</code></pre>
+<p><code>EXCLUDED</code> refers to the proposed row that conflicted. PostgreSQL also supports MERGE. Validate source uniqueness and define whether repeated ingestion is idempotent.</p>
+<div class="practice-box"><strong>Practice</strong><p>What does RETURNING add to a data-change workflow?</p><details><summary>Reveal a worked answer</summary><pre><code>It returns the rows actually inserted or modified, so the application can inspect generated IDs and final values immediately.</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details><details class="lesson" id="a16"><summary><span class="lesson-number">16</span><span class="lesson-heading"><strong>Production readiness: partitioning, materialised views and security</strong><small>Scale large tables and apply least privilege</small></span></summary><div class="lesson-body">
+<p>Partitioning divides a logical table into physical partitions, commonly by date. It can help very large tables when queries filter on the partition key. It adds complexity and is not needed for small tables.</p>
+<pre><code>CREATE TABLE events (
+ event_id BIGINT NOT NULL,
+ event_at TIMESTAMPTZ NOT NULL,
+ payload JSONB NOT NULL
+) PARTITION BY RANGE(event_at);
+
+CREATE TABLE events_2026_01
+PARTITION OF events
+FOR VALUES FROM('2026-01-01') TO('2026-02-01');
+
+CREATE ROLE analyst_ro;
+GRANT CONNECT ON DATABASE analytics_db TO analyst_ro;
+GRANT USAGE ON SCHEMA public TO analyst_ro;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO analyst_ro;</code></pre>
+<p>A materialized view stores query results and must be refreshed. Set default privileges for future tables. Reporting users should not receive write privileges by default. Applications must use parameterised queries; do not concatenate untrusted input into SQL.</p>
+<div class="practice-box"><strong>Practice</strong><p>Give one situation where partitioning helps and one where it is unnecessary.</p><details><summary>Reveal a worked answer</summary><pre><code>A huge date-filtered event table may benefit from monthly partitions. A small lookup table generally does not need the extra complexity.</code></pre></details></div><label class="lesson-complete"><input type="checkbox" data-sql-done> Mark this lesson complete</label></div></details></div></div><section class="track-capstone"><h2>Advanced capstone: defensible business insight</h2><p>Complete a cohort-retention or RFM analysis, then tune one query using EXPLAIN ANALYZE. Submit SQL, metric grain, edge cases, validation checks and performance evidence.</p><div class="track-resources"><a href="/projects/retail-sales-analysis/">Open retail case study</a><a href="https://www.postgresql.org/docs/current/sql-explain.html" target="_blank" rel="noopener noreferrer">EXPLAIN reference ↗</a><a href="https://www.postgresql.org/docs/current/functions-window.html" target="_blank" rel="noopener noreferrer">Window functions ↗</a><a href="https://www.postgresql.org/docs/current/indexes.html" target="_blank" rel="noopener noreferrer">Indexing ↗</a></div></section><div class="track-endnav"><a href="/guides/beginner/">← Beginner foundations</a><a href="/guides/">Back to all learning paths →</a></div></div></main><footer><div class="wrap foot"><span>These notes come from the SQL practice I’m doing myself.</span><a href="/feed.xml">RSS feed</a></div></footer><button class="back-to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><script defer src="/site.js?v=5"></script><script defer src="/sql-paths.js?v=1"></script><script defer src="/motion-graphics.js?v=1"></script></body></html>

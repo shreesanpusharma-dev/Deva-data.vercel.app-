@@ -1,0 +1,115 @@
+{
+  "project": "Retail Sales & Revenue Analysis with PostgreSQL",
+  "version": "1.1.0",
+  "generated_on": "2026-11-06",
+  "author": "Devashis Sharma",
+  "data_status": "synthetic learning data only",
+  "currency": "INR",
+  "source_records": 12,
+  "delivered_records": 10,
+  "delivered_net_sales_revenue_inr": "215920.00",
+  "safe_setup": true,
+  "setup_destructive_commands": false,
+  "validation": "Python standard-library validator and PostgreSQL regression assertions included",
+  "files": {
+    "retail-cities-over-70000.csv": {
+      "url": "/downloads/retail-cities-over-70000.csv",
+      "size_bytes": 74,
+      "sha256": "35057399cfec067907ea43d7ab493b8dc6b76c32b4a258e20a686edbae290102",
+      "content_type": "text/csv"
+    },
+    "retail-city-product-revenue.csv": {
+      "url": "/downloads/retail-city-product-revenue.csv",
+      "size_bytes": 268,
+      "sha256": "ca0b5ffaad3029d8f310cd6c432dc510d1acd90d74cdeaef63068a9f2ee1ddc1",
+      "content_type": "text/csv"
+    },
+    "retail-city-revenue.csv": {
+      "url": "/downloads/retail-city-revenue.csv",
+      "size_bytes": 118,
+      "sha256": "5556414973749fecddffadf9ff161c84cc115a52fa49f9458eb21291466caa3f",
+      "content_type": "text/csv"
+    },
+    "retail-customer-segments.csv": {
+      "url": "/downloads/retail-customer-segments.csv",
+      "size_bytes": 293,
+      "sha256": "8ee3b614755403cff1f9e249dac076cf70b563d42dccc13020b58c9b55a7d66f",
+      "content_type": "text/csv"
+    },
+    "retail-data-validator.py": {
+      "url": "/downloads/retail-data-validator.py",
+      "size_bytes": 6878,
+      "sha256": "3e5bdf25d59e7bf91a049bcaa193226916a087e0cbf5bc5514b0b246768649f9",
+      "content_type": "text/x-python"
+    },
+    "retail-order-status-summary.csv": {
+      "url": "/downloads/retail-order-status-summary.csv",
+      "size_bytes": 107,
+      "sha256": "6ef02acb16db08346f4e9d8faa25375dddb3451f0942e4d01dc79b3e43771a8f",
+      "content_type": "text/csv"
+    },
+    "retail-orders-practice.csv": {
+      "url": "/downloads/retail-orders-practice.csv",
+      "size_bytes": 838,
+      "sha256": "5d4de256ec5bcbcbc36dea8d26851f669e23e74b72252601c907616d4c421752",
+      "content_type": "text/csv"
+    },
+    "retail-revenue-reconciliation.csv": {
+      "url": "/downloads/retail-revenue-reconciliation.csv",
+      "size_bytes": 117,
+      "sha256": "80cb5634cfb5f298a297225a7269f7a273d2f8f611fba541ed5b70520df01b4f",
+      "content_type": "text/csv"
+    },
+    "retail-sales-analysis.sql": {
+      "url": "/downloads/retail-sales-analysis.sql",
+      "size_bytes": 2806,
+      "sha256": "db9426c92efc72216176e1cd304bc0878571a40160b270f7f388c7b6bfc6f350",
+      "content_type": "application/sql"
+    },
+    "retail-sales-data-dictionary.md": {
+      "url": "/downloads/retail-sales-data-dictionary.md",
+      "size_bytes": 1779,
+      "sha256": "a28ac70c2508e380c295bba6ed9f6fa6f34af2102e841c17b586a6916c7099aa",
+      "content_type": "text/markdown"
+    },
+    "retail-sales-data-lineage.md": {
+      "url": "/downloads/retail-sales-data-lineage.md",
+      "size_bytes": 1622,
+      "sha256": "ea3174b56275cdcb9aefe7c312bbd00dd93708a6d7638472e2c3b732b404533e",
+      "content_type": "text/markdown"
+    },
+    "retail-sales-public-checksums.sha256": {
+      "url": "/downloads/retail-sales-public-checksums.sha256",
+      "size_bytes": 1329,
+      "sha256": "3ad242f77d320ad80a721bd891eca761cb41e93cd68015273a6c4ba6e234bacf",
+      "content_type": "text/plain"
+    },
+    "retail-sales-quality-checks.sql": {
+      "url": "/downloads/retail-sales-quality-checks.sql",
+      "size_bytes": 3638,
+      "sha256": "38f31169e49ead7b2a9b4ce13a5853f47ae09b707dedc67107f0b757862feae1",
+      "content_type": "application/sql"
+    },
+    "retail-sales-reviewer-guide.md": {
+      "url": "/downloads/retail-sales-reviewer-guide.md",
+      "size_bytes": 1651,
+      "sha256": "27fc6213eb3668f6699016a57585cd581732e9f26912c5d7595dd0010ba71220",
+      "content_type": "text/markdown"
+    },
+    "retail-sales-setup.sql": {
+      "url": "/downloads/retail-sales-setup.sql",
+      "size_bytes": 3160,
+      "sha256": "f71fff8662eb0a12347fa5b319d26e591df70e5df124a6da41af6610dd505460",
+      "content_type": "application/sql"
+    }
+  },
+  "package_archive": {
+    "file_name": "retail-sales-sql-project.zip",
+    "url": "/downloads/retail-sales-sql-project.zip",
+    "size_bytes": 18578,
+    "sha256": "6b5c012a8bc2bb93ae779a821cd504ef49b91bf05023643acd8b6392215c92e3",
+    "sha256_sidecar_url": "/downloads/retail-sales-sql-project.zip.sha256",
+    "package_version": "1.1.0",
+    "files_inside": 20
+  }
+}

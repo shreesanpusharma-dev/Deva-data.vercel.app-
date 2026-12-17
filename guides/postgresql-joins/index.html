@@ -1,0 +1,184 @@
+<!doctype html><html lang="en-IN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Devashis Sharma">
+<meta name="description" content="Learn INNER JOIN and LEFT JOIN in PostgreSQL with runnable customer and order tables, expected results and practical business-analysis checks.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<link rel="canonical" href="https://deva-data.vercel.app/guides/postgresql-joins/"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="SQL Learning Notes RSS" href="https://deva-data.vercel.app/feed.xml">
+<meta property="og:type" content="article"><meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="Devashis Sharma | Data Analytics Portfolio">
+<meta property="og:title" content="PostgreSQL JOINs Explained with a Customer Orders Example">
+<meta property="og:description" content="A practical guide to INNER JOIN and LEFT JOIN with runnable SQL, expected results and business-analysis checks.">
+<meta property="og:url" content="https://deva-data.vercel.app/guides/postgresql-joins/">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="PostgreSQL JOINs Explained with a Customer Orders Example">
+<meta name="twitter:description" content="Learn SQL joins using sample customer and order data.">
+<title>PostgreSQL JOINs Explained: INNER JOIN &amp; LEFT JOIN | Devashis Sharma</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://deva-data.vercel.app/guides/postgresql-joins/#article","mainEntityOfPage":"https://deva-data.vercel.app/guides/postgresql-joins/","headline":"PostgreSQL JOINs Explained with a Customer Orders Example","description":"Learn INNER JOIN and LEFT JOIN in PostgreSQL with runnable customer and order tables, expected results and practical business-analysis checks.","datePublished":"2026-11-06","dateModified":"2026-11-06","inLanguage":"en-IN","author":{"@type":"Person","name":"Devashis Sharma","url":"https://deva-data.vercel.app/"},"publisher":{"@type":"Person","name":"Devashis Sharma","url":"https://deva-data.vercel.app/"},"isPartOf":{"@type":"WebSite","name":"Devashis Sharma | Data Analytics Portfolio","url":"https://deva-data.vercel.app/"},"articleSection":"PostgreSQL Learning Notes","keywords":["PostgreSQL JOIN","INNER JOIN","LEFT JOIN","SQL joins example","customer order analysis"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://deva-data.vercel.app/"},{"@type":"ListItem","position":2,"name":"SQL Guides","item":"https://deva-data.vercel.app/guides/"},{"@type":"ListItem","position":3,"name":"PostgreSQL JOINs","item":"https://deva-data.vercel.app/guides/postgresql-joins/"}]}]}</script>
+<style>
+:root{--bg:#f5f7fa;--paper:#fff;--ink:#182538;--text:#435064;--muted:#5d6878;--line:#dce3eb;--blue:#315fe8;--max:900px}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Inter,"Segoe UI",Arial,sans-serif}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}
+.head{min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--ink)}nav{display:flex;gap:18px;font-size:13px;font-weight:650}
+main{padding:42px 0 70px}.crumb,.meta{font-size:12px;color:var(--muted)}.eyebrow{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#2449bd}
+h1{font-size:clamp(32px,5vw,49px);line-height:1.12;letter-spacing:-.045em;margin:0 0 16px}h2{font-size:25px;line-height:1.25;margin:36px 0 12px}h3{font-size:18px;margin:24px 0 8px}
+p{color:var(--text);margin:12px 0}.dek{font-size:18px;max-width:760px}.meta{margin:16px 0 26px}
+article{background:#fff;border:1px solid var(--line);padding:clamp(22px,4vw,38px);border-radius:8px}
+.note{border-left:3px solid var(--blue);padding:12px 16px;background:#edf2fb;color:#34445a;font-size:14px;margin:22px 0}
+pre{overflow:auto;background:#101a2b;color:#e4ebf6;border-radius:8px;padding:17px;font:13px/1.65 Consolas,Monaco,monospace;margin:16px 0 20px}
+code{font-family:Consolas,Monaco,monospace;font-size:.92em}.inline-code{background:#eef2f7;padding:2px 5px;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:13px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px 10px}th{background:#f0f3f8}
+ul{padding-left:23px;color:var(--text)}li{margin:8px 0}.cta{padding:17px 19px;background:#eef2f9;border-radius:8px;margin:24px 0}
+footer{border-top:1px solid var(--line);padding:20px 0;font-size:12px;color:var(--muted)}
+@media(max-width:640px){.head{align-items:flex-start;flex-direction:column;padding:14px 0}nav{gap:14px;flex-wrap:wrap}main{padding-top:28px}.dek{font-size:16px}}
+</style><link rel="stylesheet" href="/responsive-system.css?v=12"><link rel="stylesheet" href="/sql-studio.css?v=1"><link rel="stylesheet" href="/brand-logo.css?v=1"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="/motion-graphics.css?v=1"></head><body><a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/" aria-label="DEVA DATA, home"><img class="brand-mark" src="/brand-mark.png" width="32" height="32" alt=""><span class="wordmark-label">DEVA DATA</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
+      <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <button class="menu-backdrop" type="button" aria-label="Close navigation" aria-hidden="true" tabindex="-1"></button>
+    <div class="header-right">
+      <nav class="nav" id="primary-nav" aria-label="Main navigation">
+        <a href="/#skills">Skills</a>
+        <a href="/#work">SQL Practice</a>
+        <a href="/guides/">SQL Guides</a>
+        <a href="/projects/retail-sales-analysis/">Case Study</a>
+        <a href="/resources/">Resources</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap"><p class="crumb"><a href="/">Home</a> / <a href="/guides/">SQL Learning Notes</a> / PostgreSQL JOINs</p>
+<p class="eyebrow">PostgreSQL · Practical SQL · Business analysis</p>
+<h1>PostgreSQL JOINs Explained with a Customer Orders Example</h1>
+<p class="dek">Learn how to combine customer and order tables, keep customers with no orders, calculate delivered revenue and avoid common aggregation mistakes.</p>
+<p class="meta">By Devashis Sharma · <time datetime="2026-11-06">6 November 2026</time></p><section class="sql-studio" data-sql-studio data-topic="joins"></section>
+<article>
+<div class="note"><strong>Dataset transparency:</strong> This is an original learning example using synthetic customer and order records. It is not client work or data from a real retailer.</div>
+<h2>1. Start with the business question</h2>
+<p>A retailer stores customer details in one table and purchases in another. A manager wants delivered revenue per customer, including people who have not placed an order. Choosing a join is a business decision: the wrong one can silently remove customers or inflate totals.</p>
+<h2>2. Create the PostgreSQL practice data</h2>
+<p>The setup below creates two tables and inserts repeatable sample rows. It uses no DROP statements and can be re-run safely.</p>
+<pre><code>-- PostgreSQL JOINs practice. Safe to re-run; no DROP statements.
+CREATE TABLE IF NOT EXISTS demo_join_customers (
+  customer_id INTEGER PRIMARY KEY,
+  customer_name TEXT NOT NULL,
+  city TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS demo_join_orders (
+  order_id INTEGER PRIMARY KEY,
+  customer_id INTEGER NOT NULL REFERENCES demo_join_customers(customer_id),
+  order_date DATE NOT NULL,
+  order_total NUMERIC(10,2) NOT NULL CHECK (order_total &gt;= 0),
+  status TEXT NOT NULL CHECK (status IN ('delivered','cancelled','returned'))
+);
+INSERT INTO demo_join_customers VALUES
+ (1,'Asha','Kolkata'),(2,'Ravi','Delhi'),(3,'Neha','Bengaluru'),
+ (4,'Imran','Kolkata'),(5,'Priya','Mumbai')
+ON CONFLICT (customer_id) DO NOTHING;
+INSERT INTO demo_join_orders VALUES
+ (101,1,DATE '2026-10-01',1200,'delivered'),
+ (102,1,DATE '2026-10-04',800,'delivered'),
+ (103,2,DATE '2026-10-02',1500,'delivered'),
+ (104,2,DATE '2026-10-05',500,'cancelled'),
+ (105,3,DATE '2026-10-03',2200,'delivered'),
+ (106,4,DATE '2026-10-06',900,'returned')
+ON CONFLICT (order_id) DO NOTHING;
+
+-- INNER JOIN: only rows with a match in both tables.
+SELECT c.customer_name,o.order_id,o.order_total,o.status
+FROM demo_join_customers c
+INNER JOIN demo_join_orders o ON o.customer_id=c.customer_id
+ORDER BY c.customer_id,o.order_id;
+
+-- LEFT JOIN: retain all customers; filter delivered orders in ON.
+SELECT c.customer_id,c.customer_name,c.city,
+       COUNT(o.order_id) AS delivered_orders,
+       COALESCE(SUM(o.order_total),0::numeric) AS delivered_revenue
+FROM demo_join_customers c
+LEFT JOIN demo_join_orders o
+  ON o.customer_id=c.customer_id AND o.status='delivered'
+GROUP BY c.customer_id,c.customer_name,c.city
+ORDER BY delivered_revenue DESC,c.customer_name;
+
+-- Customers with no order at all.
+SELECT c.customer_id,c.customer_name,c.city
+FROM demo_join_customers c
+LEFT JOIN demo_join_orders o ON o.customer_id=c.customer_id
+WHERE o.order_id IS NULL
+ORDER BY c.customer_id;
+</code></pre>
+<p><a href="/downloads/postgresql-joins-practice.sql" download>Download the runnable PostgreSQL JOINs practice script</a></p>
+<h2>3. INNER JOIN: show only matching records</h2>
+<p>An <code class="inline-code">INNER JOIN</code> returns rows where the join condition matches in both tables. Customers without an order are left out.</p>
+<pre><code>SELECT c.customer_name, o.order_id, o.order_total, o.status
+FROM demo_join_customers AS c
+INNER JOIN demo_join_orders AS o
+  ON o.customer_id = c.customer_id
+ORDER BY c.customer_id, o.order_id;</code></pre>
+<p>This returns six order rows. Priya does not appear because she has no matching order. That is correct for “show every order with its customer”, but not for “show every customer”.</p>
+<h2>4. LEFT JOIN: keep all customers</h2>
+<p>A <code class="inline-code">LEFT JOIN</code> keeps every row from the left table. When no order matches, the order columns are <code class="inline-code">NULL</code>. This is useful for customer-level totals and inactive-customer analysis.</p>
+<pre><code>SELECT c.customer_id, c.customer_name, c.city,
+       COUNT(o.order_id) AS delivered_orders,
+       COALESCE(SUM(o.order_total), 0::numeric) AS delivered_revenue
+FROM demo_join_customers AS c
+LEFT JOIN demo_join_orders AS o
+  ON o.customer_id = c.customer_id
+ AND o.status = 'delivered'
+GROUP BY c.customer_id, c.customer_name, c.city
+ORDER BY delivered_revenue DESC, c.customer_name;</code></pre>
+<h3>Expected output</h3>
+<table><thead><tr><th>Customer</th><th>Delivered orders</th><th>Delivered revenue</th></tr></thead>
+<tbody><tr><td>Neha</td><td>1</td><td>₹2,200.00</td></tr><tr><td>Asha</td><td>2</td><td>₹2,000.00</td></tr><tr><td>Ravi</td><td>1</td><td>₹1,500.00</td></tr><tr><td>Imran</td><td>0</td><td>₹0.00</td></tr><tr><td>Priya</td><td>0</td><td>₹0.00</td></tr></tbody></table>
+<p>Two details matter. The status filter is in <code class="inline-code">ON</code>, so customers without a delivered order remain. <code class="inline-code">COUNT(o.order_id)</code> counts matched order IDs only. <code class="inline-code">COUNT(*)</code> would count the retained customer row even when the order side is empty.</p>
+<h2>5. The common mistake: moving the filter to WHERE</h2>
+<pre><code>SELECT c.customer_name, COUNT(o.order_id) AS delivered_orders
+FROM demo_join_customers AS c
+LEFT JOIN demo_join_orders AS o
+  ON o.customer_id = c.customer_id
+WHERE o.status = 'delivered'
+GROUP BY c.customer_name;</code></pre>
+<p>The WHERE clause rejects rows where <code class="inline-code">o.status</code> is NULL. Customers with no delivered orders disappear, so this filter makes the LEFT JOIN behave like an inner join for the selected status. Put the filter in ON when you need all customers; use WHERE when you intentionally want only customers with delivered orders.</p>
+<h2>6. FULL OUTER JOIN and CROSS JOIN</h2>
+<p><strong>FULL OUTER JOIN</strong> keeps matched rows and unmatched rows from both inputs. It can help reconcile two independently loaded lists, such as orders in an operations export versus a finance export. Match on a stable business key and investigate unmatched records.</p>
+<p><strong>CROSS JOIN</strong> returns every possible combination. A grid of 10 dates and 8 products creates 80 rows. This can support a date-by-product reporting grid, but use it deliberately because row counts multiply.</p>
+<h2>7. Avoid duplicate revenue after a join</h2>
+<p>Suppose one order has three order-item rows. Joining the order header to its items repeats the header total three times. Summing the header amount after the join overstates revenue. Aggregate each side to the required grain before joining, or sum item-level amounts when that is the correct metric.</p>
+<pre><code>WITH customer_order_totals AS (
+  SELECT customer_id,
+         COUNT(*) FILTER (WHERE status = 'delivered') AS delivered_orders,
+         SUM(order_total) FILTER (WHERE status = 'delivered') AS delivered_revenue
+  FROM demo_join_orders
+  GROUP BY customer_id
+)
+SELECT c.customer_name,
+       COALESCE(t.delivered_orders, 0) AS delivered_orders,
+       COALESCE(t.delivered_revenue, 0::numeric) AS delivered_revenue
+FROM demo_join_customers AS c
+LEFT JOIN customer_order_totals AS t
+  ON t.customer_id = c.customer_id
+ORDER BY delivered_revenue DESC, c.customer_name;</code></pre>
+<p>The CTE creates one row per customer before joining it back to the customer table. The output stays at customer grain.</p>
+<h2>8. Business analyst checklist</h2>
+<ul>
+<li>Write down each table's grain: one row per customer, order, item or payment?</li>
+<li>Check whether the join key is unique on the side expected to be one-to-one.</li>
+<li>Decide whether unmatched rows should disappear, remain with NULLs or be reviewed separately.</li>
+<li>Place filters in ON or WHERE based on the required output, not habit.</li>
+<li>Reconcile row counts and totals before explaining a business result.</li>
+</ul>
+<h2>9. Continue learning</h2>
+<p>Practise grouping joined data with <a href="/guides/postgresql-group-by-having/">GROUP BY and HAVING</a>. Then apply metric definitions in the <a href="/guides/revenue-analysis-postgresql/">city and product revenue analysis</a> and learn to explain a <a href="/guides/beginner-sql-portfolio-project/">transparent beginner SQL portfolio project</a>.</p>
+<div class="cta"><strong>Continue practising</strong><a href="/downloads/postgresql-joins-practice.sql" download>Download the JOINs SQL script</a> · <a href="/data/retail-orders-practice.csv" download>Download sample retail CSV</a> · <a href="/guides/">Browse all SQL guides</a></div>
+<h2>Official reference</h2><p><a href="https://www.postgresql.org/docs/current/queries-table-expressions.html" target="_blank" rel="noopener noreferrer">PostgreSQL documentation: table expressions and joins</a>.</p>
+</article></main>
+<footer><div class="wrap">A JOIN is useful when you know which rows you need to keep. <a href="/feed.xml">RSS feed</a></div></footer>
+<button class="back-to-top" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button><script defer src="/site.js?v=5"></script><script type="module" src="/sql-studio.js?v=3"></script><script defer src="/motion-graphics.js?v=1"></script></body></html>

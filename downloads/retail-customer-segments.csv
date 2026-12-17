@@ -1,0 +1,11 @@
+customer_id,net_revenue_inr,customer_segment
+C001,47500.00,High Value
+C008,46500.00,High Value
+C003,45000.00,High Value
+C010,32400.00,Medium Value
+C005,18000.00,Medium Value
+C006,17100.00,Medium Value
+C004,3420.00,Low Value
+C007,2400.00,Low Value
+C011,2400.00,Low Value
+C002,1200.00,Low Value

@@ -1,0 +1,4 @@
+order_status,record_count,revenue_treatment
+Delivered,10,Included
+Cancelled,1,Excluded
+Returned,1,Excluded

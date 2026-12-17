@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="Devashis Sharma">
+<meta name="description" content="Understand PostgreSQL WHERE, GROUP BY and HAVING through a synthetic retail sales example, with runnable SQL and checked city revenue results.">
+<link rel="canonical" href="https://deva-data.vercel.app/guides/postgresql-group-by-having/">
+<link rel="alternate" type="application/rss+xml" title="SQL Learning Notes RSS" href="https://deva-data.vercel.app/feed.xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="Devashis Sharma | Data Analytics Portfolio">
+<meta property="og:title" content="PostgreSQL GROUP BY vs HAVING: A Sales Analysis Example">
+<meta property="og:description" content="Learn when to use WHERE, GROUP BY and HAVING with practical SQL and checked retail revenue results.">
+<meta property="og:url" content="https://deva-data.vercel.app/guides/postgresql-group-by-having/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PostgreSQL GROUP BY vs HAVING">
+<meta name="twitter:description" content="A practical SQL guide using a synthetic retail sales dataset.">
+<title>PostgreSQL GROUP BY vs HAVING: A Sales Analysis Example | Devashis Sharma</title>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"Article",
+      "@id":"https://deva-data.vercel.app/guides/postgresql-group-by-having/#article",
+      "headline":"PostgreSQL GROUP BY vs HAVING: A Sales Analysis Example",
+      "description":"Learn when to use WHERE, GROUP BY and HAVING with practical SQL and checked retail revenue results.",
+      "url":"https://deva-data.vercel.app/guides/postgresql-group-by-having/",
+      "datePublished":"2026-11-06",
+      "dateModified":"2026-11-06",
+      "inLanguage":"en-IN",
+      "author":{"@type":"Person","name":"Devashis Sharma","url":"https://deva-data.vercel.app/"},
+      "isPartOf":{"@type":"WebSite","name":"Devashis Sharma | Data Analytics Portfolio","url":"https://deva-data.vercel.app/"}
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://deva-data.vercel.app/"},
+        {"@type":"ListItem","position":2,"name":"SQL Guides","item":"https://deva-data.vercel.app/guides/"},
+        {"@type":"ListItem","position":3,"name":"GROUP BY vs HAVING","item":"https://deva-data.vercel.app/guides/postgresql-group-by-having/"}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#f5f7fa;--paper:#fff;--ink:#182538;--text:#435064;--muted:#5d6878;--line:#dce3eb;--blue:#315fe8;--navy:#17243a;--max:900px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid #91a9ff;outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:8px;background:#fff;padding:10px 14px;z-index:10}.skip:focus{left:8px}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.head{min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--ink)}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;font-weight:650}
+main{padding:40px 0 72px}
+.crumb{font-size:12px;color:var(--muted);margin:0 0 20px}
+article{background:#fff;border:1px solid var(--line);border-radius:9px;padding:clamp(22px,4vw,40px)}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#2449bd;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.12;letter-spacing:-.045em;margin:0 0 15px}
+.dek{font-size:18px;line-height:1.65;color:#4b5c72;margin:0}
+.meta{font-size:12px;color:var(--muted);margin:15px 0 25px}
+h2{font-size:25px;line-height:1.25;letter-spacing:-.025em;margin:34px 0 12px}
+h3{font-size:18px;line-height:1.3;margin:24px 0 8px}
+p,li{color:var(--text)}p{margin:12px 0}
+pre{overflow:auto;background:#101a2b;color:#e4ebf6;border-radius:8px;padding:17px 19px;font:13px/1.65 Consolas,Monaco,monospace;margin:16px 0 20px}
+code{font-family:Consolas,Monaco,monospace;font-size:.92em}
+.inline{background:#eef2f7;padding:2px 5px;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:14px}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}
+th{background:#f0f3f8;color:#24344b;font-weight:750}
+.note{border-left:3px solid var(--blue);padding:13px 16px;background:#edf2fb;color:#34445a;font-size:14px;margin:22px 0}
+.note strong{color:var(--ink)}
+.callout{padding:18px 20px;background:#17243a;color:#fff;border-radius:8px;margin:24px 0}
+.callout p{color:#e1e7f1;margin:6px 0 0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:11px 16px;border-radius:6px;background:#17243a;color:#fff;font-size:13px;font-weight:700}
+.btn.secondary{background:#eef2f8;color:#182538;border:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding:20px 0;font-size:12px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:640px){.head{align-items:flex-start;flex-direction:column;padding:14px 0}.head nav{gap:12px}main{padding-top:24px}table{font-size:12px}th,td{padding:8px 7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<link rel="stylesheet" href="/responsive-system.css?v=12"><link rel="stylesheet" href="/sql-studio.css?v=1"><link rel="stylesheet" href="/brand-logo.css?v=1"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="/motion-graphics.css?v=1"></head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/" aria-label="DEVA DATA, home"><img class="brand-mark" src="/brand-mark.png" width="32" height="32" alt=""><span class="wordmark-label">DEVA DATA</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
+      <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <button class="menu-backdrop" type="button" aria-label="Close navigation" aria-hidden="true" tabindex="-1"></button>
+    <div class="header-right">
+      <nav class="nav" id="primary-nav" aria-label="Main navigation">
+        <a href="/#skills">Skills</a>
+        <a href="/#work">SQL Practice</a>
+        <a href="/guides/">SQL Guides</a>
+        <a href="/projects/retail-sales-analysis/">Case Study</a>
+        <a href="/resources/">Resources</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      
+    </div>
+  </div>
+</header>
+<main id="main"><div class="wrap">
+<p class="crumb"><a href="/">Home</a> / <a href="/guides/">SQL Guides</a> / GROUP BY vs HAVING</p>
+<article>
+<p class="eyebrow">PostgreSQL fundamentals · Practical example</p>
+<h1>GROUP BY vs HAVING in PostgreSQL</h1>
+<p class="dek">Use <strong>WHERE</strong> to filter individual rows, <strong>GROUP BY</strong> to create groups, and <strong>HAVING</strong> to filter those groups after aggregation.</p>
+<p class="meta">By Devashis Sharma · 6 November 2026 · Beginner-friendly SQL note</p><section class="sql-studio" data-sql-studio data-topic="group-by"></section>
+
+<h2>The business question</h2>
+<p>Imagine a retailer wants to compare delivered net revenue across cities and keep only cities that generated more than ₹70,000. We need to calculate revenue city by city, then filter the city totals.</p>
+<div class="note"><strong>Dataset transparency:</strong> This walkthrough uses 12 synthetic practice records. It is not real company data or client work. Only rows with <code class="inline">order_status = 'Delivered'</code> count toward this exercise's net revenue.</div>
+
+<h2>1. WHERE filters rows before grouping</h2>
+<p>The <code class="inline">WHERE</code> condition decides which individual records enter the calculation. Here, cancelled and returned records are excluded before we calculate city totals.</p>
+<pre><code>SELECT city, COUNT(*) AS delivered_orders
+FROM portfolio_demo.retail_orders
+WHERE order_status = 'Delivered'
+GROUP BY city;</code></pre>
+
+<h2>2. GROUP BY creates one group per city</h2>
+<p><code class="inline">GROUP BY city</code> gathers all qualifying rows for the same city. Aggregate functions such as <code class="inline">SUM()</code> and <code class="inline">COUNT()</code> then calculate a result for each group.</p>
+<pre><code>SELECT
+    city,
+    COUNT(*) AS delivered_orders,
+    ROUND(
+        SUM(quantity * unit_price * (1 - discount_percent / 100.0)),
+        2
+    ) AS net_revenue_inr
+FROM portfolio_demo.retail_orders
+WHERE order_status = 'Delivered'
+GROUP BY city
+ORDER BY net_revenue_inr DESC;</code></pre>
+
+<h2>3. HAVING filters the calculated groups</h2>
+<p>Now the question is not “which rows should be included?” It is “which city totals should remain?” That is the job of <code class="inline">HAVING</code>.</p>
+<pre><code>SELECT
+    city,
+    ROUND(
+        SUM(quantity * unit_price * (1 - discount_percent / 100.0)),
+        2
+    ) AS net_revenue_inr
+FROM portfolio_demo.retail_orders
+WHERE order_status = 'Delivered'
+GROUP BY city
+HAVING SUM(quantity * unit_price * (1 - discount_percent / 100.0)) > 70000
+ORDER BY net_revenue_inr DESC;</code></pre>
+
+<h2>Checked output</h2>
+<table>
+<thead><tr><th>City</th><th>Delivered records</th><th>Net revenue</th></tr></thead>
+<tbody>
+<tr><td>Delhi</td><td>4</td><td>₹83,220.00</td></tr>
+<tr><td>Bengaluru</td><td>3</td><td>₹66,900.00</td></tr>
+<tr><td>Kolkata</td><td>3</td><td>₹65,800.00</td></tr>
+</tbody>
+</table>
+<p>With <code class="inline">HAVING ... &gt; 70000</code>, only Delhi remains. The three city totals add up to ₹2,15,920.00, which matches the delivered net revenue reconciliation for this sample.</p>
+
+<h2>WHERE vs HAVING: the practical difference</h2>
+<table>
+<thead><tr><th>Clause</th><th>Filters</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>WHERE</code></td><td>Individual rows before aggregation</td><td><code>order_status = 'Delivered'</code></td></tr>
+<tr><td><code>GROUP BY</code></td><td>Creates groups for aggregation</td><td><code>GROUP BY city</code></td></tr>
+<tr><td><code>HAVING</code></td><td>Groups after aggregation</td><td><code>SUM(...) &gt; 70000</code></td></tr>
+</tbody>
+</table>
+
+<h2>A common mistake</h2>
+<p>Do not put an aggregate condition such as <code class="inline">SUM(...)</code> in <code class="inline">WHERE</code>. Aggregates are calculated over groups, so use <code class="inline">HAVING</code> for conditions on aggregate results. A useful mental model is: <strong>WHERE chooses rows; HAVING chooses groups.</strong></p>
+
+<div class="callout">
+<strong>Practice this with the complete project.</strong>
+<p>The retail case study includes the metric definition, synthetic CSV, SQL scripts, checked outputs and limitations. The downloadable setup uses its own schema and does not drop an existing table.</p>
+</div>
+<div class="note"><strong>Related guide:</strong> <a href="/guides/postgresql-joins/">PostgreSQL JOINs with customer and order data</a>. Practise INNER JOIN, LEFT JOIN and safe aggregation with runnable SQL.</div><div class="actions">
+<a class="btn" href="/projects/retail-sales-analysis/">Review the full case study</a>
+<a class="btn secondary" href="/guides/revenue-analysis-postgresql/">Next: revenue analysis</a>
+<a class="btn secondary" href="/guides/">All SQL guides</a>
+</div>
+</article>
+</div></main>
+<footer><div class="wrap foot"><span>If WHERE and HAVING make more sense now, this example did its job.</span><a href="/">Back to portfolio</a></div></footer>
+<button class="back-to-top" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button><script defer src="/site.js?v=5"></script><script type="module" src="/sql-studio.js?v=3"></script><script defer src="/motion-graphics.js?v=1"></script></body></html>

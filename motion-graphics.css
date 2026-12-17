@@ -1,0 +1,353 @@
+/* ==========================================================================
+   DEVA DATA — Motion Graphics, Layout Polish & Defensive Bug Fixes
+   Lightweight GPU-composited animations + prefers-reduced-motion support
+   ========================================================================== */
+
+/* 1. Defensive layout & overflow guards */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+@media (min-width: 641px) {
+  .site-header .menu-backdrop,
+  .site-header .menu-toggle {
+    display: none !important;
+  }
+}
+
+/* 2. Hero ambient motion graphics canvas */
+.intro {
+  position: relative;
+  overflow: hidden;
+}
+
+.intro .wrap.intro-grid {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-motion-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.78;
+}
+
+.hero-motion-bg svg {
+  position: absolute;
+  right: -4%;
+  top: -8%;
+  width: min(760px, 72vw);
+  height: auto;
+  max-width: none;
+}
+
+.mg-flow-line {
+  stroke-dasharray: 8 10;
+  animation: mgDashFlow 18s linear infinite;
+}
+
+.mg-flow-line-rev {
+  stroke-dasharray: 6 12;
+  animation: mgDashFlowRev 22s linear infinite;
+}
+
+.mg-pulse-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mgNodePulse 4.6s ease-in-out infinite;
+}
+
+.mg-pulse-node-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mgNodePulse 5.8s ease-in-out 1.4s infinite;
+}
+
+.mg-float-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mgFloatSlow 9s ease-in-out infinite;
+}
+
+@keyframes mgDashFlow {
+  to { stroke-dashoffset: -180; }
+}
+
+@keyframes mgDashFlowRev {
+  to { stroke-dashoffset: 180; }
+}
+
+@keyframes mgNodePulse {
+  0%, 100% { transform: scale(1); opacity: 0.72; }
+  50% { transform: scale(1.22); opacity: 1; }
+}
+
+@keyframes mgFloatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* 3. Hero Profile Carousel: guaranteed contrast, zero clipping, zero overflow */
+.profile-summary.profile-swipe {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  background: linear-gradient(155deg, #10243a 0%, #17304d 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  box-shadow: 0 22px 48px rgba(16, 36, 58, 0.18);
+  overflow: hidden !important;
+  position: relative;
+}
+
+.profile-swipe-window {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden !important;
+}
+
+.profile-swipe-track {
+  display: flex;
+  width: 300% !important;
+  transform: translate3d(calc(var(--step, 0) * -33.3333333%), 0, 0) !important;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: transform;
+}
+
+.profile-swipe-slide {
+  flex: 0 0 33.3333333% !important;
+  width: 33.3333333% !important;
+  max-width: 33.3333333% !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.38s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.profile-swipe-slide.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.profile-swipe h2,
+.profile-swipe-slide h2 {
+  color: #ffffff !important;
+}
+
+.profile-swipe-arrows button {
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.profile-swipe-arrows button:hover:not(:disabled) {
+  background: rgba(167, 217, 208, 0.18);
+  border-color: #a7d9d0;
+  transform: translateY(-1px);
+}
+
+/* 4. Interactive #work project cards & action links */
+.work-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.work-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.work-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: #10243a;
+  color: #ffffff !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.work-cta:hover {
+  background: #168276;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(16, 36, 58, 0.16);
+}
+
+.work-cta.secondary {
+  background: #edf5f3;
+  color: #104942 !important;
+  border: 1px solid #c9e2dd;
+}
+
+.work-cta.secondary:hover {
+  background: #dceee9;
+  color: #0b3631 !important;
+  box-shadow: 0 6px 14px rgba(16, 73, 66, 0.1);
+}
+
+.work-cta .mg-arrow {
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-cta:hover .mg-arrow {
+  transform: translateX(3px);
+}
+
+/* 5. Contact copyable email + footer navigation */
+.contact-email-row {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: #d6e2ec;
+}
+
+.contact-email-link {
+  color: #ffffff !important;
+  font-weight: 700;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+.contact-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.contact-copy-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #a7d9d0;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-links a {
+  color: #435064;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.16s ease;
+}
+
+.footer-links a:hover {
+  color: #168276;
+  text-decoration: underline;
+}
+
+/* 6. Reading progress indicator (guides & case studies) */
+.mg-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 1100;
+  pointer-events: none;
+  background: transparent;
+}
+
+.mg-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #168276 0%, #315fe8 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* 7. Scroll-reveal entrance animations */
+.mg-js .mg-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--mg-delay, 0ms);
+}
+
+.mg-js .mg-reveal.mg-in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 8. Animated SVG bar chart growth (case study) */
+.mg-js .mg-chart-bar {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--mg-delay, 0ms);
+}
+
+.mg-js .mg-in-view .mg-chart-bar,
+.mg-js .mg-chart-bar.mg-in-view {
+  transform: scaleX(1);
+}
+
+/* 9. Subtle micro-motion on cards, buttons & guide tiles */
+.work-item,
+.guide-card,
+.resource-card,
+.track-card,
+.metric {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.22s ease;
+}
+
+.work-item:hover,
+.guide-card:hover,
+.resource-card:hover,
+.metric:hover {
+  transform: translateY(-3px);
+}
+
+/* Defensive SVG size guard on /guides/ track cards */
+.track-icon svg {
+  width: 26px !important;
+  height: 26px !important;
+  max-width: 26px !important;
+  max-height: 26px !important;
+}
+
+/* 10. Respect user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .mg-flow-line,
+  .mg-flow-line-rev,
+  .mg-pulse-node,
+  .mg-pulse-node-2,
+  .mg-float-ring {
+    animation: none !important;
+  }
+  .mg-js .mg-reveal,
+  .mg-js .mg-chart-bar {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

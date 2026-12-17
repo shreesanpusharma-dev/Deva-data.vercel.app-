@@ -1,0 +1,342 @@
+{
+  "package": "DEVA DATA Complete Latest Website Source",
+  "package_date": "2026-11-11",
+  "source_snapshot": "deva-portfolio-responsive-fix-v2 / skills-release-candidate",
+  "files": [
+    {
+      "path": "404.html",
+      "bytes": 618,
+      "sha256": "bdb2b52698dabe31b13bc0006731debb293d932f8908d56a0aaeeb80a1f32eaf"
+    },
+    {
+      "path": "SOURCE-STATUS.md",
+      "bytes": 2216,
+      "sha256": "1743709fa02aa912f2328894a1056e1cc8a64f3413ae6266d4ed5e3c4f001f40"
+    },
+    {
+      "path": "apple-touch-icon.png",
+      "bytes": 4492,
+      "sha256": "451a2bca6ea0308cb86c5688bc22ea43c9f369cd7e5bd626b7c152c24ebae91f"
+    },
+    {
+      "path": "assets/brand-logos/claude.svg",
+      "bytes": 296,
+      "sha256": "e698d6c917adb2419f9d9fbc39892a9275f0382bc92b0bdb0f5efc417c8e72ae"
+    },
+    {
+      "path": "assets/brand-logos/codex.svg",
+      "bytes": 686,
+      "sha256": "70c7e79c259750eb45545e7bbae393ad74f397c223c5a1f75e76b963562eac89"
+    },
+    {
+      "path": "assets/brand-logos/excel.svg",
+      "bytes": 578,
+      "sha256": "3764dfce856ca6a8857ea63fa28c40ce4ef9a5129c878f2d67ec92770f2879db"
+    },
+    {
+      "path": "assets/brand-logos/linkedin.svg",
+      "bytes": 316,
+      "sha256": "b52b2089d68d42748caefe7a9596183e173fdd8960cd1d199f55283bac206385"
+    },
+    {
+      "path": "assets/brand-logos/postgresql.svg",
+      "bytes": 5220,
+      "sha256": "bc45b1c56d0b1501dea387dbec4fda450d2ebc35244a620791815509d8c41dba"
+    },
+    {
+      "path": "assets/brand-logos/power-bi.svg",
+      "bytes": 345,
+      "sha256": "f9541e3456e5c76c0f6f87455fdafad0d5d94d055cb46c608e1905c7946a74d5"
+    },
+    {
+      "path": "assets/brand-logos/python.svg",
+      "bytes": 1001,
+      "sha256": "85f1bb62ecd0d978e82bfac40ce15e1ee7822ad4f74f9215d73661f3865c1e78"
+    },
+    {
+      "path": "assets/brand-logos/sql.svg",
+      "bytes": 545,
+      "sha256": "be98a6d2c2248d92ef0e3ff5188627d71aeedfe6b2a32ada9f910eba84ee7aa9"
+    },
+    {
+      "path": "assets/brand-logos/whatsapp-business.svg",
+      "bytes": 504,
+      "sha256": "57962b0ec44de17f56d149fe21579c384c084c0d5437492ca6564a918aa68b52"
+    },
+    {
+      "path": "assets/skills-logos/anthropic.svg",
+      "bytes": 296,
+      "sha256": "0d6f1c035b3a200b85b19a9b86e84b5ad71093a08c855895444e328de4c53199"
+    },
+    {
+      "path": "assets/skills-logos/css3.svg",
+      "bytes": 1494,
+      "sha256": "0fcfb3144d9c50a2b2265a781a1bd192b09a43143bd1352b773565a11ab5ad82"
+    },
+    {
+      "path": "assets/skills-logos/html5.svg",
+      "bytes": 342,
+      "sha256": "6dbc134a2c0ede550ef086cd5ebc5c0af7ddf6c4318d4fe54706aaf6a4e4714e"
+    },
+    {
+      "path": "assets/skills-logos/javascript.svg",
+      "bytes": 989,
+      "sha256": "673a6f54d0788fccd0f0b024cc4372c98a9f1c1f43859ec6227a599630f236c7"
+    },
+    {
+      "path": "assets/skills-logos/microsoftexcel.svg",
+      "bytes": 578,
+      "sha256": "3764dfce856ca6a8857ea63fa28c40ce4ef9a5129c878f2d67ec92770f2879db"
+    },
+    {
+      "path": "assets/skills-logos/openai.svg",
+      "bytes": 1585,
+      "sha256": "a8bae4b4f9561295cfb4d7a619ca837b1e41b6a6a634ed29b12bdee85b804bd6"
+    },
+    {
+      "path": "assets/skills-logos/postgresql.svg",
+      "bytes": 5220,
+      "sha256": "bc45b1c56d0b1501dea387dbec4fda450d2ebc35244a620791815509d8c41dba"
+    },
+    {
+      "path": "assets/skills-logos/powerbi.svg",
+      "bytes": 345,
+      "sha256": "f9541e3456e5c76c0f6f87455fdafad0d5d94d055cb46c608e1905c7946a74d5"
+    },
+    {
+      "path": "assets/skills-logos/python.svg",
+      "bytes": 1001,
+      "sha256": "85f1bb62ecd0d978e82bfac40ce15e1ee7822ad4f74f9215d73661f3865c1e78"
+    },
+    {
+      "path": "brand-logo.css",
+      "bytes": 557,
+      "sha256": "f87eb0bf096c42dd1022d9d05ce05ad1d2f3681a6adc8fdc7d18699b0a7da574"
+    },
+    {
+      "path": "brand-mark.png",
+      "bytes": 9086,
+      "sha256": "01ec165ff43bce85c1a365e24a33e0eda3d9cd25b2df13b3fd62cfc7af4db782"
+    },
+    {
+      "path": "contact-card.css",
+      "bytes": 1632,
+      "sha256": "e75e354efe4d133a734d6ae21eb79f66e23451271aa7db585d1bd7c1323afe53"
+    },
+    {
+      "path": "data/retail-orders-practice.csv",
+      "bytes": 838,
+      "sha256": "5d4de256ec5bcbcbc36dea8d26851f669e23e74b72252601c907616d4c421752"
+    },
+    {
+      "path": "downloads/postgresql-case-when-practice.sql",
+      "bytes": 2482,
+      "sha256": "1cf06308377c777e969eb2f068504f30f5403b4e5ca7572fe5adf479bdfefa8f"
+    },
+    {
+      "path": "downloads/postgresql-joins-practice.sql",
+      "bytes": 1940,
+      "sha256": "ad400de8cfa6b0785ca649adf5507127a9b7d796f65a86bb57ee8ec2d0cbe74f"
+    },
+    {
+      "path": "downloads/retail-cities-over-70000.csv",
+      "bytes": 74,
+      "sha256": "35057399cfec067907ea43d7ab493b8dc6b76c32b4a258e20a686edbae290102"
+    },
+    {
+      "path": "downloads/retail-city-product-revenue.csv",
+      "bytes": 268,
+      "sha256": "ca0b5ffaad3029d8f310cd6c432dc510d1acd90d74cdeaef63068a9f2ee1ddc1"
+    },
+    {
+      "path": "downloads/retail-city-revenue.csv",
+      "bytes": 118,
+      "sha256": "5556414973749fecddffadf9ff161c84cc115a52fa49f9458eb21291466caa3f"
+    },
+    {
+      "path": "downloads/retail-customer-segments.csv",
+      "bytes": 293,
+      "sha256": "8ee3b614755403cff1f9e249dac076cf70b563d42dccc13020b58c9b55a7d66f"
+    },
+    {
+      "path": "downloads/retail-data-validator.py",
+      "bytes": 6878,
+      "sha256": "3e5bdf25d59e7bf91a049bcaa193226916a087e0cbf5bc5514b0b246768649f9"
+    },
+    {
+      "path": "downloads/retail-order-status-summary.csv",
+      "bytes": 107,
+      "sha256": "6ef02acb16db08346f4e9d8faa25375dddb3451f0942e4d01dc79b3e43771a8f"
+    },
+    {
+      "path": "downloads/retail-revenue-reconciliation.csv",
+      "bytes": 117,
+      "sha256": "80cb5634cfb5f298a297225a7269f7a273d2f8f611fba541ed5b70520df01b4f"
+    },
+    {
+      "path": "downloads/retail-sales-analysis.sql",
+      "bytes": 2806,
+      "sha256": "db9426c92efc72216176e1cd304bc0878571a40160b270f7f388c7b6bfc6f350"
+    },
+    {
+      "path": "downloads/retail-sales-data-dictionary.md",
+      "bytes": 1779,
+      "sha256": "a28ac70c2508e380c295bba6ed9f6fa6f34af2102e841c17b586a6916c7099aa"
+    },
+    {
+      "path": "downloads/retail-sales-data-lineage.md",
+      "bytes": 1622,
+      "sha256": "ea3174b56275cdcb9aefe7c312bbd00dd93708a6d7638472e2c3b732b404533e"
+    },
+    {
+      "path": "downloads/retail-sales-manifest.json",
+      "bytes": 4577,
+      "sha256": "ae1be590a0006e7fefdf79bf08f354e5a8f64a8fb0e696791c397b3cf9202ede"
+    },
+    {
+      "path": "downloads/retail-sales-public-checksums.sha256",
+      "bytes": 1329,
+      "sha256": "3ad242f77d320ad80a721bd891eca761cb41e93cd68015273a6c4ba6e234bacf"
+    },
+    {
+      "path": "downloads/retail-sales-quality-checks.sql",
+      "bytes": 3638,
+      "sha256": "38f31169e49ead7b2a9b4ce13a5853f47ae09b707dedc67107f0b757862feae1"
+    },
+    {
+      "path": "downloads/retail-sales-reviewer-guide.md",
+      "bytes": 1651,
+      "sha256": "27fc6213eb3668f6699016a57585cd581732e9f26912c5d7595dd0010ba71220"
+    },
+    {
+      "path": "downloads/retail-sales-setup.sql",
+      "bytes": 3160,
+      "sha256": "f71fff8662eb0a12347fa5b319d26e591df70e5df124a6da41af6610dd505460"
+    },
+    {
+      "path": "downloads/retail-sales-sql-project.zip",
+      "bytes": 18578,
+      "sha256": "6b5c012a8bc2bb93ae779a821cd504ef49b91bf05023643acd8b6392215c92e3"
+    },
+    {
+      "path": "downloads/retail-sales-sql-project.zip.sha256",
+      "bytes": 1940,
+      "sha256": "ad400de8cfa6b0785ca649adf5507127a9b7d796f65a86bb57ee8ec2d0cbe74f"
+    },
+    {
+      "path": "favicon-96.png",
+      "bytes": 5304,
+      "sha256": "4ee999521e1dd7fb2ee534cee7e12b061cd9c298166da6c3f765f6219ac9595d"
+    },
+    {
+      "path": "favicon.svg",
+      "bytes": 275,
+      "sha256": "c9901f2749e248f1d24c68c704b3b43f6519f9d5d9451765f5fab3c9af095710"
+    },
+    {
+      "path": "feed.xml",
+      "bytes": 3059,
+      "sha256": "d603985c40c863ddc7de887d95ec1545e3d4d386e0d9a620952ec9b135fedbab"
+    },
+    {
+      "path": "guides/advanced/index.html",
+      "bytes": 34915,
+      "sha256": "99aa24ffc1d8cb1ca61343cf1e0128464146cb9a181a11bb1ca0a7e55333537a"
+    },
+    {
+      "path": "guides/beginner/index.html",
+      "bytes": 29512,
+      "sha256": "6324aa1380878aec0f1485ff736ebab98babbc8c9b0c5ddacdc159bbd7221b85"
+    },
+    {
+      "path": "guides/beginner-sql-portfolio-project/index.html",
+      "bytes": 14525,
+      "sha256": "83b47a9252f2e36d8b29a8d2ed28e6aeea4818147e2405099bb29c22450a6d98"
+    },
+    {
+      "path": "guides/index.html",
+      "bytes": 13144,
+      "sha256": "29673c9849ab8673e1529a75d193bab2b095aa0fca4d27c69546a735875de2d6"
+    },
+    {
+      "path": "guides/postgresql-case-when/index.html",
+      "bytes": 13909,
+      "sha256": "6346cd46c9e66fb158784b198f26f49338468e3670f65ff1563a93c66589fe56"
+    },
+    {
+      "path": "guides/postgresql-group-by-having/index.html",
+      "bytes": 12977,
+      "sha256": "86ee83d31ecbe7bd132f6c55e83b82f87d122c2bce95b41b979c131e88e35f99"
+    },
+    {
+      "path": "guides/postgresql-joins/index.html",
+      "bytes": 16546,
+      "sha256": "4cd2050aae6b7d6007492abd3e4405f6f9cd44c89963d8583c62b1700491f35c"
+    },
+    {
+      "path": "guides/revenue-analysis-postgresql/index.html",
+      "bytes": 15337,
+      "sha256": "5af2202f6578d5f4bb5831d2d989ed9a84b7a8ac6ef8d18d0b13cfb70d43aff9"
+    },
+    {
+      "path": "index.html",
+      "bytes": 33955,
+      "sha256": "0756a33fde769dcb7f9a9f250d159a8bd64fcc645ce362888b779e8cfb808dcd"
+    },
+    {
+      "path": "pglite-worker.js",
+      "bytes": 598,
+      "sha256": "c8a47abb7aa66eb2047c676a333922d0c54a5bfc375348b261291a5833bc1260"
+    },
+    {
+      "path": "projects/retail-sales-analysis/index.html",
+      "bytes": 17169,
+      "sha256": "8256c087171a390baf6b8bc8d495b96855c8fe858e093f70b1d66272a45ed5df"
+    },
+    {
+      "path": "resources/index.html",
+      "bytes": 14219,
+      "sha256": "abb14adeddaec85023d36947e4134c2dd5a28a2fd2ca88a00fd90bc80d6b659c"
+    },
+    {
+      "path": "responsive-system.css",
+      "bytes": 32024,
+      "sha256": "42de4bfd1efa71386f64c8843e6e671755575a6ab23175e2fda760f557e9e901"
+    },
+    {
+      "path": "robots.txt",
+      "bytes": 89,
+      "sha256": "0d6989b6d76846dc88691df1f7dd1cce0324c651824ab7dc5a68b371f7a540b3"
+    },
+    {
+      "path": "site.js",
+      "bytes": 44381,
+      "sha256": "450be3c15ca484f28b569abad82a69a9f7eded4e7d2aa0915ef552da67437d83"
+    },
+    {
+      "path": "sitemap.xml",
+      "bytes": 1470,
+      "sha256": "05cde5b34ff9fc77dd39a21371874adf680d792abb284cb05523593f31a77b4f"
+    },
+    {
+      "path": "sql-paths.css",
+      "bytes": 11149,
+      "sha256": "af9939a094da0cf06a0971e75ab449ac02cbd43f908d01a0c96afc0bc94bdeb4"
+    },
+    {
+      "path": "sql-paths.js",
+      "bytes": 937,
+      "sha256": "9af48dc9ef7fc49635cc9f1df20360395c2e41ee83a84707826f883628b83f41"
+    },
+    {
+      "path": "sql-studio.css",
+      "bytes": 17378,
+      "sha256": "1600a5147e7d67d830b2779d0b3bc83dc62f9e8c2d5da9c17052a5d29334fd32"
+    },
+    {
+      "path": "sql-studio.js",
+      "bytes": 28959,
+      "sha256": "789719a38fe571a94b42a3be023d936f7e2ca4454b85442bba090ed927c0e91a"
+    }
+  ]
+}
