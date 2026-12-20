@@ -1,10 +1,32 @@
 /* ==========================================================================
-   DEVA DATA — Modern Scroll-Driven Motion Graphics & Layout Polish (v2)
-   Simple, modern, 60fps GPU-composited animations + reduced-motion support
+   DEVA DATA — Human-Crafted Editorial Design System & Scroll Motion (v3)
+   Warm alabaster paper, architectural ink, subtle ambient video & crisp motion
    ========================================================================== */
 
-/* 1. Defensive layout & overflow guards */
+:root {
+  --bg: #fafaf7;
+  --page: #fafaf7;
+  --paper: #ffffff;
+  --surface: #ffffff;
+  --soft: #f3f3ee;
+  --ink: #111827;
+  --navy: #111827;
+  --body: #374151;
+  --muted: #525c6b;
+  --line: #e5e5df;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --accent-soft: #eef6f4;
+  --font: 'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sans: 'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
 html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
   overflow-x: clip;
   max-width: 100%;
 }
@@ -16,13 +38,13 @@ html, body {
   }
 }
 
-/* 2. Glowing scroll progress bar across all pages */
+/* 1. Razor-sharp 2px scroll reading progress line (no neon glow) */
 .mg-progress-bar {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 3px;
+  height: 2px;
   z-index: 1200;
   pointer-events: none;
   background: transparent;
@@ -31,17 +53,56 @@ html, body {
 .mg-progress-fill {
   height: 100%;
   width: 100%;
-  background: linear-gradient(90deg, #169888 0%, #315fe8 60%, #6366f1 100%);
+  background: #111827;
   transform-origin: left center;
   transform: scaleX(0);
   will-change: transform;
-  box-shadow: 0 0 10px rgba(49, 95, 232, 0.45);
 }
 
-/* 3. Hero ambient motion graphics canvas with scroll-linked parallax */
+/* 2. Sticky header scroll elevation + crisp link underline draw */
+.site-header {
+  background: rgba(250, 250, 247, 0.88) !important;
+  border-bottom: 1px solid var(--line) !important;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  background: rgba(250, 250, 247, 0.96) !important;
+  box-shadow: 0 6px 24px rgba(17, 24, 39, 0.06);
+}
+
+.site-header .nav a:not(.resume-link) {
+  position: relative;
+}
+
+.site-header .nav a:not(.resume-link)::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 6px;
+  height: 1.5px;
+  background: #111827;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-header .nav a:not(.resume-link):hover::after {
+  transform: scaleX(1);
+}
+
+.site-header .nav a:hover {
+  background: transparent !important;
+  color: #111827 !important;
+}
+
+/* 3. Hero Ambient Background Video + Parallax + Seamless Edge Scrim */
 .intro {
   position: relative;
   overflow: hidden;
+  background: var(--bg) !important;
+  border-bottom: 1px solid var(--line) !important;
 }
 
 .intro .wrap.intro-grid {
@@ -49,92 +110,78 @@ html, body {
   z-index: 2;
 }
 
-.hero-motion-bg {
+.hero-video-bg {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  opacity: 0.88;
 }
 
-.hero-motion-bg svg {
+.hero-bg-video {
   position: absolute;
-  right: -4%;
-  top: -10%;
-  width: min(820px, 76vw);
-  height: auto;
-  max-width: none;
-  transform: translate3d(0, var(--mg-hero-y, 0px), 0);
+  inset: -6% 0;
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  object-position: center right;
+  opacity: 0.92;
+  transform: translate3d(0, var(--mg-video-y, 0px), 0);
   will-change: transform;
 }
 
-.mg-flow-line {
-  stroke-dasharray: 10 12;
-  animation: mgDashFlow 14s linear infinite;
+.hero-video-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(250, 250, 247, 0.88) 0%,
+    rgba(250, 250, 247, 0.62) 48%,
+    rgba(250, 250, 247, 0.16) 100%
+  ),
+  linear-gradient(
+    180deg,
+    rgba(250, 250, 247, 0.25) 0%,
+    rgba(250, 250, 247, 0) 20%,
+    rgba(250, 250, 247, 0) 78%,
+    rgba(250, 250, 247, 0.95) 100%
+  );
 }
 
-.mg-flow-line-rev {
-  stroke-dasharray: 7 13;
-  animation: mgDashFlowRev 18s linear infinite;
+/* Editorial hero typography polish */
+.intro h1 {
+  font-family: var(--font);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  color: #111827;
 }
 
-.mg-pulse-node {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mgNodePulse 4s ease-in-out infinite;
+.intro .role {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(24px, 2.8vw, 31px) !important;
+  color: #0f766e !important;
+  letter-spacing: -0.01em;
 }
 
-.mg-pulse-node-2 {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mgNodePulse 5.2s ease-in-out 1.2s infinite;
+.eyebrow,
+.section-label {
+  font-family: var(--mono);
+  font-weight: 500 !important;
+  letter-spacing: 0.08em !important;
 }
 
-.mg-float-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mgFloatSlow 8s ease-in-out infinite;
-}
-
-.mg-spin-slow {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mgSpinSlow 36s linear infinite;
-}
-
-@keyframes mgDashFlow {
-  to { stroke-dashoffset: -220; }
-}
-
-@keyframes mgDashFlowRev {
-  to { stroke-dashoffset: 220; }
-}
-
-@keyframes mgNodePulse {
-  0%, 100% { transform: scale(1); opacity: 0.68; }
-  50% { transform: scale(1.28); opacity: 1; }
-}
-
-@keyframes mgFloatSlow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
-}
-
-@keyframes mgSpinSlow {
-  to { transform: rotate(360deg); }
-}
-
-/* 4. Hero Profile Carousel: guaranteed contrast, zero clipping, smooth glide */
+/* 4. Hero Profile Carousel: crisp architectural ink surface, zero clipping */
 .profile-summary.profile-swipe {
   min-width: 0;
   max-width: 100%;
   width: 100%;
-  background: linear-gradient(155deg, #0e2136 0%, #173352 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 24px;
-  box-shadow: 0 24px 52px rgba(14, 33, 54, 0.2);
+  background: #111827 !important;
+  color: #f9fafb !important;
+  border: 1px solid #1f2937;
+  border-radius: 18px !important;
+  box-shadow: 0 18px 42px rgba(17, 24, 39, 0.14) !important;
   overflow: hidden !important;
   position: relative;
 }
@@ -149,7 +196,7 @@ html, body {
   display: flex;
   width: 300% !important;
   transform: translate3d(calc(var(--step, 0) * -33.3333333%), 0, 0) !important;
-  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition: transform 0.56s cubic-bezier(0.16, 1, 0.3, 1) !important;
   will-change: transform;
 }
 
@@ -160,8 +207,8 @@ html, body {
   padding-right: 0 !important;
   box-sizing: border-box !important;
   opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.4s ease, transform 0.52s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transform: translateY(6px);
+  transition: opacity 0.34s ease, transform 0.46s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .profile-swipe-slide.is-active {
@@ -172,33 +219,36 @@ html, body {
 .profile-swipe h2,
 .profile-swipe-slide h2 {
   color: #ffffff !important;
+  font-family: var(--font);
 }
 
 .profile-swipe-arrows button {
-  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
 }
 
 .profile-swipe-arrows button:hover:not(:disabled) {
-  background: rgba(167, 217, 208, 0.2);
-  border-color: #a7d9d0;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.5);
   transform: translateY(-1px);
 }
 
-/* 5. Scroll-triggered section divider line animation */
+/* 5. Scroll-triggered architectural section hairline draw */
 .section {
   position: relative;
+  border-bottom: 1px solid var(--line) !important;
 }
 
 .mg-section-rule {
   position: absolute;
-  top: 0;
+  top: -1px;
   left: 0;
   right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #169888 0%, #315fe8 48%, transparent 100%);
+  height: 1.5px;
+  background: #111827;
+  opacity: 0.22;
   transform-origin: left center;
   transform: scaleX(0);
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
 }
 
@@ -206,41 +256,41 @@ html, body {
   transform: scaleX(1);
 }
 
-/* 6. Rich Scroll-Reveal Choreography (Blur-to-sharp headings + Staggered Cards) */
+/* 6. Clean, Human-Tuned Scroll Motion (No gimmicky blur or cartoon bounce) */
 .mg-js .mg-reveal-heading {
   opacity: 0;
-  transform: translateY(24px);
-  filter: blur(4px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-              filter 0.65s ease;
+  transform: translateY(18px);
+  clip-path: inset(0 0 18% 0);
+  transition: opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.64s cubic-bezier(0.16, 1, 0.3, 1),
+              clip-path 0.64s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--mg-delay, 0ms);
 }
 
 .mg-js .mg-reveal-heading.mg-in-view {
   opacity: 1;
   transform: translateY(0);
-  filter: blur(0);
+  clip-path: inset(0 0 0 0);
 }
 
 .mg-js .mg-reveal {
   opacity: 0;
-  transform: translateY(26px) scale(0.98);
-  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(20px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--mg-delay, 0ms);
 }
 
 .mg-js .mg-reveal.mg-in-view {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translateY(0);
 }
 
 .mg-js .mg-reveal-left {
   opacity: 0;
-  transform: translateX(-18px);
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(-14px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.58s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .mg-js .mg-reveal-left.mg-in-view {
@@ -248,7 +298,29 @@ html, body {
   transform: translateX(0);
 }
 
-/* 7. Interactive #work project cards & modern CTA hover sheen */
+/* 7. Tactile Project Cards, Skill Rows & Micro-Motion */
+.work-item,
+.guide-card,
+.resource-card,
+.track-card,
+.metric,
+.panel {
+  border-radius: 14px !important;
+  border-color: var(--line) !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03) !important;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.2s ease;
+}
+
+.work-item:hover,
+.guide-card:hover,
+.resource-card:hover,
+.metric:hover {
+  transform: translateY(-3px);
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.06) !important;
+}
+
 .work-body {
   display: flex;
   flex-direction: column;
@@ -262,121 +334,86 @@ html, body {
   margin-top: 4px;
 }
 
-.work-cta,
-.primary-action {
-  position: relative;
-  overflow: hidden;
-}
-
 .work-cta {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 40px;
-  padding: 0 15px;
-  border-radius: 11px;
-  background: #10243a;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: #111827;
   color: #ffffff !important;
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none !important;
-  transition: background-color 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
-}
-
-.work-cta::after,
-.primary-action::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.22) 50%, transparent 75%);
-  transform: translateX(-120%);
-  transition: transform 0.6s ease;
-  pointer-events: none;
-}
-
-.work-cta:hover::after,
-.primary-action:hover::after {
-  transform: translateX(120%);
+  transition: background-color 0.18s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .work-cta:hover {
-  background: #147a6f;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(16, 36, 58, 0.16);
+  background: #0f766e;
+  transform: translateY(-1px);
 }
 
 .work-cta.secondary {
-  background: #edf5f3;
-  color: #104942 !important;
-  border: 1px solid #c9e2dd;
+  background: #f3f3ee;
+  color: #111827 !important;
+  border: 1px solid #e2e2da;
 }
 
 .work-cta.secondary:hover {
-  background: #dceee9;
-  color: #0b3631 !important;
-  box-shadow: 0 8px 16px rgba(16, 73, 66, 0.1);
+  background: #e9e9e2;
+  color: #111827 !important;
 }
 
 .work-cta .mg-arrow {
   display: inline-block;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .work-cta:hover .mg-arrow {
   transform: translateX(3px);
 }
 
-/* 8. Interactive skill rows, logo chips & project cards hover polish */
 .skill-row {
   position: relative;
-  transition: background-color 0.22s ease, padding-left 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-  border-radius: 12px;
+  transition: background-color 0.2s ease, padding-left 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 10px;
 }
 
 .skill-row:hover {
-  background-color: rgba(237, 245, 243, 0.55);
+  background-color: #f3f3ee;
   padding-left: 12px;
 }
 
 .skill-logo-chip {
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .skill-logo-chip:hover {
-  transform: translateY(-2px) scale(1.08);
-  box-shadow: 0 6px 14px rgba(16, 36, 58, 0.12);
+  transform: translateY(-2px);
 }
 
-.work-item,
-.guide-card,
-.resource-card,
-.track-card,
-.metric {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.22s ease;
+.primary-action {
+  background: #111827 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
 }
 
-.work-item:hover,
-.guide-card:hover,
-.resource-card:hover,
-.metric:hover {
-  transform: translateY(-4px);
-  border-color: #b7d7d1;
-  box-shadow: 0 16px 34px rgba(16, 36, 58, 0.09);
+.primary-action:hover {
+  background: #0f766e !important;
+  transform: translateY(-1px);
 }
 
-/* Clean aligned project-download banner */
-.project-download-wrap {
-  width: min(var(--max, 1100px), calc(100% - 64px));
-  margin: 28px auto 0;
+.secondary-action {
+  border-radius: 10px !important;
 }
 
-@media (max-width: 800px) {
-  .project-download-wrap {
-    width: calc(100% - 40px);
-  }
+/* 8. Footer navigation */
+.site-footer {
+  background: var(--bg) !important;
+  border-top: 1px solid var(--line) !important;
 }
 
-/* 9. Clean footer navigation */
 .footer-links {
   display: flex;
   flex-wrap: wrap;
@@ -385,23 +422,24 @@ html, body {
 }
 
 .footer-links a {
-  color: #435064;
-  font-weight: 600;
+  color: var(--body);
+  font-weight: 500;
   text-decoration: none;
   transition: color 0.16s ease;
 }
 
 .footer-links a:hover {
-  color: #147a6f;
+  color: #111827;
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* 10. Animated SVG bar chart growth (case study) */
+/* 9. Animated SVG bar chart growth (case study) */
 .mg-js .mg-chart-bar {
   transform-box: fill-box;
   transform-origin: left center;
   transform: scaleX(0);
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--mg-delay, 0ms);
 }
 
@@ -418,15 +456,10 @@ html, body {
   max-height: 26px !important;
 }
 
-/* 11. Respect reduced-motion preference */
+/* 10. Respect reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
-  .mg-flow-line,
-  .mg-flow-line-rev,
-  .mg-pulse-node,
-  .mg-pulse-node-2,
-  .mg-float-ring,
-  .mg-spin-slow {
-    animation: none !important;
+  .hero-bg-video {
+    transform: none !important;
   }
   .mg-js .mg-reveal,
   .mg-js .mg-reveal-heading,
@@ -434,7 +467,7 @@ html, body {
   .mg-js .mg-chart-bar {
     opacity: 1 !important;
     transform: none !important;
-    filter: none !important;
+    clip-path: none !important;
     transition: none !important;
   }
   .mg-section-rule {

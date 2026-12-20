@@ -4,7 +4,18 @@
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function bootMotion() {
-    // 1. Top glowing scroll progress bar on all pages
+    // 1. Respect reduced motion for ambient background video
+    const bgVideo = document.querySelector('.hero-bg-video');
+    if (bgVideo) {
+      if (reduced) {
+        bgVideo.pause();
+      } else {
+        const p = bgVideo.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+    }
+
+    // 2. Razor-sharp top scroll progress hairline + sticky header elevation + gentle parallax
     if (!document.querySelector('.mg-progress-bar')) {
       const bar = document.createElement('div');
       bar.className = 'mg-progress-bar';
@@ -14,7 +25,7 @@
       bar.appendChild(fill);
       document.body.prepend(bar);
 
-      const heroBg = document.querySelector('.hero-motion-bg svg');
+      const header = document.querySelector('.site-header');
       const contactBg = document.querySelector('.contact-motion-bg svg');
       const contactSec = document.querySelector('section.contact');
 
@@ -26,17 +37,20 @@
         const pct = Math.min(1, Math.max(0, y / max));
         fill.style.transform = `scaleX(${pct})`;
 
+        if (header) {
+          header.classList.toggle('is-scrolled', y > 20);
+        }
+
         if (!reduced) {
-          // Smooth scroll-linked parallax on hero & contact motion graphics
-          if (heroBg) {
-            const heroShift = Math.min(84, y * 0.16);
-            heroBg.style.setProperty('--mg-hero-y', `${heroShift.toFixed(1)}px`);
+          if (bgVideo) {
+            const shift = Math.min(64, y * 0.12);
+            bgVideo.style.setProperty('--mg-video-y', `${shift.toFixed(1)}px`);
           }
           if (contactBg && contactSec) {
             const rect = contactSec.getBoundingClientRect();
             const vh = window.innerHeight || 800;
             const rel = Math.max(-1, Math.min(1, (rect.top - vh * 0.5) / vh));
-            contactBg.style.setProperty('--mg-contact-y', `${(rel * 36).toFixed(1)}px`);
+            contactBg.style.setProperty('--mg-contact-y', `${(rel * 28).toFixed(1)}px`);
           }
         }
         ticking = false;
@@ -55,7 +69,7 @@
 
     document.documentElement.classList.add('mg-js');
 
-    // 2. Add animated scroll-triggered accent divider lines to each major section
+    // 3. Architectural scroll-triggered section divider line
     document.querySelectorAll('section.section').forEach((sec) => {
       if (!sec.querySelector('.mg-section-rule')) {
         const rule = document.createElement('span');
@@ -65,42 +79,42 @@
       }
     });
 
-    // 3. Assign scroll-reveal classes with clean staggered choreography
-    document.querySelectorAll('.section-label').forEach((el) => {
+    // 4. Clean editorial scroll-reveal assignments across all pages
+    document.querySelectorAll('.section-label, .eyebrow').forEach((el) => {
       el.classList.add('mg-reveal-left');
     });
 
-    document.querySelectorAll('.section-content > h2, .about-copy > h2, .contact h2, main article > h1, main article > h2').forEach((el) => {
+    document.querySelectorAll('.intro h1, .section-content > h2, .about-copy > h2, .contact h2, main article > h1, main article > h2, .path-intro h1, .path-section-title').forEach((el) => {
       el.classList.add('mg-reveal-heading');
     });
 
     const cardGroups = [
-      '.intro-grid > div, .profile-swipe',
+      '.intro-copy, .intro-actions, .profile-swipe',
       '.skill-row',
       '#work .work-item',
       '#guides .work-item',
-      '.guide-card, .resource-card, .track-card',
+      '.guide-card, .resource-card, .track-card, .reference-card, .method-item',
       '.metric',
-      '.about-copy p, .education-note, .project-download-wrap, .panel, .contact-grid'
+      '.about-copy p, .education-note, .panel, .contact-grid'
     ];
 
     cardGroups.forEach((selector) => {
       document.querySelectorAll(selector).forEach((el, idx) => {
         el.classList.add('mg-reveal');
-        const delay = Math.min(280, (idx % 5) * 75);
+        const delay = Math.min(240, (idx % 4) * 65);
         el.style.setProperty('--mg-delay', `${delay}ms`);
       });
     });
 
-    // 4. Mark case-study SVG chart bars for smooth horizontal growth
+    // 5. Case-study SVG bar chart smooth horizontal grow-in
     document.querySelectorAll('svg rect[width]').forEach((rect, idx) => {
       if (parseFloat(rect.getAttribute('width') || '0') > 120) {
         rect.classList.add('mg-chart-bar');
-        rect.style.setProperty('--mg-delay', `${idx * 120}ms`);
+        rect.style.setProperty('--mg-delay', `${idx * 110}ms`);
       }
     });
 
-    // 5. KPI count-up helper for case study metrics
+    // 6. Smooth KPI count-up on case study metrics
     const animateMetric = (el) => {
       const strong = el.querySelector('strong');
       if (!strong || strong.dataset.mgCounted) return;
@@ -113,7 +127,7 @@
       const suffix = m[3];
       if (!Number.isFinite(target) || target <= 0) return;
 
-      const dur = 850;
+      const dur = 800;
       const t0 = performance.now();
       const format = (n) => prefix + n.toLocaleString('en-IN') + suffix;
       const step = (now) => {
@@ -141,7 +155,7 @@
             }
           });
         },
-        { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+        { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
       );
 
       document.querySelectorAll('.mg-reveal, .mg-reveal-heading, .mg-reveal-left, .mg-chart-bar').forEach((el) => io.observe(el));
@@ -155,17 +169,17 @@
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.1 }
       );
       document.querySelectorAll('section.section').forEach((s) => secIo.observe(s));
 
-      // Fail-safe so above-the-fold items never stay hidden
+      // Fail-safe visibility for above-the-fold elements
       setTimeout(() => {
         document.querySelectorAll('.mg-reveal:not(.mg-in-view), .mg-reveal-heading:not(.mg-in-view), .mg-reveal-left:not(.mg-in-view)').forEach((el) => {
           const rect = el.getBoundingClientRect();
           if (rect.top < window.innerHeight * 1.15) revealEl(el);
         });
-      }, 420);
+      }, 360);
     } else {
       document.querySelectorAll('.mg-reveal, .mg-reveal-heading, .mg-reveal-left, .mg-chart-bar').forEach(revealEl);
       document.querySelectorAll('section.section').forEach((s) => s.classList.add('mg-sec-active'));
