@@ -3,8 +3,166 @@
 
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Live 60fps minimalist analytical data-stream canvas for the Dark Cinema Hero
+  // Guarantees smooth motion on every mobile phone even if Low Power Mode pauses <video>
+  function initHeroCanvas(canvas) {
+    if (!canvas || reduced) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const nodes = [];
+    const COUNT = 26;
+
+    const resize = () => {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      w = Math.max(300, rect.width);
+      h = Math.max(260, rect.height);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    for (let i = 0; i < COUNT; i++) {
+      nodes.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: (Math.random() - 0.5) * 0.34,
+        r: 1.6 + Math.random() * 2.1,
+        teal: i % 3 === 0
+      });
+    }
+
+    let rafId = null;
+    let visible = true;
+
+    const draw = () => {
+      if (!visible) return;
+      ctx.clearRect(0, 0, w, h);
+
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > w) a.vx *= -1;
+        if (a.y < 0 || a.y > h) a.vy *= -1;
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 135) {
+            const alpha = (1 - dist / 135) * 0.22;
+            ctx.strokeStyle = a.teal ? `rgba(45, 212, 191, ${alpha})` : `rgba(96, 165, 250, ${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+
+        ctx.fillStyle = a.teal ? 'rgba(94, 234, 212, 0.72)' : 'rgba(147, 197, 253, 0.68)';
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      rafId = requestAnimationFrame(draw);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const visIo = new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible && !rafId) rafId = requestAnimationFrame(draw);
+        else if (!visible && rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      });
+      visIo.observe(canvas);
+    }
+    rafId = requestAnimationFrame(draw);
+  }
+
+  // Apple / Stripe Sticky Scroll-Presentation Controller for #skills
+  function initSkillsPresentation() {
+    const chapters = [...document.querySelectorAll('.skill-chapter[data-skill]')];
+    const scenes = [...document.querySelectorAll('.stage-scene[data-scene]')];
+    const pills = [...document.querySelectorAll('.skill-pill-btn[data-skill]')];
+    const stageTitle = document.querySelector('[data-stage-title]');
+    if (!chapters.length || !scenes.length) return;
+
+    const titles = {
+      sql: 'postgresql · query-pipeline.sql',
+      excel: 'microsoft-excel · revenue-model.xlsx',
+      pbi: 'power-bi · executive-dashboard.pbix',
+      python: 'python · pandas-eda.ipynb',
+      aiweb: 'ai-web-dev · codex · claude-code · gemini'
+    };
+
+    let activeKey = chapters[0].dataset.skill;
+
+    const setActive = (key) => {
+      if (!key) return;
+      activeKey = key;
+      chapters.forEach((ch) => {
+        const match = ch.dataset.skill === key;
+        ch.classList.toggle('is-active', match);
+        if (match) ch.classList.add('is-seen');
+      });
+      scenes.forEach((sc) => {
+        sc.classList.toggle('is-active', sc.dataset.scene === key);
+      });
+      pills.forEach((pl) => {
+        pl.classList.toggle('is-active', pl.dataset.skill === key);
+      });
+      if (stageTitle && titles[key]) stageTitle.textContent = titles[key];
+    };
+
+    // Click / keyboard selection on chapters & mobile pills
+    chapters.forEach((ch) => {
+      ch.addEventListener('click', () => setActive(ch.dataset.skill));
+      ch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setActive(ch.dataset.skill);
+        }
+      });
+    });
+
+    pills.forEach((pl) => {
+      pl.addEventListener('click', () => {
+        const key = pl.dataset.skill;
+        setActive(key);
+        const target = chapters.find((c) => c.dataset.skill === key);
+        if (target && window.innerWidth > 920) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    });
+
+    // Scroll-driven presentation switch (activates whichever chapter crosses center band)
+    if ('IntersectionObserver' in window) {
+      const chIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActive(entry.target.dataset.skill);
+            }
+          });
+        },
+        { rootMargin: '-32% 0px -42% 0px', threshold: 0.1 }
+      );
+      chapters.forEach((ch) => chIo.observe(ch));
+    }
+
+    setActive(activeKey);
+  }
+
   function bootMotion() {
-    // 1. Respect reduced motion for ambient background video
+    // 1. Ambient dark cinema video + 60fps live canvas
     const bgVideo = document.querySelector('.hero-bg-video');
     if (bgVideo) {
       if (reduced) {
@@ -14,8 +172,12 @@
         if (p && typeof p.catch === 'function') p.catch(() => {});
       }
     }
+    initHeroCanvas(document.querySelector('.hero-live-canvas'));
 
-    // 2. Razor-sharp top scroll progress hairline + sticky header elevation + gentle parallax
+    // 2. Sticky Skills Presentation Stage
+    initSkillsPresentation();
+
+    // 3. Top scroll progress bar + sticky header elevation + parallax
     if (!document.querySelector('.mg-progress-bar')) {
       const bar = document.createElement('div');
       bar.className = 'mg-progress-bar';
@@ -34,18 +196,12 @@
         const doc = document.documentElement;
         const max = Math.max(1, doc.scrollHeight - window.innerHeight);
         const y = window.scrollY || 0;
-        const pct = Math.min(1, Math.max(0, y / max));
-        fill.style.transform = `scaleX(${pct})`;
+        fill.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max))})`;
 
-        if (header) {
-          header.classList.toggle('is-scrolled', y > 20);
-        }
+        if (header) header.classList.toggle('is-scrolled', y > 20);
 
         if (!reduced) {
-          if (bgVideo) {
-            const shift = Math.min(64, y * 0.12);
-            bgVideo.style.setProperty('--mg-video-y', `${shift.toFixed(1)}px`);
-          }
+          if (bgVideo) bgVideo.style.setProperty('--mg-video-y', `${Math.min(64, y * 0.12).toFixed(1)}px`);
           if (contactBg && contactSec) {
             const rect = contactSec.getBoundingClientRect();
             const vh = window.innerHeight || 800;
@@ -69,7 +225,7 @@
 
     document.documentElement.classList.add('mg-js');
 
-    // 3. Architectural scroll-triggered section divider line
+    // 4. Architectural scroll-triggered section divider lines
     document.querySelectorAll('section.section').forEach((sec) => {
       if (!sec.querySelector('.mg-section-rule')) {
         const rule = document.createElement('span');
@@ -79,34 +235,25 @@
       }
     });
 
-    // 4. Clean editorial scroll-reveal assignments across all pages
-    document.querySelectorAll('.section-label, .eyebrow').forEach((el) => {
-      el.classList.add('mg-reveal-left');
-    });
+    // 5. Editorial scroll reveals across all pages
+    document.querySelectorAll('.section-label, .eyebrow').forEach((el) => el.classList.add('mg-reveal-left'));
+    document.querySelectorAll('.intro h1, .skills-header h2, .section-content > h2, .about-copy > h2, .contact h2, main article > h1, main article > h2, .path-intro h1, .path-section-title').forEach((el) => el.classList.add('mg-reveal-heading'));
 
-    document.querySelectorAll('.intro h1, .section-content > h2, .about-copy > h2, .contact h2, main article > h1, main article > h2, .path-intro h1, .path-section-title').forEach((el) => {
-      el.classList.add('mg-reveal-heading');
-    });
-
-    const cardGroups = [
+    const groups = [
       '.intro-copy, .intro-actions, .profile-swipe',
-      '.skill-row',
       '#work .work-item',
       '#guides .work-item',
       '.guide-card, .resource-card, .track-card, .reference-card, .method-item',
       '.metric',
       '.about-copy p, .education-note, .panel, .contact-grid'
     ];
-
-    cardGroups.forEach((selector) => {
-      document.querySelectorAll(selector).forEach((el, idx) => {
+    groups.forEach((sel) => {
+      document.querySelectorAll(sel).forEach((el, idx) => {
         el.classList.add('mg-reveal');
-        const delay = Math.min(240, (idx % 4) * 65);
-        el.style.setProperty('--mg-delay', `${delay}ms`);
+        el.style.setProperty('--mg-delay', `${Math.min(240, (idx % 4) * 65)}ms`);
       });
     });
 
-    // 5. Case-study SVG bar chart smooth horizontal grow-in
     document.querySelectorAll('svg rect[width]').forEach((rect, idx) => {
       if (parseFloat(rect.getAttribute('width') || '0') > 120) {
         rect.classList.add('mg-chart-bar');
@@ -114,7 +261,6 @@
       }
     });
 
-    // 6. Smooth KPI count-up on case study metrics
     const animateMetric = (el) => {
       const strong = el.querySelector('strong');
       if (!strong || strong.dataset.mgCounted) return;
@@ -122,18 +268,13 @@
       const m = raw.match(/^([^0-9]*)([0-9,]+)(.*)$/);
       if (!m) return;
       strong.dataset.mgCounted = '1';
-      const prefix = m[1];
-      const target = parseInt(m[2].replace(/,/g, ''), 10);
-      const suffix = m[3];
+      const prefix = m[1], target = parseInt(m[2].replace(/,/g, ''), 10), suffix = m[3];
       if (!Number.isFinite(target) || target <= 0) return;
-
-      const dur = 800;
-      const t0 = performance.now();
-      const format = (n) => prefix + n.toLocaleString('en-IN') + suffix;
+      const dur = 800, t0 = performance.now();
       const step = (now) => {
         const p = Math.min(1, (now - t0) / dur);
         const eased = 1 - Math.pow(1 - p, 3);
-        strong.textContent = format(Math.round(target * eased));
+        strong.textContent = prefix + Math.round(target * eased).toLocaleString('en-IN') + suffix;
         if (p < 1) requestAnimationFrame(step);
         else strong.textContent = raw;
       };
@@ -157,7 +298,6 @@
         },
         { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
       );
-
       document.querySelectorAll('.mg-reveal, .mg-reveal-heading, .mg-reveal-left, .mg-chart-bar').forEach((el) => io.observe(el));
 
       const secIo = new IntersectionObserver(
@@ -173,11 +313,9 @@
       );
       document.querySelectorAll('section.section').forEach((s) => secIo.observe(s));
 
-      // Fail-safe visibility for above-the-fold elements
       setTimeout(() => {
         document.querySelectorAll('.mg-reveal:not(.mg-in-view), .mg-reveal-heading:not(.mg-in-view), .mg-reveal-left:not(.mg-in-view)').forEach((el) => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 1.15) revealEl(el);
+          if (el.getBoundingClientRect().top < window.innerHeight * 1.15) revealEl(el);
         });
       }, 360);
     } else {
