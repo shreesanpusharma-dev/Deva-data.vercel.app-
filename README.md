@@ -1,1 +1,0 @@
-# Deva-data.vercel.app-
