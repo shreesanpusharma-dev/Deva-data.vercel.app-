@@ -182,8 +182,4 @@ section.contact,
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .contact .contact-action,
-  .contact .contact-arrow,
-  .contact-motion-bg svg { transition: none; transform: none; }
-}
+

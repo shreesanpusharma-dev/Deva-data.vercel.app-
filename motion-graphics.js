@@ -1,18 +1,25 @@
 (() => {
   'use strict';
 
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 5-Skill Color Spectrum (SQL Cobalt, Excel Emerald, Power BI Amber Gold, Python Sky, AI Indigo)
+  const SKILL_RGB = [
+    [37, 99, 235],
+    [16, 185, 129],
+    [245, 158, 11],
+    [14, 165, 233],
+    [99, 102, 241]
+  ];
 
-  // Live 60fps minimalist analytical data-stream canvas for the Dark Cinema Hero
-  // Guarantees smooth motion on every mobile phone even if Low Power Mode pauses <video>
+  // Live 60fps 5-color skill-spectrum canvas for the Luminous Light Hero
+  // Runs reliably on every laptop, tablet, and phone (even if <video> autoplay is paused)
   function initHeroCanvas(canvas) {
-    if (!canvas || reduced) return;
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
     const nodes = [];
-    const COUNT = 26;
+    const COUNT = 32;
 
     const resize = () => {
       const rect = canvas.parentElement.getBoundingClientRect();
@@ -27,13 +34,14 @@
     window.addEventListener('resize', resize, { passive: true });
 
     for (let i = 0; i < COUNT; i++) {
+      const col = SKILL_RGB[i % SKILL_RGB.length];
       nodes.push({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.42,
-        vy: (Math.random() - 0.5) * 0.34,
-        r: 1.6 + Math.random() * 2.1,
-        teal: i % 3 === 0
+        vx: (Math.random() - 0.5) * 0.58,
+        vy: (Math.random() - 0.5) * 0.46,
+        r: 2.4 + Math.random() * 2.8,
+        col
       });
     }
 
@@ -56,10 +64,10 @@
           const dx = a.x - b.x;
           const dy = a.y - b.y;
           const dist = Math.hypot(dx, dy);
-          if (dist < 135) {
-            const alpha = (1 - dist / 135) * 0.22;
-            ctx.strokeStyle = a.teal ? `rgba(45, 212, 191, ${alpha})` : `rgba(96, 165, 250, ${alpha})`;
-            ctx.lineWidth = 1;
+          if (dist < 150) {
+            const alpha = (1 - dist / 150) * 0.24;
+            ctx.strokeStyle = `rgba(${a.col[0]}, ${a.col[1]}, ${a.col[2]}, ${alpha})`;
+            ctx.lineWidth = 1.15;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -67,7 +75,13 @@
           }
         }
 
-        ctx.fillStyle = a.teal ? 'rgba(94, 234, 212, 0.72)' : 'rgba(147, 197, 253, 0.68)';
+        // Soft halo + crisp center dot
+        ctx.fillStyle = `rgba(${a.col[0]}, ${a.col[1]}, ${a.col[2]}, 0.16)`;
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r * 2.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = `rgba(${a.col[0]}, ${a.col[1]}, ${a.col[2]}, 0.72)`;
         ctx.beginPath();
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
         ctx.fill();
@@ -84,6 +98,42 @@
       visIo.observe(canvas);
     }
     rafId = requestAnimationFrame(draw);
+  }
+
+  // Bulletproof hero video playback across laptops (Chrome/Edge/Safari/Firefox), tablets & phones
+  function initHeroVideo(video) {
+    if (!video) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+
+    const tryPlay = () => {
+      if (!video.paused) return;
+      const p = video.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    };
+
+    tryPlay();
+    video.addEventListener('loadeddata', tryPlay, { once: true });
+    video.addEventListener('canplay', tryPlay, { once: true });
+
+    // If a strict browser defers autoplay until first interaction, start on first gesture
+    const unlock = () => {
+      tryPlay();
+      if (!video.paused) {
+        window.removeEventListener('pointerdown', unlock);
+        window.removeEventListener('scroll', unlock);
+        window.removeEventListener('touchstart', unlock);
+        window.removeEventListener('keydown', unlock);
+      }
+    };
+    window.addEventListener('pointerdown', unlock, { passive: true });
+    window.addEventListener('scroll', unlock, { passive: true });
+    window.addEventListener('touchstart', unlock, { passive: true });
+    window.addEventListener('keydown', unlock, { passive: true });
   }
 
   // Apple / Stripe Sticky Scroll-Presentation Controller for #skills
@@ -121,7 +171,6 @@
       if (stageTitle && titles[key]) stageTitle.textContent = titles[key];
     };
 
-    // Click / keyboard selection on chapters & mobile pills
     chapters.forEach((ch) => {
       ch.addEventListener('click', () => setActive(ch.dataset.skill));
       ch.addEventListener('keydown', (e) => {
@@ -143,7 +192,6 @@
       });
     });
 
-    // Scroll-driven presentation switch (activates whichever chapter crosses center band)
     if ('IntersectionObserver' in window) {
       const chIo = new IntersectionObserver(
         (entries) => {
@@ -153,7 +201,7 @@
             }
           });
         },
-        { rootMargin: '-32% 0px -42% 0px', threshold: 0.1 }
+        { rootMargin: '-30% 0px -40% 0px', threshold: 0.08 }
       );
       chapters.forEach((ch) => chIo.observe(ch));
     }
@@ -162,22 +210,15 @@
   }
 
   function bootMotion() {
-    // 1. Ambient dark cinema video + 60fps live canvas
+    // 1. Hero multi-color video + 60fps live canvas
     const bgVideo = document.querySelector('.hero-bg-video');
-    if (bgVideo) {
-      if (reduced) {
-        bgVideo.pause();
-      } else {
-        const p = bgVideo.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
-      }
-    }
+    initHeroVideo(bgVideo);
     initHeroCanvas(document.querySelector('.hero-live-canvas'));
 
     // 2. Sticky Skills Presentation Stage
     initSkillsPresentation();
 
-    // 3. Top scroll progress bar + sticky header elevation + parallax
+    // 3. Top scroll progress bar + sticky header elevation + smooth parallax
     if (!document.querySelector('.mg-progress-bar')) {
       const bar = document.createElement('div');
       bar.className = 'mg-progress-bar';
@@ -200,14 +241,12 @@
 
         if (header) header.classList.toggle('is-scrolled', y > 20);
 
-        if (!reduced) {
-          if (bgVideo) bgVideo.style.setProperty('--mg-video-y', `${Math.min(64, y * 0.12).toFixed(1)}px`);
-          if (contactBg && contactSec) {
-            const rect = contactSec.getBoundingClientRect();
-            const vh = window.innerHeight || 800;
-            const rel = Math.max(-1, Math.min(1, (rect.top - vh * 0.5) / vh));
-            contactBg.style.setProperty('--mg-contact-y', `${(rel * 28).toFixed(1)}px`);
-          }
+        if (bgVideo) bgVideo.style.setProperty('--mg-video-y', `${Math.min(54, y * 0.1).toFixed(1)}px`);
+        if (contactBg && contactSec) {
+          const rect = contactSec.getBoundingClientRect();
+          const vh = window.innerHeight || 800;
+          const rel = Math.max(-1, Math.min(1, (rect.top - vh * 0.5) / vh));
+          contactBg.style.setProperty('--mg-contact-y', `${(rel * 28).toFixed(1)}px`);
         }
         ticking = false;
       };
@@ -221,8 +260,6 @@
       onScroll();
     }
 
-    if (reduced) return;
-
     document.documentElement.classList.add('mg-js');
 
     // 4. Architectural scroll-triggered section divider lines
@@ -235,12 +272,11 @@
       }
     });
 
-    // 5. Editorial scroll reveals across all pages
-    document.querySelectorAll('.section-label, .eyebrow').forEach((el) => el.classList.add('mg-reveal-left'));
-    document.querySelectorAll('.intro h1, .skills-header h2, .section-content > h2, .about-copy > h2, .contact h2, main article > h1, main article > h2, .path-intro h1, .path-section-title').forEach((el) => el.classList.add('mg-reveal-heading'));
+    // 5. Below-the-fold editorial scroll reveals (NEVER hides hero h1/intro!)
+    document.querySelectorAll('.section-label').forEach((el) => el.classList.add('mg-reveal-left'));
+    document.querySelectorAll('.skills-header h2, .section-content > h2, .about-copy > h2, .contact h2, main article > h1, main article > h2, .path-intro h1, .path-section-title').forEach((el) => el.classList.add('mg-reveal-heading'));
 
     const groups = [
-      '.intro-copy, .intro-actions, .profile-swipe',
       '#work .work-item',
       '#guides .work-item',
       '.guide-card, .resource-card, .track-card, .reference-card, .method-item',
@@ -250,14 +286,14 @@
     groups.forEach((sel) => {
       document.querySelectorAll(sel).forEach((el, idx) => {
         el.classList.add('mg-reveal');
-        el.style.setProperty('--mg-delay', `${Math.min(240, (idx % 4) * 65)}ms`);
+        el.style.setProperty('--mg-delay', `${Math.min(220, (idx % 4) * 60)}ms`);
       });
     });
 
     document.querySelectorAll('svg rect[width]').forEach((rect, idx) => {
       if (parseFloat(rect.getAttribute('width') || '0') > 120) {
         rect.classList.add('mg-chart-bar');
-        rect.style.setProperty('--mg-delay', `${idx * 110}ms`);
+        rect.style.setProperty('--mg-delay', `${idx * 100}ms`);
       }
     });
 
@@ -296,7 +332,7 @@
             }
           });
         },
-        { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+        { threshold: 0.05, rootMargin: '0px 0px -16px 0px' }
       );
       document.querySelectorAll('.mg-reveal, .mg-reveal-heading, .mg-reveal-left, .mg-chart-bar').forEach((el) => io.observe(el));
 
@@ -309,15 +345,16 @@
             }
           });
         },
-        { threshold: 0.1 }
+        { threshold: 0.08 }
       );
       document.querySelectorAll('section.section').forEach((s) => secIo.observe(s));
 
+      // Safety sweep so anything near viewport is guaranteed visible
       setTimeout(() => {
         document.querySelectorAll('.mg-reveal:not(.mg-in-view), .mg-reveal-heading:not(.mg-in-view), .mg-reveal-left:not(.mg-in-view)').forEach((el) => {
           if (el.getBoundingClientRect().top < window.innerHeight * 1.15) revealEl(el);
         });
-      }, 360);
+      }, 300);
     } else {
       document.querySelectorAll('.mg-reveal, .mg-reveal-heading, .mg-reveal-left, .mg-chart-bar').forEach(revealEl);
       document.querySelectorAll('section.section').forEach((s) => s.classList.add('mg-sec-active'));

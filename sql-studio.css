@@ -123,7 +123,7 @@
 .sql-footnote{padding:0 18px 17px;color:#7b8c9b;font-size:.62rem}
 @media(max-width:850px){.sql-hub-hero,.sql-studio-hero{grid-template-columns:1fr}.sql-hub-visual{min-height:235px;max-width:500px;width:100%;margin:auto}.sql-hub-roadmap{grid-template-columns:repeat(2,1fr);row-gap:18px}.sql-road-step:nth-child(2):after,.sql-road-step:nth-child(4):after{display:none}.sql-studio-workspace{grid-template-columns:1fr}.sql-schema-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sql-table-item{margin:0}}
 @media(max-width:620px){.sql-learning-hub .cards{grid-template-columns:1fr}.sql-hub-stats{grid-template-columns:repeat(2,1fr)}.sql-hub-roadmap{grid-template-columns:1fr}.sql-road-step:not(:last-child):after{display:none}.sql-studio-workspace{padding:10px}.sql-studio-lower{grid-template-columns:1fr;padding:0 10px 10px}.sql-studio-progress{grid-template-columns:1fr;padding:12px 13px}.sql-complete-btn{justify-self:start}.sql-studio-hero{padding:20px}.sql-studio-visual{min-height:125px}.sql-flow{gap:4px}.sql-flow-card{min-width:0;flex:1;padding:9px 5px;font-size:.6rem}.sql-flow-card b{font-size:.73rem}.sql-editor-main textarea{min-height:210px;font-size:.74rem;padding:14px}.sql-schema-body{grid-template-columns:1fr 1fr}.sql-learning-hub .guide-card{padding:19px}}
-@media(prefers-reduced-motion:reduce){.sql-hub-visual *,.sql-studio *,.sql-road-step *,.sql-float-chip{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
 
 
 /* Give long first-run database preparation immediate, visible button feedback. */
@@ -146,6 +146,4 @@
 @keyframes sql-studio-spin {
   to { transform: rotate(360deg); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .sql-run-btn[aria-busy="true"]::after { animation: none; }
-}
+

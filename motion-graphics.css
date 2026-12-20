@@ -100,20 +100,23 @@ html, body {
 }
 
 /* ==========================================================================
-   3. DARK CINEMA HERO (Obsidian Video + 60fps Live Canvas Fallback + Crisp Type)
+   3. LUMINOUS MULTI-COLOR SKILL-SPECTRUM HERO (v5)
+   Light, high-contrast porcelain canvas with pure 5-skill color motion:
+   SQL Cobalt · Excel Emerald · Power BI Gold · Python Sky · AI Indigo
    ========================================================================== */
 .intro {
   position: relative;
   overflow: hidden;
-  background: #090d16 !important;
-  color: #f8fafc !important;
-  border-bottom: 1px solid #1e293b !important;
-  padding: clamp(68px, 8vw, 108px) 0 clamp(64px, 7vw, 96px) !important;
+  background: #f8fbff !important;
+  background-image: none !important;
+  color: #0b1120 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  padding: clamp(64px, 7.5vw, 102px) 0 clamp(60px, 6.5vw, 92px) !important;
 }
 
 .intro .wrap.intro-grid {
   position: relative;
-  z-index: 3;
+  z-index: 4;
 }
 
 .hero-video-bg {
@@ -122,17 +125,23 @@ html, body {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: #090d16;
+  background:
+    radial-gradient(circle at 82% 20%, rgba(37, 99, 235, 0.16), transparent 44%),
+    radial-gradient(circle at 90% 72%, rgba(16, 185, 129, 0.16), transparent 42%),
+    radial-gradient(circle at 56% 88%, rgba(245, 158, 11, 0.15), transparent 42%),
+    radial-gradient(circle at 64% 16%, rgba(14, 165, 233, 0.14), transparent 40%),
+    radial-gradient(circle at 94% 34%, rgba(99, 102, 241, 0.15), transparent 40%),
+    #f8fbff;
 }
 
 .hero-bg-video {
   position: absolute;
-  inset: -6% 0;
+  inset: -4% 0;
   width: 100%;
-  height: 112%;
+  height: 108%;
   object-fit: cover;
-  object-position: center right;
-  opacity: 0.86;
+  object-position: center center;
+  opacity: 0.94;
   transform: translate3d(0, var(--mg-video-y, 0px), 0);
   will-change: transform;
 }
@@ -144,7 +153,7 @@ html, body {
   height: 100%;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.72;
+  opacity: 0.9;
 }
 
 .hero-video-scrim {
@@ -152,83 +161,183 @@ html, body {
   inset: 0;
   z-index: 2;
   background:
-    linear-gradient(90deg, rgba(9, 13, 22, 0.88) 0%, rgba(9, 13, 22, 0.56) 52%, rgba(9, 13, 22, 0.28) 100%),
-    linear-gradient(180deg, rgba(9, 13, 22, 0.25) 0%, rgba(9, 13, 22, 0) 24%, rgba(9, 13, 22, 0.65) 100%);
+    linear-gradient(90deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.62) 44%, rgba(255, 255, 255, 0.12) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 28%, rgba(248, 251, 255, 0.42) 100%);
+}
+
+/* Always visible above the fold — never hidden by scroll reveal */
+.intro .eyebrow,
+.intro h1,
+.intro .role,
+.intro .intro-copy,
+.intro .intro-actions,
+.intro .profile-swipe {
+  opacity: 1 !important;
+  clip-path: none !important;
 }
 
 .intro .eyebrow {
   font-family: var(--mono);
-  color: #5eead4 !important;
+  color: #0f766e !important;
   letter-spacing: 0.12em !important;
+  font-weight: 700 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .intro .eyebrow::before {
-  background: #2dd4bf !important;
+  content: "";
+  width: 26px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb 0%, #10b981 33%, #f59e0b 66%, #6366f1 100%) !important;
+  display: inline-block;
 }
 
 .intro h1 {
   font-family: var(--font);
-  font-weight: 760;
+  font-weight: 800 !important;
   letter-spacing: -0.045em;
-  color: #ffffff !important;
+  color: #0b1120 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .intro .role {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(24px, 3vw, 33px) !important;
-  color: #93c5fd !important;
+  font-size: clamp(26px, 3.2vw, 36px) !important;
+  color: #1d4ed8 !important;
   letter-spacing: -0.01em;
 }
 
 .intro .intro-copy {
-  color: #cbd5e1 !important;
+  color: #1e293b !important;
   font-size: 16px;
   line-height: 1.75;
+  font-weight: 500;
 }
 
 .intro .primary-action {
-  background: #ffffff !important;
-  color: #090d16 !important;
+  background: #0b1120 !important;
+  color: #ffffff !important;
   border-radius: 10px !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+  box-shadow: 0 8px 22px rgba(11, 17, 32, 0.18) !important;
 }
 
 .intro .primary-action:hover {
-  background: #e2e8f0 !important;
-  color: #090d16 !important;
-  transform: translateY(-2px);
-}
-
-.intro .secondary-action {
-  background: rgba(255, 255, 255, 0.08) !important;
-  color: #f1f5f9 !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  border-radius: 10px !important;
-  backdrop-filter: blur(8px);
-}
-
-.intro .secondary-action:hover {
-  background: rgba(255, 255, 255, 0.16) !important;
-  border-color: rgba(255, 255, 255, 0.45) !important;
+  background: #1d4ed8 !important;
   color: #ffffff !important;
   transform: translateY(-2px);
 }
 
-/* Hero Profile Carousel (Frosted Dark Glass) */
+.intro .secondary-action {
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.18) !important;
+  border-radius: 10px !important;
+  padding: 10px 15px !important;
+  backdrop-filter: blur(8px);
+}
+
+.intro .secondary-action:hover {
+  background: #ffffff !important;
+  border-color: #2563eb !important;
+  color: #1d4ed8 !important;
+  transform: translateY(-2px);
+}
+
+/* Hero Profile Carousel (Luminous Frosted White Glass with 5-Skill Color Accent Bar) */
 .profile-summary.profile-swipe {
   min-width: 0;
   max-width: 100%;
   width: 100%;
-  background: rgba(15, 23, 42, 0.78) !important;
+  background: rgba(255, 255, 255, 0.9) !important;
   backdrop-filter: blur(18px);
-  color: #f8fafc !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.11) !important;
+  border-top: 3px solid transparent !important;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)),
+    linear-gradient(90deg, #2563eb 0%, #10b981 25%, #f59e0b 50%, #0ea5e9 75%, #6366f1 100%) !important;
+  background-origin: border-box !important;
+  background-clip: padding-box, border-box !important;
   border-radius: 20px !important;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42) !important;
+  box-shadow: 0 20px 52px rgba(15, 23, 42, 0.1) !important;
   overflow: hidden !important;
   position: relative;
+}
+
+.profile-swipe-top {
+  color: #0f766e !important;
+}
+
+.profile-swipe-overline {
+  color: #475569 !important;
+}
+
+.profile-swipe h2,
+.profile-swipe-slide h2 {
+  color: #0b1120 !important;
+  font-family: var(--font);
+}
+
+.profile-swipe-copy {
+  color: #334155 !important;
+}
+
+.profile-swipe-facts div {
+  border-top-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+.profile-swipe-facts span {
+  color: #475569 !important;
+}
+
+.profile-swipe-facts strong {
+  color: #0b1120 !important;
+}
+
+.profile-swipe-list li > b {
+  border-color: rgba(37, 99, 235, 0.28) !important;
+  background: rgba(37, 99, 235, 0.08) !important;
+  color: #1d4ed8 !important;
+}
+
+.profile-swipe-list li strong {
+  color: #0b1120 !important;
+}
+
+.profile-swipe-list li small {
+  color: #475569 !important;
+}
+
+.profile-swipe-footnote {
+  border-top-color: rgba(15, 23, 42, 0.1) !important;
+  color: #0f766e !important;
+}
+
+.profile-swipe-bottom {
+  border-top-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+.profile-swipe-dots button {
+  background: #cbd5e1 !important;
+}
+
+.profile-swipe-dots button[aria-current=step] {
+  background: #2563eb !important;
+}
+
+.profile-swipe-hint {
+  color: #475569 !important;
+}
+
+.profile-swipe-arrows button {
+  border-color: rgba(15, 23, 42, 0.18) !important;
+  background: #ffffff !important;
+  color: #0b1120 !important;
 }
 
 .profile-swipe-window {
@@ -259,12 +368,6 @@ html, body {
 .profile-swipe-slide.is-active {
   opacity: 1;
   transform: translateY(0);
-}
-
-.profile-swipe h2,
-.profile-swipe-slide h2 {
-  color: #ffffff !important;
-  font-family: var(--font);
 }
 
 /* ==========================================================================
@@ -1049,16 +1152,4 @@ html, body {
   max-height: 26px !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-bg-video, .hero-live-canvas { transform: none !important; }
-  .sql-node, .excel-row.is-scan { animation: none !important; }
-  .mg-js .mg-reveal, .mg-js .mg-reveal-heading, .mg-js .mg-reveal-left, .mg-js .mg-chart-bar,
-  .skill-meter-fill, .excel-bar-fill, .pbi-bar, .pbi-ring-arc, .py-trend-line, .ai-tool-row {
-    opacity: 1 !important;
-    transform: none !important;
-    clip-path: none !important;
-    stroke-dashoffset: 0 !important;
-    transition: none !important;
-  }
-  .mg-section-rule { transform: scaleX(1) !important; transition: none !important; }
-}
+
