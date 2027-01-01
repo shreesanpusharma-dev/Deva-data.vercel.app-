@@ -18,9 +18,6 @@
     if (!ctx) return;
 
     let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const nodes = [];
-    const COUNT = 32;
-
     const resize = () => {
       const rect = canvas.parentElement.getBoundingClientRect();
       w = Math.max(300, rect.width);
@@ -29,61 +26,42 @@
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-
     resize();
     window.addEventListener('resize', resize, { passive: true });
 
-    for (let i = 0; i < COUNT; i++) {
-      const col = SKILL_RGB[i % SKILL_RGB.length];
-      nodes.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.58,
-        vy: (Math.random() - 0.5) * 0.46,
-        r: 2.4 + Math.random() * 2.8,
-        col
-      });
-    }
+    // Pure Apple Liquid-Glass soft diffused silk orbs (zero clipart dots or spiderweb lines)
+    const orbs = SKILL_RGB.map((col, idx) => ({
+      col,
+      cx: 0.35 + idx * 0.14,
+      cy: 0.25 + (idx % 2) * 0.42,
+      rx: 0.09 + (idx % 3) * 0.03,
+      ry: 0.08 + ((idx + 1) % 3) * 0.03,
+      speed: 0.00035 + idx * 0.00006,
+      phase: idx * 1.25,
+      radius: 0.24 + (idx % 2) * 0.08
+    }));
 
     let rafId = null;
     let visible = true;
 
-    const draw = () => {
+    const draw = (now) => {
       if (!visible) return;
       ctx.clearRect(0, 0, w, h);
+      const minDim = Math.min(w, h);
 
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        a.x += a.vx;
-        a.y += a.vy;
-        if (a.x < 0 || a.x > w) a.vx *= -1;
-        if (a.y < 0 || a.y > h) a.vy *= -1;
-
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 150) {
-            const alpha = (1 - dist / 150) * 0.24;
-            ctx.strokeStyle = `rgba(${a.col[0]}, ${a.col[1]}, ${a.col[2]}, ${alpha})`;
-            ctx.lineWidth = 1.15;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-
-        // Soft halo + crisp center dot
-        ctx.fillStyle = `rgba(${a.col[0]}, ${a.col[1]}, ${a.col[2]}, 0.16)`;
+      for (let i = 0; i < orbs.length; i++) {
+        const o = orbs[i];
+        const t = now * o.speed + o.phase;
+        const x = (o.cx + Math.cos(t) * o.rx) * w;
+        const y = (o.cy + Math.sin(t * 0.9) * o.ry) * h;
+        const r = Math.max(140, o.radius * minDim * 1.45);
+        const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
+        grad.addColorStop(0, `rgba(${o.col[0]}, ${o.col[1]}, ${o.col[2]}, 0.14)`);
+        grad.addColorStop(0.55, `rgba(${o.col[0]}, ${o.col[1]}, ${o.col[2]}, 0.05)`);
+        grad.addColorStop(1, `rgba(${o.col[0]}, ${o.col[1]}, ${o.col[2]}, 0)`);
+        ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(a.x, a.y, a.r * 2.4, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = `rgba(${a.col[0]}, ${a.col[1]}, ${a.col[2]}, 0.72)`;
-        ctx.beginPath();
-        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.fill();
       }
       rafId = requestAnimationFrame(draw);

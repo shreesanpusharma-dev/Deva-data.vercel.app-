@@ -1,6 +1,6 @@
 [package]
 name = "deva-data-api"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
 
 [dependencies]
@@ -16,3 +16,7 @@ path = "api/health.rs"
 [[bin]]
 name = "analytics"
 path = "api/analytics.rs"
+
+[[bin]]
+name = "sql-catalog"
+path = "api/sql-catalog.rs"
