@@ -1,0 +1,318 @@
+/* ==========================================================================
+   DEVA DATA — Live Rust Serverless Analytics & Architecture Lab (v6)
+   ========================================================================== */
+.rust-lab-sec {
+  background: linear-gradient(180deg, #f8fbff 0%, #fafaf7 100%);
+  padding: clamp(68px, 7vw, 96px) 0 !important;
+}
+
+.rust-lab-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.rust-lab-head h2 {
+  margin: 8px 0 10px;
+  font-size: clamp(28px, 3.6vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: #0b1120;
+}
+
+.rust-lab-head h2 em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: #ea580c;
+}
+
+.rust-lab-head p {
+  margin: 0;
+  max-width: 660px;
+  color: var(--body);
+  font-size: 15.5px;
+}
+
+.rust-engine-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #0b1120;
+  color: #f8fafc;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgba(11, 17, 32, 0.14);
+}
+
+.rust-engine-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22);
+}
+
+.rust-lab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.rust-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 12px 34px rgba(11, 17, 32, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rust-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.rust-control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rust-control-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.rust-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.rust-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.rust-pill:hover {
+  border-color: #94a3b8;
+  color: #0b1120;
+}
+
+.rust-pill.is-active {
+  background: #0b1120;
+  border-color: #0b1120;
+  color: #ffffff;
+}
+
+.rust-slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  max-width: 300px;
+}
+
+.rust-slider-wrap input[type="range"] {
+  flex: 1;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.rust-slider-val {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #1d4ed8;
+  min-width: 44px;
+  text-align: right;
+}
+
+.rust-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.rust-kpi {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.rust-kpi span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.rust-kpi strong {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #0b1120;
+}
+
+.rust-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rust-bar-row {
+  display: grid;
+  grid-template-columns: 84px 1fr 78px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.rust-bar-track {
+  height: 11px;
+  border-radius: 999px;
+  background: #edf2f7;
+  overflow: hidden;
+}
+
+.rust-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rust-bar-val {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  text-align: right;
+  color: #0f172a;
+}
+
+/* Right Column: 3-Language Architecture Explorer (Rust Live · Rattle Spec · Blood Spec) */
+.arch-card {
+  background: #0b1120;
+  color: #f8fafc;
+  border: 1px solid #1e293b;
+  border-radius: 20px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 20px 48px rgba(11, 17, 32, 0.16);
+}
+
+.arch-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.arch-tab {
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.arch-tab.is-active {
+  background: #ffffff;
+  color: #0b1120;
+  border-color: #ffffff;
+}
+
+.arch-panel {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.arch-panel.is-active {
+  display: flex;
+}
+
+.arch-status-pill {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.arch-status-pill.is-live {
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.arch-status-pill.is-spec {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.arch-code {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #e2e8f0;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.arch-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+@media (max-width: 920px) {
+  .rust-lab-grid {
+    grid-template-columns: 1fr;
+  }
+}

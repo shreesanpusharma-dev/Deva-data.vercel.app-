@@ -1,0 +1,14 @@
+// Reference Algebraic-Effect Specification in OpenCode Blood (Dec 2026 pre-alpha)
+// Note: Blood is early pre-alpha with no native Vercel serverless runtime.
+// This spec models capability-isolated analytics filtering with typed `needs` / `fails` effects.
+
+pub fn query_retail_revenue(city: str, max_discount: u64) -> Summary
+    needs { AnalyticsStore }
+    fails { InvalidDiscountRange }
+{
+    if max_discount > 100 {
+        perform InvalidDiscountRange(max_discount)
+    }
+    let rows = perform AnalyticsStore.filter(city, max_discount);
+    summarize_overflow_safe(rows)
+}

@@ -1,0 +1,12 @@
+// Reference Formal-Verification Contract in Anthropic Rattle (Dec 2026 research preview)
+// Note: Rattle targets 64-bit x86 Linux (AVX2) only and has no Vercel/WASM runtime.
+// This spec documents the exact overflow-safe net-revenue invariant enforced in api/analytics.rs.
+
+#[total]
+pub fn verified_net_revenue(gross_inr: u64, discount_pct: u64) -> u64
+    requires { discount_pct <= 100 && gross_inr <= 100_000_000_000 }
+    ensures  { |res| res <= gross_inr && res == (gross_inr * (100 - discount_pct)) / 100 }
+{
+    let keep_pct = 100 - discount_pct;
+    (gross_inr * keep_pct) / 100
+}
