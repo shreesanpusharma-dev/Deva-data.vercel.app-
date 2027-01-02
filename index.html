@@ -1,189 +1,665 @@
-<!doctype html>
-<html lang="en-IN">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3efe6">
-  <meta name="author" content="Devashis Sharma">
-  <meta name="description" content="Devashis Sharma — Data Analyst specializing in SQL, PostgreSQL, Microsoft Excel, and Power BI.">
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <link rel="canonical" href="https://deva-data.vercel.app/">
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="alternate" type="application/rss+xml" title="Devashis Sharma — SQL Notes" href="https://deva-data.vercel.app/feed.xml">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="en_IN">
-  <meta property="og:site_name" content="DEVA DATA">
-  <meta property="og:title" content="Devashis Sharma | Data Analyst">
-  <meta property="og:description" content="Data Analyst specializing in SQL, PostgreSQL, Microsoft Excel, and Power BI.">
-  <meta property="og:url" content="https://deva-data.vercel.app/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Devashis Sharma | Data Analyst">
-  <meta name="twitter:description" content="Data Analyst specializing in SQL, PostgreSQL, Microsoft Excel, and Power BI.">
-  <title>Devashis Sharma | Data Analyst</title>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Devashis Sharma",
-    "url": "https://deva-data.vercel.app/",
-    "jobTitle": "Data Analyst",
-    "sameAs": ["https://www.linkedin.com/in/devashis-sharma-2433a1203/"],
-    "knowsAbout": ["SQL", "PostgreSQL", "Microsoft Excel", "Power BI", "Sales Analysis", "Revenue Analysis"]
-  }
-  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devashis Sharma — Data Analyst | SQL, Excel, Power BI &amp; AI Web Dev</title>
+  <meta name="description" content="Portfolio of Devashis Sharma, Data Analyst in Kolkata. SQL &amp; PostgreSQL, Microsoft Excel, Power BI dashboards, and AI-assisted web analytics projects.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/atelier.css?v=8">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/atelier.css?v=9">
 </head>
-<body>
-  <div class="atelier-progress" aria-hidden="true"><div class="atelier-progress-fill"></div></div>
+<body id="top">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <header class="atelier-header">
-    <div class="wrap atelier-header-inner">
-      <a class="atelier-brand" href="/" aria-label="DEVA DATA, home">
-        <img src="/brand-mark.png" width="24" height="24" alt="">
-        <span>DEVA DATA</span>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="Deva Data Home">
+        <span class="brand-badge">DS</span>
+        <span class="brand-text">
+          <span class="brand-name">DEVA DATA</span>
+          <span class="brand-sub">Devashis Sharma</span>
+        </span>
       </a>
-      <nav class="atelier-nav" aria-label="Main navigation">
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#workflow">Workflow</a>
+        <a href="#skills">Skills</a>
         <a href="#work">Work</a>
-        <a href="/guides/">Guides</a>
+        <a href="#guides">SQL Guides</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button class="atelier-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" data-menu-toggle>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-          <line x1="3" y1="7" x2="21" y2="7"></line>
-          <line x1="3" y1="15" x2="21" y2="15"></line>
+
+      <a class="header-cta" href="mailto:ramaspd.com@gmail.com">Email Me</a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
         </svg>
       </button>
     </div>
-    <div class="atelier-mobile-nav" data-mobile-nav>
-      <div class="wrap">
-        <a href="#skills">Skills</a>
-        <a href="#work">Work</a>
-        <a href="/guides/">SQL Guides</a>
-        <a href="/resources/">Resources</a>
+
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+      <div class="container mobile-drawer-inner">
+        <a href="#workflow">Merged Workflow</a>
+        <a href="#skills">Core Skills</a>
+        <a href="#work">Selected Work</a>
+        <a href="#guides">SQL Guides</a>
+        <a href="#about">About &amp; Approach</a>
         <a href="#contact">Contact</a>
       </div>
-    </div>
+    </nav>
   </header>
 
-  <main id="main">
-    <section class="atelier-hero" id="top" aria-labelledby="page-title">
-      <div class="wrap atelier-hero-grid">
-        <div>
-          <h1 class="atelier-name" id="page-title">Devashis<br>Sharma</h1>
-          <p class="atelier-role">Data Analyst</p>
-          <p class="atelier-stack-line">SQL · Excel · Power BI</p>
-          <div class="atelier-actions">
-            <a class="atelier-btn atelier-btn-dark" href="https://deva-portfolio-c8d8xx0ve-sanjeet9163562-3254s-projects.vercel.app/resume.pdf" download="Devashis-Sharma-Data-Analyst-Resume.pdf">Resume</a>
-            <a class="atelier-btn atelier-btn-outline" href="mailto:ramaspd.com@gmail.com?subject=Hello%20Devashis">Email Me</a>
+  <main>
+    <!-- 1. SPLIT HERO + 20s COLORFUL MERGED-SKILLS AUTO-VIDEO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Data Analyst · Kolkata, India
+          </div>
+          <h1 class="hero-title">
+            Turning raw data into <em>clear, decision-ready</em> business stories.
+          </h1>
+          <p class="hero-desc">
+            I merge <strong>SQL &amp; PostgreSQL</strong>, <strong>Microsoft Excel</strong>, <strong>Power BI</strong>, and <strong>AI Web Dev</strong> into one clean workflow—from auditing messy tables to shipping executive dashboards and live web tools.
+          </p>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#work">Explore Selected Work</a>
+            <a class="btn btn-secondary" href="/guides/">Read SQL Guides</a>
+            <a class="btn btn-ghost" href="https://deva-portfolio-c8d8xx0ve-sanjeet9163562-3254s-projects.vercel.app/resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF &rarr;</a>
+          </div>
+
+          <div class="hero-skill-strip" aria-label="Core Skill Stack">
+            <span class="skill-chip"><span class="chip-dot sql"></span>SQL &amp; PostgreSQL</span>
+            <span class="skill-chip"><span class="chip-dot excel"></span>Microsoft Excel</span>
+            <span class="skill-chip"><span class="chip-dot pbi"></span>Power BI</span>
+            <span class="skill-chip"><span class="chip-dot ai"></span>AI Web Dev</span>
           </div>
         </div>
 
-        <div class="atelier-hero-divider" aria-hidden="true"></div>
+        <!-- Side Video: Auto-plays on Desktop, Laptop & Tablet (>= 768px); HIDDEN on Mobile (< 768px); ZERO controls -->
+        <div class="hero-stage reveal" style="--delay: 120ms;">
+          <div class="reel-frame">
+            <div class="reel-top">
+              <span class="reel-live-pill"><span class="eyebrow-dot"></span>END-TO-END WORKFLOW REEL</span>
+              <span>4 SKILLS MERGED · 20S</span>
+            </div>
 
-        <div class="atelier-sketch-stage" aria-hidden="true">
-          <video class="atelier-sketch-video" autoplay muted loop playsinline preload="auto" poster="/assets/hero-sketch-poster.jpg">
-            <source src="/assets/hero-sketch-reel.mp4" type="video/mp4">
-          </video>
+            <div class="reel-viewport">
+              <video
+                id="heroReel"
+                class="reel-video"
+                src="/assets/hero-sketch-reel.mp4?v=9"
+                poster="/assets/hero-sketch-poster.jpg?v=9"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                aria-label="Animated overview of how Devashis Sharma merges SQL, Microsoft Excel, Power BI, and AI Web Dev"
+              ></video>
+            </div>
+
+            <div class="reel-phases" aria-hidden="true">
+              <div class="reel-phase is-active" data-act="0">
+                <span class="reel-phase-label">01 SQL</span>
+                <div class="reel-phase-bar"><div class="reel-phase-fill"></div></div>
+              </div>
+              <div class="reel-phase" data-act="1">
+                <span class="reel-phase-label">02 Excel</span>
+                <div class="reel-phase-bar"><div class="reel-phase-fill"></div></div>
+              </div>
+              <div class="reel-phase" data-act="2">
+                <span class="reel-phase-label">03 Power BI</span>
+                <div class="reel-phase-bar"><div class="reel-phase-fill"></div></div>
+              </div>
+              <div class="reel-phase" data-act="3">
+                <span class="reel-phase-label">04 AI Web</span>
+                <div class="reel-phase-bar"><div class="reel-phase-fill"></div></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="atelier-skills" id="skills" aria-label="Core skills">
-      <div class="wrap atelier-skills-grid">
-        <article class="atelier-skill-col" style="--bar-color:var(--cobalt);--d:0ms">
-          <span class="atelier-skill-bar" aria-hidden="true"></span>
-          <h2>SQL &amp; PostgreSQL</h2>
-          <p>Queries &amp; Optimization</p>
-        </article>
+    <div class="container"><div class="rule-draw" aria-hidden="true"></div></div>
 
-        <article class="atelier-skill-col" style="--bar-color:var(--emerald);--d:90ms">
-          <span class="atelier-skill-bar" aria-hidden="true"></span>
-          <h2>Microsoft Excel</h2>
-          <p>Lookups &amp; Modeling</p>
-        </article>
+    <!-- 2. ANIMATED IMPACT METRICS STRIP -->
+    <section class="section-tight" aria-label="Key Portfolio Metrics">
+      <div class="container">
+        <div class="metrics-grid">
+          <article class="metric-card reveal" style="--accent: var(--sql-blue); --delay: 0ms;">
+            <div class="metric-value" data-count="11.08" data-decimals="2" data-prefix="₹" data-suffix="L">₹11.08L</div>
+            <div class="metric-label">Net Revenue Modeled</div>
+            <div class="metric-sub">Retail SQL &amp; Power BI Case Study</div>
+          </article>
 
-        <article class="atelier-skill-col" style="--bar-color:var(--amber);--d:180ms">
-          <span class="atelier-skill-bar" aria-hidden="true"></span>
-          <h2>Power BI</h2>
-          <p>Interactive Dashboards</p>
-        </article>
+          <article class="metric-card reveal" style="--accent: var(--excel-green); --delay: 70ms;">
+            <div class="metric-value" data-count="83.4" data-decimals="1" data-suffix="%">83.4%</div>
+            <div class="metric-label">Order Delivery Verified</div>
+            <div class="metric-sub">Reconciled across SQL &amp; Excel</div>
+          </article>
 
-        <article class="atelier-skill-col" style="--bar-color:var(--terra);--d:270ms">
-          <span class="atelier-skill-bar" aria-hidden="true"></span>
-          <h2>AI Web Dev</h2>
-          <p>Codex · Claude Code · Gemini</p>
-          <div class="atelier-ai-icons" aria-label="AI Web Dev tools">
-            <img src="/assets/brand-logos/codex.svg" width="16" height="16" alt="Codex" decoding="async">
-            <img src="/assets/brand-logos/claude.svg" width="16" height="16" alt="Claude Code" decoding="async">
-            <img src="/assets/brand-logos/gemini.svg" width="16" height="16" alt="Google Gemini" decoding="async">
-          </div>
-        </article>
+          <article class="metric-card reveal" style="--accent: var(--pbi-amber); --delay: 140ms;">
+            <div class="metric-value" data-count="4" data-decimals="0">4</div>
+            <div class="metric-label">Merged Core Skills</div>
+            <div class="metric-sub">SQL · Excel · Power BI · AI Web</div>
+          </article>
+
+          <article class="metric-card reveal" style="--accent: var(--ai-terra); --delay: 210ms;">
+            <div class="metric-value" data-count="5" data-decimals="0" data-suffix="+">5+</div>
+            <div class="metric-label">PostgreSQL Guides</div>
+            <div class="metric-sub">Live interactive learning notes</div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="atelier-work" id="work" aria-label="Selected work">
-      <div class="wrap">
-        <div class="atelier-work-list">
-          <a class="atelier-work-row" href="/projects/retail-sales-analysis/" style="--d:0ms">
-            <span class="atelier-work-num">01</span>
-            <div class="atelier-work-title">
-              <strong>Retail Revenue Analysis</strong>
-              <span>PostgreSQL · Net Revenue Case Study</span>
+    <div class="container"><div class="rule-draw" aria-hidden="true"></div></div>
+
+    <!-- 3. END-TO-END 4-SKILL MERGED WORKFLOW -->
+    <section class="section" id="workflow">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">How My Skills Work Together</div>
+            <h2 class="section-title">One connected analytics pipeline, start to finish.</h2>
+          </div>
+          <p class="section-lead">
+            Tools only matter when they hand off cleanly. Click any stage below to see how I move a business question from raw rows to a live executive view.
+          </p>
+        </div>
+
+        <div class="workflow-shell reveal">
+          <div class="workflow-rail-wrap">
+            <div class="workflow-rail-track" aria-hidden="true">
+              <div class="workflow-rail-fill" id="wfRailFill"></div>
             </div>
-            <svg class="atelier-sparkline" viewBox="0 0 68 22" aria-hidden="true">
-              <path class="atelier-spark-path" d="M2 18 L15 13 L27 16 L41 8 L53 10 L66 3"/>
-            </svg>
+
+            <div class="workflow-steps" role="tablist" aria-label="4-Skill Analytics Pipeline">
+              <button class="wf-step is-active" type="button" role="tab" aria-selected="true" data-step="0">
+                <span class="wf-step-num">01</span>
+                <span class="wf-step-title">SQL &amp; PostgreSQL</span>
+                <span class="wf-step-meta">Clean raw tables, join schemas &amp; audit duplicates.</span>
+              </button>
+
+              <button class="wf-step" type="button" role="tab" aria-selected="false" data-step="1">
+                <span class="wf-step-num">02</span>
+                <span class="wf-step-title">Microsoft Excel</span>
+                <span class="wf-step-meta">Reconcile totals with XLOOKUP &amp; margin checks.</span>
+              </button>
+
+              <button class="wf-step" type="button" role="tab" aria-selected="false" data-step="2">
+                <span class="wf-step-num">03</span>
+                <span class="wf-step-title">Power BI</span>
+                <span class="wf-step-meta">Build clear KPI cards &amp; quarterly trend visuals.</span>
+              </button>
+
+              <button class="wf-step" type="button" role="tab" aria-selected="false" data-step="3">
+                <span class="wf-step-num">04</span>
+                <span class="wf-step-title">AI Web Dev</span>
+                <span class="wf-step-meta">Publish interactive tools &amp; live web reports.</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="wf-stage-panel" aria-live="polite">
+            <div>
+              <div class="wf-panel-kicker" id="wfKicker">STAGE 01 · SQL &amp; POSTGRESQL</div>
+              <h3 class="wf-panel-title" id="wfTitle">Clean raw order logs and compute verified net revenue</h3>
+              <p class="wf-panel-desc" id="wfDesc">
+                Every analysis starts inside PostgreSQL: stripping cancelled duplicates, joining orders with products and customers, and aggregating accurate category margins before touching a chart.
+              </p>
+              <div class="wf-panel-tags" id="wfTags">
+                <span class="wf-panel-tag">CTEs &amp; Window Functions</span>
+                <span class="wf-panel-tag">Multi-Table JOINs</span>
+                <span class="wf-panel-tag">Zero-Duplicate Audits</span>
+              </div>
+            </div>
+            <pre class="wf-code-box"><code id="wfCode">WITH delivered_orders AS (
+  SELECT order_id, category,
+         net_amount, discount_pct
+  FROM retail_orders
+  WHERE status = 'Delivered'
+)
+SELECT category,
+       ROUND(SUM(net_amount), 2) AS net_revenue
+FROM delivered_orders
+GROUP BY category
+ORDER BY net_revenue DESC;</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="rule-draw" aria-hidden="true"></div></div>
+
+    <!-- 4. INTERACTIVE VISUAL SKILLS SHOWCASE (4 CORE SKILLS) -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Core Capabilities</div>
+            <h2 class="section-title">Focused stack, built for real business clarity.</h2>
+          </div>
+          <p class="section-lead">
+            Four practical tools mastered deeply—each serving a clear role from data integrity to executive storytelling.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Skill 01: SQL & PostgreSQL -->
+          <article class="skill-card reveal" style="--skill-accent: var(--sql-blue); --skill-soft: var(--sql-soft); --fill: 92%;">
+            <div class="skill-card-top">
+              <div class="skill-icons">
+                <span class="skill-icon-box"><img src="/assets/brand-logos/postgresql.svg" alt="PostgreSQL"></span>
+                <span class="skill-icon-box"><img src="/assets/brand-logos/sql.svg" alt="SQL"></span>
+              </div>
+              <span class="skill-index">01 · QUERY ENGINE</span>
+            </div>
+            <div>
+              <h3>SQL &amp; PostgreSQL</h3>
+              <p>CTEs, multi-table joins, window functions, cohort analysis, and clean schema auditing for commercial datasets.</p>
+            </div>
+            <div class="skill-visual" aria-hidden="true">
+              <div class="mini-sql-row"><span>Electronics · Delivered</span><strong>₹4.82L</strong></div>
+              <div class="mini-sql-row"><span>Furniture · Delivered</span><strong>₹3.64L</strong></div>
+              <div class="mini-sql-row"><span>Apparel · Delivered</span><strong>₹2.62L</strong></div>
+            </div>
+            <div>
+              <div class="skill-meter-head"><span>Query &amp; Data Modeling Depth</span><span>92%</span></div>
+              <div class="skill-meter-track"><div class="skill-meter-fill"></div></div>
+            </div>
+          </article>
+
+          <!-- Skill 02: Microsoft Excel -->
+          <article class="skill-card reveal" style="--skill-accent: var(--excel-green); --skill-soft: var(--excel-soft); --fill: 90%; --delay: 80ms;">
+            <div class="skill-card-top">
+              <div class="skill-icons">
+                <span class="skill-icon-box"><img src="/assets/brand-logos/excel.svg" alt="Microsoft Excel"></span>
+              </div>
+              <span class="skill-index">02 · AUDIT &amp; MODELING</span>
+            </div>
+            <div>
+              <h3>Microsoft Excel</h3>
+              <p>XLOOKUP reconciliation, PivotTables, Power Query cleanup, and fast commercial variance models.</p>
+            </div>
+            <div class="skill-visual" aria-hidden="true">
+              <div class="mini-excel-grid">
+                <div class="mini-cell">Metric</div>
+                <div class="mini-cell">Formula</div>
+                <div class="mini-cell">Status</div>
+                <div class="mini-cell">Net Rev</div>
+                <div class="mini-cell is-formula">=XLOOKUP()</div>
+                <div class="mini-cell">MATCH</div>
+              </div>
+            </div>
+            <div>
+              <div class="skill-meter-head"><span>Financial &amp; Operational Audits</span><span>90%</span></div>
+              <div class="skill-meter-track"><div class="skill-meter-fill"></div></div>
+            </div>
+          </article>
+
+          <!-- Skill 03: Power BI -->
+          <article class="skill-card reveal" style="--skill-accent: var(--pbi-amber); --skill-soft: var(--pbi-soft); --fill: 88%;">
+            <div class="skill-card-top">
+              <div class="skill-icons">
+                <span class="skill-icon-box"><img src="/assets/brand-logos/power-bi.svg" alt="Power BI"></span>
+              </div>
+              <span class="skill-index">03 · EXECUTIVE BI</span>
+            </div>
+            <div>
+              <h3>Power BI</h3>
+              <p>Star-schema modeling, DAX KPI measures, and scannable dashboards built for 5-second leadership reads.</p>
+            </div>
+            <div class="skill-visual" aria-hidden="true">
+              <div class="mini-pbi-bars">
+                <div class="mini-bar" style="--h: 52%; background: var(--sql-blue);"></div>
+                <div class="mini-bar" style="--h: 84%; background: var(--excel-green);"></div>
+                <div class="mini-bar" style="--h: 64%; background: var(--pbi-amber);"></div>
+                <div class="mini-bar" style="--h: 95%; background: var(--ai-terra);"></div>
+                <div class="mini-bar" style="--h: 72%; background: var(--forest);"></div>
+                <div class="mini-bar" style="--h: 88%; background: var(--pbi-amber);"></div>
+              </div>
+            </div>
+            <div>
+              <div class="skill-meter-head"><span>DAX &amp; Dashboard Storytelling</span><span>88%</span></div>
+              <div class="skill-meter-track"><div class="skill-meter-fill"></div></div>
+            </div>
+          </article>
+
+          <!-- Skill 04: AI Web Dev -->
+          <article class="skill-card reveal" style="--skill-accent: var(--ai-terra); --skill-soft: var(--ai-soft); --fill: 86%; --delay: 80ms;">
+            <div class="skill-card-top">
+              <div class="skill-icons">
+                <span class="skill-icon-box"><img src="/assets/brand-logos/codex.svg" alt="Codex"></span>
+                <span class="skill-icon-box"><img src="/assets/brand-logos/claude.svg" alt="Claude Code"></span>
+                <span class="skill-icon-box"><img src="/assets/brand-logos/gemini.svg" alt="Google Gemini"></span>
+              </div>
+              <span class="skill-index">04 · AI WEB DEV</span>
+            </div>
+            <div>
+              <h3>AI Web Dev</h3>
+              <p>Using Codex, Claude Code, and Google Gemini to build interactive SQL guides, CSV diagnostic tools, and live web apps.</p>
+            </div>
+            <div class="skill-visual" aria-hidden="true">
+              <div class="mini-ai-stack">
+                <span class="mini-ai-pill"><img src="/assets/brand-logos/codex.svg" alt="">Codex</span>
+                <span class="mini-ai-pill"><img src="/assets/brand-logos/claude.svg" alt="">Claude Code</span>
+                <span class="mini-ai-pill"><img src="/assets/brand-logos/gemini.svg" alt="">Google Gemini</span>
+              </div>
+            </div>
+            <div>
+              <div class="skill-meter-head"><span>Interactive Analytics Shipping</span><span>86%</span></div>
+              <div class="skill-meter-track"><div class="skill-meter-fill"></div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="rule-draw" aria-hidden="true"></div></div>
+
+    <!-- 5. EXPANDED SELECTED WORK -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Selected Work</div>
+            <h2 class="section-title">Real projects showing the full workflow in action.</h2>
+          </div>
+          <p class="section-lead">
+            Every project pairs clean SQL foundations with commercial interpretation—no vanity charts or filler text.
+          </p>
+        </div>
+
+        <div class="work-list">
+          <!-- Project 01 -->
+          <article class="work-card reveal">
+            <div>
+              <div class="work-meta-row">
+                <span class="work-num">01 / CASE STUDY</span>
+                <span class="work-stack-tag">PostgreSQL</span>
+                <span class="work-stack-tag">Excel</span>
+                <span class="work-stack-tag">Power BI</span>
+              </div>
+              <h3>Retail Revenue Analysis</h3>
+              <p>
+                End-to-end commercial analysis of multi-category retail transactions. Isolated cancelled orders, reconciled net revenue after discounts, and mapped high-margin categories into a clear leadership summary.
+              </p>
+              <div class="work-kpis">
+                <div class="work-kpi"><strong>₹11.08L</strong><span>Net Revenue</span></div>
+                <div class="work-kpi"><strong>83.4%</strong><span>Delivered Rate</span></div>
+                <div class="work-kpi"><strong>+19.2%</strong><span>Avg Margin</span></div>
+              </div>
+              <a class="work-link" href="/projects/retail-sales-analysis/">
+                Open Full Case Study <span>&rarr;</span>
+              </a>
+            </div>
+
+            <div class="work-graphic" aria-hidden="true">
+              <div class="work-graphic-caption">
+                <span>REVENUE TRAJECTORY</span>
+                <span>Q1 &ndash; Q6</span>
+              </div>
+              <svg viewBox="0 0 320 120" width="100%" height="120" fill="none">
+                <line x1="12" y1="98" x2="308" y2="98" stroke="#d8d1c2" stroke-width="1"></line>
+                <line x1="12" y1="62" x2="308" y2="62" stroke="#e6dfd0" stroke-width="1" stroke-dasharray="4 4"></line>
+                <line x1="12" y1="26" x2="308" y2="26" stroke="#e6dfd0" stroke-width="1" stroke-dasharray="4 4"></line>
+                <path class="spark-path" d="M 16 88 L 72 68 L 128 74 L 184 44 L 240 50 L 302 20" stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="302" cy="20" r="5" fill="#107c41"></circle>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Project 02 -->
+          <article class="work-card reveal" style="--delay: 70ms;">
+            <div>
+              <div class="work-meta-row">
+                <span class="work-num">02 / SQL REVENUE PLAYBOOK</span>
+                <span class="work-stack-tag">PostgreSQL</span>
+                <span class="work-stack-tag">CTEs</span>
+                <span class="work-stack-tag">Commercial KPIs</span>
+              </div>
+              <h3>Order &amp; Discount Insights</h3>
+              <p>
+                Structured PostgreSQL playbook diagnosing how promotional discounts erode net margins, separating gross billed revenue from realized cash flow across repeat vs. one-time buyers.
+              </p>
+              <div class="work-kpis">
+                <div class="work-kpi"><strong>Gross vs. Net</strong><span>Leakage Audit</span></div>
+                <div class="work-kpi"><strong>CASE WHEN</strong><span>Tier Bucketing</span></div>
+              </div>
+              <a class="work-link" href="/guides/revenue-analysis-postgresql/">
+                Inspect SQL Breakdown <span>&rarr;</span>
+              </a>
+            </div>
+
+            <div class="work-graphic" aria-hidden="true">
+              <div class="work-graphic-caption">
+                <span>DISCOUNT IMPACT CURVE</span>
+                <span>MARGIN %</span>
+              </div>
+              <svg viewBox="0 0 320 120" width="100%" height="120" fill="none">
+                <rect x="24" y="34" width="38" height="64" rx="6" fill="#107c41"></rect>
+                <rect x="82" y="48" width="38" height="50" rx="6" fill="#1d4ed8"></rect>
+                <rect x="140" y="60" width="38" height="38" rx="6" fill="#c26d06"></rect>
+                <rect x="198" y="72" width="38" height="26" rx="6" fill="#9a4a2e"></rect>
+                <path class="spark-path" d="M 43 30 Q 130 48 278 86" stroke="#121211" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 5"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Project 03 -->
+          <article class="work-card reveal" style="--delay: 140ms;">
+            <div>
+              <div class="work-meta-row">
+                <span class="work-num">03 / LIVE WEB TOOL</span>
+                <span class="work-stack-tag">AI Web Dev</span>
+                <span class="work-stack-tag">PostgreSQL Utility</span>
+                <span class="work-stack-tag">Vercel</span>
+              </div>
+              <h3>PG Clean — Postgres Import Doctor</h3>
+              <p>
+                Built to solve one of the most common SQL headaches: broken CSV imports. Inspects delimiters, date formats, null tokens, and column types right in the browser before running `COPY` in PostgreSQL.
+              </p>
+              <div class="work-kpis">
+                <div class="work-kpi"><strong>100% Browser</strong><span>Zero Data Upload</span></div>
+                <div class="work-kpi"><strong>Instant DDL</strong><span>Schema Ready</span></div>
+              </div>
+              <a class="work-link" href="https://postgres-import-doctor.vercel.app/" target="_blank" rel="noopener noreferrer">
+                Launch Live Tool <span>&rarr;</span>
+              </a>
+            </div>
+
+            <div class="work-graphic" aria-hidden="true">
+              <div class="work-graphic-caption">
+                <span>PRE-IMPORT DIAGNOSTICS</span>
+                <span>READY</span>
+              </div>
+              <svg viewBox="0 0 320 120" width="100%" height="120" fill="none">
+                <rect x="18" y="18" width="284" height="24" rx="6" fill="#fbf9f4" stroke="#d8d1c2"></rect>
+                <circle cx="34" cy="30" r="5" fill="#107c41"></circle>
+                <rect x="48" y="26" width="140" height="8" rx="4" fill="#d8d1c2"></rect>
+
+                <rect x="18" y="50" width="284" height="24" rx="6" fill="#fbf9f4" stroke="#d8d1c2"></rect>
+                <circle cx="34" cy="62" r="5" fill="#1d4ed8"></circle>
+                <rect x="48" y="58" width="185" height="8" rx="4" fill="#d8d1c2"></rect>
+
+                <rect x="18" y="82" width="284" height="24" rx="6" fill="#fbf9f4" stroke="#d8d1c2"></rect>
+                <circle cx="34" cy="94" r="5" fill="#c26d06"></circle>
+                <rect x="48" y="90" width="160" height="8" rx="4" fill="#d8d1c2"></rect>
+              </svg>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="rule-draw" aria-hidden="true"></div></div>
+
+    <!-- 6. SQL LEARNING NOTES & INTERACTIVE GUIDES -->
+    <section class="section" id="guides">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">PostgreSQL Field Notes</div>
+            <h2 class="section-title">Clear SQL guides written from real analysis work.</h2>
+          </div>
+          <p class="section-lead">
+            Practical, copy-ready PostgreSQL notes covering joins, aggregation, conditional logic, and portfolio project structure.
+          </p>
+        </div>
+
+        <div class="guides-grid">
+          <a class="guide-card reveal" href="/guides/postgresql-joins/">
+            <div>
+              <span class="guide-badge">Guide 01 · Joins</span>
+              <h3>PostgreSQL JOINs Explained Clearly</h3>
+              <p>Prevent fan-out row duplication and pick INNER vs. LEFT JOIN with real order-table examples.</p>
+            </div>
+            <div class="guide-foot"><span>Read Guide</span><span>&rarr;</span></div>
           </a>
 
-          <a class="atelier-work-row" href="/guides/postgresql-case-when/" style="--d:90ms">
-            <span class="atelier-work-num">02</span>
-            <div class="atelier-work-title">
-              <strong>Order &amp; Discount Insights</strong>
-              <span>SQL · CASE WHEN &amp; Margin Logic</span>
+          <a class="guide-card reveal" href="/guides/postgresql-group-by-having/" style="--delay: 60ms;">
+            <div>
+              <span class="guide-badge">Guide 02 · Aggregation</span>
+              <h3>GROUP BY &amp; HAVING</h3>
+              <p>Understand row filtering vs. post-aggregation filtering when building KPI summaries.</p>
             </div>
-            <svg class="atelier-sparkline" viewBox="0 0 68 22" aria-hidden="true">
-              <path class="atelier-spark-path" d="M2 15 L14 17 L28 11 L40 13 L54 6 L66 4"/>
-            </svg>
+            <div class="guide-foot"><span>Read Guide</span><span>&rarr;</span></div>
           </a>
 
-          <a class="atelier-work-row" href="https://postgres-import-doctor.vercel.app/" target="_blank" rel="noopener noreferrer" style="--d:180ms">
-            <span class="atelier-work-num">03</span>
-            <div class="atelier-work-title">
-              <strong>PG Clean</strong>
-              <span>PostgreSQL CSV Import Helper ↗</span>
+          <a class="guide-card reveal" href="/guides/revenue-analysis-postgresql/" style="--delay: 120ms;">
+            <div>
+              <span class="guide-badge">Guide 03 · Business KPIs</span>
+              <h3>Revenue Analysis in PostgreSQL</h3>
+              <p>Compute gross, net, discount impact, and category share cleanly in production SQL.</p>
             </div>
-            <svg class="atelier-sparkline" viewBox="0 0 68 22" aria-hidden="true">
-              <path class="atelier-spark-path" d="M2 17 L16 14 L29 12 L43 14 L56 7 L66 3"/>
-            </svg>
+            <div class="guide-foot"><span>Read Guide</span><span>&rarr;</span></div>
+          </a>
+
+          <a class="guide-card reveal" href="/guides/postgresql-case-when/">
+            <div>
+              <span class="guide-badge">Guide 04 · Segmentation</span>
+              <h3>CASE WHEN Business Logic</h3>
+              <p>Bucket customers, order sizes, and fulfillment tiers without cluttering downstream BI models.</p>
+            </div>
+            <div class="guide-foot"><span>Read Guide</span><span>&rarr;</span></div>
+          </a>
+
+          <a class="guide-card reveal" href="/guides/beginner-sql-portfolio-project/" style="--delay: 60ms;">
+            <div>
+              <span class="guide-badge">Guide 05 · Portfolio</span>
+              <h3>Beginner SQL Portfolio Blueprint</h3>
+              <p>How to structure a recruiter-ready SQL project from raw CSV to executive summary.</p>
+            </div>
+            <div class="guide-foot"><span>Read Guide</span><span>&rarr;</span></div>
+          </a>
+
+          <a class="guide-card reveal" href="/resources/" style="--delay: 120ms;">
+            <div>
+              <span class="guide-badge">Library · Tools</span>
+              <h3>Curated Analytics Resources</h3>
+              <p>Checklists, PostgreSQL practice tracks, and dataset workflows I use every week.</p>
+            </div>
+            <div class="guide-foot"><span>Browse Resources</span><span>&rarr;</span></div>
           </a>
         </div>
 
-        <div class="atelier-guides-strip atelier-reveal">
-          <span>Interactive PostgreSQL practice notes &amp; downloadable datasets</span>
-          <div class="atelier-guides-links">
-            <a href="/guides/">Explore SQL Guides →</a>
-            <a href="/resources/">Datasets &amp; Resources →</a>
+        <div class="guides-hub-bar reveal">
+          <a class="btn btn-secondary" href="/guides/">All SQL Guides</a>
+          <a class="btn btn-ghost" href="/guides/beginner/">Beginner Track &rarr;</a>
+          <a class="btn btn-ghost" href="/guides/advanced/">Advanced Track &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="rule-draw" aria-hidden="true"></div></div>
+
+    <!-- 7. EDITORIAL ABOUT & 3-STEP ANALYTICAL APPROACH -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="reveal">
+          <div class="eyebrow">About Devashis</div>
+          <h2 class="section-title" style="margin-bottom: 1rem;">Commerce roots, analytical discipline.</h2>
+          <p class="about-prose">
+            I am <strong>Devashis Sharma</strong>, a Data Analyst based in Kolkata, India. With a Commerce background, I look at datasets through the lens of real revenue, cost structure, and operational reliability—not just syntax.
+          </p>
+          <p class="about-prose">
+            My strength is keeping the chain simple and verifiable: audit the source data in PostgreSQL, reconcile key totals in Microsoft Excel, visualize what matters in Power BI, and ship clear web experiences using modern AI development tools.
+          </p>
+
+          <div class="edu-card">
+            <h4>Higher Secondary — Class XII (Commerce)</h4>
+            <p>Accountancy, Economics, Business Studies &amp; Costing · Kolkata, West Bengal</p>
+          </div>
+        </div>
+
+        <div class="principles-list reveal" style="--delay: 100ms;">
+          <div class="principle-item">
+            <strong>01. Audit the table before plotting</strong>
+            <p>Check nulls, duplicate keys, cancelled orders, and date boundaries in SQL first so every dashboard stands up to scrutiny.</p>
+          </div>
+          <div class="principle-item">
+            <strong>02. Reconcile every headline KPI</strong>
+            <p>Cross-verify SQL outputs against Excel totals so stakeholders never see conflicting numbers across reports.</p>
+          </div>
+          <div class="principle-item">
+            <strong>03. Design for 5-second decisions</strong>
+            <p>Strip visual noise. Put the decision metric first, support it with clean trend context, and make the next action obvious.</p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="atelier-footer" id="contact">
-    <div class="wrap atelier-footer-inner">
-      <div class="atelier-footer-links">
-        <a href="mailto:ramaspd.com@gmail.com?subject=Hello%20Devashis">Email Me</a>
-        <span class="atelier-footer-dot" aria-hidden="true">·</span>
-        <a href="https://www.linkedin.com/in/devashis-sharma-2433a1203/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  <!-- 8. WARM CHARCOAL CONTACT & FOOTER (Direct Email + LinkedIn ONLY) -->
+  <footer class="contact-band" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="eyebrow">Get In Touch</div>
+          <h2 class="contact-title">Let&rsquo;s build clear, reliable analytics together.</h2>
+          <p class="contact-sub">
+            Open to Data Analyst roles, internships, and commercial dashboard projects. Reach out directly by email or LinkedIn.
+          </p>
+        </div>
+
+        <div class="contact-actions reveal" style="--delay: 80ms;">
+          <a class="btn btn-linen" href="mailto:ramaspd.com@gmail.com">
+            Email: ramaspd.com@gmail.com
+          </a>
+          <a class="btn btn-outline-light" href="https://www.linkedin.com/in/devashis-sharma-2433a1203/" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/brand-logos/linkedin.svg" alt="" width="16" height="16">
+            LinkedIn
+          </a>
+        </div>
       </div>
-      <span class="atelier-footer-copy">© <span id="year">2027</span> Devashis Sharma · DEVA DATA</span>
+
+      <div class="footer-bottom">
+        <span>&copy; 2027 Devashis Sharma · Data Analyst · Kolkata, India</span>
+        <div class="footer-links">
+          <a href="https://github.com/shreesanpusharma-dev" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://deva-portfolio-c8d8xx0ve-sanjeet9163562-3254s-projects.vercel.app/resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+          <a href="/guides/">SQL Guides</a>
+          <a href="#top">Back to top &uarr;</a>
+        </div>
+      </div>
     </div>
   </footer>
 
-  <script defer src="/atelier.js?v=8"></script>
+  <script src="/atelier.js?v=9" defer></script>
 </body>
 </html>
