@@ -3,13 +3,13 @@
    Pure Porcelain Canvas · Liquid Glass Nav · Obsidian Code Blocks · Tabular Data
    ========================================================================== */
 :root {
-  --apple-bg: #fbfbfd;
-  --apple-surface: #ffffff;
-  --apple-ink: #1d1d1f;
-  --apple-body: #424245;
-  --apple-muted: #6e6e73;
-  --apple-line: rgba(29, 29, 31, 0.085);
-  --apple-blue: #0066cc;
+  --apple-bg: #f3efe6;
+  --apple-surface: #f8f5ee;
+  --apple-ink: #121211;
+  --apple-body: #3e3c37;
+  --apple-muted: #6e6a61;
+  --apple-line: #d8d1c2;
+  --apple-blue: #1b4332;
   --apple-blue-soft: rgba(0, 102, 204, 0.08);
   --apple-radius: 20px;
   --apple-shadow: 0 2px 10px rgba(0, 0, 0, 0.03), 0 12px 32px rgba(0, 0, 0, 0.045);
@@ -26,14 +26,14 @@ html, body {
 
 /* Apple Liquid Glass Sticky Navigation */
 .site-header {
-  background: rgba(251, 251, 253, 0.78) !important;
+  background: rgba(243, 239, 230, 0.9) !important;
   backdrop-filter: saturate(180%) blur(20px) !important;
   -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
   border-bottom: 1px solid var(--apple-line) !important;
 }
 
 .site-header.is-scrolled {
-  background: rgba(251, 251, 253, 0.92) !important;
+  background: rgba(243, 239, 230, 0.96) !important;
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06), 0 12px 32px rgba(0, 0, 0, 0.04) !important;
 }
 
@@ -53,7 +53,7 @@ article > header {
   background:
     radial-gradient(circle at 88% 18%, rgba(0, 102, 204, 0.08), transparent 46%),
     radial-gradient(circle at 12% 92%, rgba(16, 185, 129, 0.07), transparent 44%),
-    #ffffff !important;
+    #f8f5ee !important;
   border: 1px solid var(--apple-line) !important;
   box-shadow: var(--apple-shadow) !important;
 }
@@ -145,7 +145,7 @@ article li {
 .elite-toc-link:hover,
 .elite-toc-link.is-active {
   background: var(--apple-ink);
-  color: #ffffff !important;
+  color: #f8f5ee !important;
 }
 
 /* Apple Bento Cards for Tracks, Modules, Guides & Resources */
@@ -330,7 +330,7 @@ td code {
   border: 1px solid var(--apple-line) !important;
   box-shadow: 0 20px 54px rgba(0, 0, 0, 0.07) !important;
   overflow: hidden !important;
-  background: #ffffff !important;
+  background: #f8f5ee !important;
 }
 
 .sql-studio textarea,
